@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Typewriter from "./Typewriter";
+import Particles from "./Particles";
 
 const container = {
   hidden: {},
@@ -26,6 +28,7 @@ export default function Hero() {
         animate={{ x: [0, -50, 0], y: [0, -30, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
+      <Particles count={35} />
 
       <motion.div
         variants={container}
@@ -38,15 +41,15 @@ export default function Hero() {
         </motion.p>
         <motion.h1
           variants={item}
-          className="mb-4 text-5xl font-extrabold tracking-tight text-white md:text-7xl"
+          className="animated-gradient-text mb-4 text-5xl font-extrabold tracking-tight md:text-7xl"
         >
           Ron Manguiat
         </motion.h1>
         <motion.h2
           variants={item}
-          className="mb-6 bg-gradient-to-r from-accent-light via-purple-400 to-pink-400 bg-clip-text text-3xl font-bold text-transparent md:text-5xl"
+          className="mb-6 min-h-[2.5em] text-3xl font-bold text-white md:min-h-[1.25em] md:text-5xl"
         >
-          I build data pipelines &amp; automation.
+          <Typewriter />
         </motion.h2>
         <motion.p variants={item} className="mx-auto mb-10 max-w-xl text-lg text-gray-400">
           Data engineer specializing in e-commerce analytics, API integrations, and
