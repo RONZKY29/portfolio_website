@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Typewriter from "./Typewriter";
 import Particles from "./Particles";
+import DataStreams from "./DataStreams";
 
 const container = {
   hidden: {},
@@ -28,6 +29,7 @@ export default function Hero() {
         animate={{ x: [0, -50, 0], y: [0, -30, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
       />
+      <DataStreams />
       <Particles count={35} />
 
       <motion.div
