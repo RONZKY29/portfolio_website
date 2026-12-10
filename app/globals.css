@@ -33,6 +33,29 @@
   }
 }
 
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marqueeScroll 40s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
 .animated-gradient-text {
   background: linear-gradient(90deg, #fff, #818cf8, #e879f9, #fff);
   background-size: 300% 100%;

@@ -1,6 +1,11 @@
 import Nav from "@/components/Nav";
 import ScrollProgress from "@/components/ScrollProgress";
 import CursorGlow from "@/components/CursorGlow";
+import SmoothScroll from "@/components/SmoothScroll";
+import Grain from "@/components/Grain";
+import StatsStrip from "@/components/StatsStrip";
+import Mission from "@/components/Mission";
+import TechMarquee from "@/components/TechMarquee";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
@@ -9,15 +14,21 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main>
-      <ScrollProgress />
-      <CursorGlow />
-      <Nav />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-    </main>
+    <SmoothScroll>
+      <main>
+        <ScrollProgress />
+        <CursorGlow />
+        <Grain />
+        <Nav />
+        <Hero />
+        <StatsStrip />
+        <Mission />
+        <Skills />
+        <About />
+        <TechMarquee />
+        <Projects />
+        <Contact />
+      </main>
+    </SmoothScroll>
   );
 }

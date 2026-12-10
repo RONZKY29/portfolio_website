@@ -5,16 +5,16 @@ import Reveal from "./Reveal";
 
 const skillGroups = [
   {
-    title: "Languages & Data",
-    skills: ["Python", "SQL", "TypeScript", "Pandas", "REST APIs"],
+    title: "API Integrations & Pipelines",
+    skills: ["Amazon SP-API", "REST & GraphQL", "Web3 RPCs", "Property/MLS feeds", "ETL", "GitHub Actions"],
   },
   {
-    title: "Platforms & Tools",
-    skills: ["Amazon SP-API", "Google Sheets API", "GitHub Actions", "Git", "MCP Servers"],
+    title: "AI & MCP Tooling",
+    skills: ["MCP Servers", "Claude / LLM apps", "AI Reporting", "Chat-queryable data", "Smart caching"],
   },
   {
-    title: "What I do",
-    skills: ["Data Pipelines", "Report Automation", "E-commerce Analytics", "CI/CD", "ETL"],
+    title: "CRM & Ops Automation",
+    skills: ["HubSpot", "Salesforce", "ClickUp", "GoHighLevel", "Zapier / Make", "Google Workspace"],
   },
 ];
 

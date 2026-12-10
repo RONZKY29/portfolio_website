@@ -11,15 +11,15 @@ export default function About() {
         <Reveal delay={0.1} className="md:col-span-3">
           <div className="space-y-4 text-gray-400">
             <p>
-              I&apos;m a data engineer who loves turning messy, scattered data into clean
-              pipelines and automated reports. Most of my recent work lives at the
-              intersection of e-commerce and data — pulling live marketplace data via
-              APIs, transforming it, and delivering it where teams actually look.
+              I&apos;m an automation engineer. Whatever the industry — e-commerce,
+              real estate, healthcare, web3, non-profits — the pattern is the same:
+              scattered data, manual work, hours lost. I replace that with pipelines,
+              integrations, and reports that run themselves.
             </p>
             <p>
-              I&apos;ve built direct integrations with the Amazon Selling Partner API,
-              automated daily data pulls with GitHub Actions, and connected the results
-              to Google Sheets and AI assistants so insights are one question away.
+              I&apos;ve built direct API integrations (no wrapper libraries), automated
+              daily data pulls with GitHub Actions, wired CRMs end to end, and connected
+              live business data to AI assistants so insights are one question away.
             </p>
             <p>
               When something gets done manually twice, I automate it the third time.
@@ -31,7 +31,7 @@ export default function About() {
             <h4 className="mb-4 font-semibold text-white">Quick facts</h4>
             <ul className="space-y-3 text-sm text-gray-400">
               <li>📍 Based in the Philippines</li>
-              <li>💼 Data &amp; automation for e-commerce brands</li>
+              <li>💼 Automation across 6+ industries</li>
               <li>🔌 API-first: no wrappers, raw integrations</li>
               <li>🤖 Building AI-assisted reporting workflows</li>
             </ul>

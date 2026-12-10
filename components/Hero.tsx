@@ -52,8 +52,9 @@ export default function Hero() {
           <Typewriter />
         </motion.h2>
         <motion.p variants={item} className="mx-auto mb-10 max-w-xl text-lg text-gray-400">
-          Data engineer specializing in e-commerce analytics, API integrations, and
-          automated reporting systems that turn raw marketplace data into decisions.
+          I build automation that grows businesses — across e-commerce, real estate,
+          healthcare, web3 and beyond. Manual work becomes pipelines; data becomes
+          decisions.
         </motion.p>
         <motion.div variants={item} className="flex justify-center gap-4">
           <a
