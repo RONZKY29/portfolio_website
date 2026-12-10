@@ -4,9 +4,9 @@ export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-3xl px-6 py-28 text-center">
       <Reveal>
-        <h2 className="mb-2 font-mono text-sm text-accent-light">04. Contact</h2>
-        <h3 className="mb-6 text-3xl font-bold text-white md:text-4xl">
-          Let&apos;s automate your business
+        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-gray-500">04. Contact</h2>
+        <h3 className="mb-6 text-4xl font-bold text-white md:text-5xl">
+          Let&apos;s <span className="serif-accent text-accent-light">automate</span> your business
         </h3>
         <p className="mb-10 text-gray-400">
           A pipeline, an API integration, a CRM that updates itself, reports that write

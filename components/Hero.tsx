@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Typewriter from "./Typewriter";
-import Particles from "./Particles";
 import DataStreams from "./DataStreams";
 
 const container = {
@@ -17,62 +17,83 @@ const item = {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
-      {/* animated gradient blobs */}
+    <section className="halftone relative flex min-h-screen items-center overflow-hidden px-6 pt-20">
       <motion.div
-        className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent/20 blur-[120px]"
+        className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent/15 blur-[120px]"
         animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
-      <motion.div
-        className="absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-purple-600/20 blur-[120px]"
-        animate={{ x: [0, -50, 0], y: [0, -30, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-      />
       <DataStreams />
-      <Particles count={35} />
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="relative z-10 mx-auto max-w-3xl text-center"
-      >
-        <motion.p variants={item} className="mb-4 font-mono text-sm text-accent-light">
-          Hi, my name is
-        </motion.p>
-        <motion.h1
-          variants={item}
-          className="animated-gradient-text mb-4 text-5xl font-extrabold tracking-tight md:text-7xl"
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-5">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="md:col-span-3"
         >
-          Ron Manguiat
-        </motion.h1>
-        <motion.h2
-          variants={item}
-          className="mb-6 min-h-[2.5em] text-3xl font-bold text-white md:min-h-[1.25em] md:text-5xl"
-        >
-          <Typewriter />
-        </motion.h2>
-        <motion.p variants={item} className="mx-auto mb-10 max-w-xl text-lg text-gray-400">
-          I build automation that grows businesses — across e-commerce, real estate,
-          healthcare, web3 and beyond. Manual work becomes pipelines; data becomes
-          decisions.
-        </motion.p>
-        <motion.div variants={item} className="flex justify-center gap-4">
-          <a
-            href="#projects"
-            className="rounded-lg bg-accent px-6 py-3 font-semibold text-white transition hover:bg-accent-light hover:shadow-lg hover:shadow-accent/30"
+          <motion.p
+            variants={item}
+            className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-gray-500"
           >
-            View my work
-          </a>
-          <a
-            href="#contact"
-            className="rounded-lg border border-gray-700 px-6 py-3 font-semibold text-gray-300 transition hover:border-accent hover:text-white"
+            Automation · Data · AI
+          </motion.p>
+          <motion.h1
+            variants={item}
+            className="mb-3 font-serif text-6xl font-medium tracking-tight text-white md:text-8xl"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
-            Get in touch
-          </a>
+            Ron <span className="serif-accent text-accent-light">Manguiat</span>
+          </motion.h1>
+          <motion.h2
+            variants={item}
+            className="mb-6 min-h-[2em] text-2xl font-bold text-white md:text-4xl"
+          >
+            <Typewriter />
+          </motion.h2>
+          <motion.p variants={item} className="mb-10 max-w-lg text-lg text-gray-400">
+            Crafting systems with <span className="serif-accent text-white">clarity &amp; motion</span> —
+            across e-commerce, real estate, healthcare, web3 and beyond. Manual work
+            becomes pipelines; data becomes decisions.
+          </motion.p>
+          <motion.div variants={item} className="flex gap-4">
+            <a
+              href="#projects"
+              className="rounded-full bg-white px-7 py-3 font-semibold text-black transition hover:bg-accent-light hover:text-white"
+            >
+              View my work
+            </a>
+            <a
+              href="#contact"
+              className="rounded-full border border-gray-700 px-7 py-3 font-semibold text-gray-300 transition hover:border-accent hover:text-white"
+            >
+              Get in touch
+            </a>
+          </motion.div>
         </motion.div>
-      </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92, rotate: 2 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={{ duration: 0.9, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
+          className="relative mx-auto w-64 md:col-span-2 md:w-full md:max-w-sm"
+        >
+          <div className="group relative overflow-hidden rounded-3xl border border-gray-800">
+            <Image
+              src="/ron.png"
+              alt="Ron Manguiat"
+              width={543}
+              height={724}
+              priority
+              className="w-full saturate-[0.85] transition duration-700 group-hover:scale-105 group-hover:saturate-100"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent" />
+          </div>
+          <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-full border border-gray-800 bg-surface px-5 py-2 font-mono text-xs text-gray-400">
+            automation engineer
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

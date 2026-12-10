@@ -1,12 +1,13 @@
-import Image from "next/image";
 import Reveal from "./Reveal";
 
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-5xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-2 font-mono text-sm text-accent-light">01. About</h2>
-        <h3 className="mb-8 text-3xl font-bold text-white md:text-4xl">A bit about me</h3>
+        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-gray-500">01. About</h2>
+        <h3 className="mb-8 text-4xl font-bold text-white md:text-5xl">
+          My <span className="serif-accent text-accent-light">story</span> so far
+        </h3>
       </Reveal>
       <div className="grid gap-10 md:grid-cols-5">
         <Reveal delay={0.1} className="md:col-span-3">
@@ -28,18 +29,6 @@ export default function About() {
           </div>
         </Reveal>
         <Reveal delay={0.25} className="md:col-span-2">
-          <div className="group relative mb-6 overflow-hidden rounded-2xl border border-accent/30">
-            <div className="absolute inset-0 z-10 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
-            <Image
-              src="/ron.png"
-              alt="Ron Manguiat"
-              width={543}
-              height={724}
-              className="w-full transition duration-500 group-hover:scale-105"
-              priority={false}
-            />
-            <div className="absolute inset-0 z-10 rounded-2xl shadow-[inset_0_0_60px_rgba(99,102,241,0.15)]" />
-          </div>
           <div className="rounded-2xl border border-gray-800 bg-surface p-6">
             <h4 className="mb-4 font-semibold text-white">Quick facts</h4>
             <ul className="space-y-3 text-sm text-gray-400">

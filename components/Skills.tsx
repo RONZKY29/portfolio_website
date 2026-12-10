@@ -22,8 +22,10 @@ export default function Skills() {
   return (
     <section id="skills" className="mx-auto max-w-5xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-2 font-mono text-sm text-accent-light">02. Skills</h2>
-        <h3 className="mb-12 text-3xl font-bold text-white md:text-4xl">What I work with</h3>
+        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-gray-500">02. Skills</h2>
+        <h3 className="mb-12 text-4xl font-bold text-white md:text-5xl">
+          Tools &amp; <span className="serif-accent text-accent-light">technologies</span> I build with
+        </h3>
       </Reveal>
       <div className="grid gap-6 md:grid-cols-3">
         {skillGroups.map((group, gi) => (

@@ -28,8 +28,10 @@ export default function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-5xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-2 font-mono text-sm text-accent-light">03. Projects</h2>
-        <h3 className="mb-12 text-3xl font-bold text-white md:text-4xl">Things I&apos;ve built</h3>
+        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-gray-500">03. Projects</h2>
+        <h3 className="mb-12 text-4xl font-bold text-white md:text-5xl">
+          Things I&apos;ve <span className="serif-accent text-accent-light">built</span>
+        </h3>
       </Reveal>
       <div className="grid gap-6 md:grid-cols-3">
         {projects.map((project, i) => (
