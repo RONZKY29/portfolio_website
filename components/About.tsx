@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "./Reveal";
 
 export default function About() {
@@ -27,6 +28,18 @@ export default function About() {
           </div>
         </Reveal>
         <Reveal delay={0.25} className="md:col-span-2">
+          <div className="group relative mb-6 overflow-hidden rounded-2xl border border-accent/30">
+            <div className="absolute inset-0 z-10 bg-gradient-to-t from-bg/80 via-transparent to-transparent" />
+            <Image
+              src="/ron.png"
+              alt="Ron Manguiat"
+              width={543}
+              height={724}
+              className="w-full transition duration-500 group-hover:scale-105"
+              priority={false}
+            />
+            <div className="absolute inset-0 z-10 rounded-2xl shadow-[inset_0_0_60px_rgba(99,102,241,0.15)]" />
+          </div>
           <div className="rounded-2xl border border-gray-800 bg-surface p-6">
             <h4 className="mb-4 font-semibold text-white">Quick facts</h4>
             <ul className="space-y-3 text-sm text-gray-400">
