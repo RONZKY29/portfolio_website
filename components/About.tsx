@@ -9,6 +9,24 @@ export default function About() {
           My <span className="serif-accent text-accent-light">story</span> so far
         </h3>
       </Reveal>
+      <Reveal delay={0.1}>
+        <div className="group relative mb-12 overflow-hidden rounded-3xl border border-gray-800">
+          <video
+            src="/automator.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="h-[280px] w-full object-cover saturate-[0.9] transition duration-700 group-hover:scale-[1.02] md:h-[420px]"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
+          <div className="absolute bottom-5 left-6">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent-light">
+              The automator · after hours
+            </p>
+          </div>
+        </div>
+      </Reveal>
       <div className="grid gap-10 md:grid-cols-5">
         <Reveal delay={0.1} className="md:col-span-3">
           <div className="space-y-4 text-gray-400">
