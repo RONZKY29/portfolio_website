@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import Reveal from "./Reveal";
 
 const projects = [
@@ -40,35 +39,35 @@ const demos = [
     field: "E-commerce",
     title: "Basecamp Outfitters",
     description: "Storefront with live inventory, sales velocity, and automated stockout alerts.",
-    href: "/demos/ecommerce",
+    href: "https://ronzky29.github.io/basecamp-outfitters/",
   },
   {
     emoji: "🏡",
     field: "Real estate",
     title: "Keystone Realty",
     description: "Listings portal with feed sync, price-drop detection, and CRM lead routing.",
-    href: "/demos/real-estate",
+    href: "https://ronzky29.github.io/keystone-realty/",
   },
   {
     emoji: "🩺",
     field: "Healthcare",
     title: "Northside Clinic",
     description: "Patient booking flow with reminder sequences and self-filing intake forms.",
-    href: "/demos/healthcare",
+    href: "https://ronzky29.github.io/northside-clinic/",
   },
   {
     emoji: "💠",
     field: "Web3",
     title: "Ledgerline Treasury",
     description: "Live-updating on-chain treasury dashboard with whale and gas alerts.",
-    href: "/demos/web3",
+    href: "https://ronzky29.github.io/ledgerline-treasury/",
   },
   {
     emoji: "💛",
     field: "Non-profit",
     title: "Brighter Blocks Foundation",
     description: "Donation platform with instant receipts, donor CRM sync, and impact reports.",
-    href: "/demos/nonprofit",
+    href: "https://ronzky29.github.io/brighter-blocks/",
   },
 ];
 
@@ -123,7 +122,7 @@ export default function Projects() {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {demos.map((demo, i) => (
           <Reveal key={demo.href} delay={i * 0.1}>
-            <Link href={demo.href} className="block h-full">
+            <a href={demo.href} target="_blank" rel="noopener noreferrer" className="block h-full">
               <motion.div
                 whileHover={{ y: -8 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
@@ -137,9 +136,9 @@ export default function Projects() {
                 </div>
                 <h4 className="mb-2 text-lg font-semibold text-white">{demo.title}</h4>
                 <p className="flex-1 text-sm leading-relaxed text-gray-400">{demo.description}</p>
-                <span className="mt-5 font-mono text-xs text-accent-light">Open live demo →</span>
+                <span className="mt-5 font-mono text-xs text-accent-light">Visit live site ↗</span>
               </motion.div>
-            </Link>
+            </a>
           </Reveal>
         ))}
       </div>
