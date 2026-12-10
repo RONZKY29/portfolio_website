@@ -17,7 +17,7 @@ export default function About() {
             muted
             loop
             playsInline
-            className="h-[280px] w-full object-cover saturate-[0.9] transition duration-700 group-hover:scale-[1.02] md:h-[420px]"
+            className="h-[280px] w-full origin-top-left scale-[1.14] object-cover saturate-[0.9] transition duration-700 group-hover:scale-[1.16] md:h-[420px]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
           <div className="absolute bottom-5 left-6">
