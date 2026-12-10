@@ -17,9 +17,10 @@ export default function About() {
             muted
             loop
             playsInline
-            className="h-[280px] w-full origin-top-left scale-[1.14] object-cover saturate-[0.9] transition duration-700 group-hover:scale-[1.16] md:h-[420px]"
+            className="h-[280px] w-full origin-top-left scale-[1.24] object-cover saturate-[0.9] transition duration-700 group-hover:scale-[1.26] md:h-[420px]"
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-bg/40" />
+          <div className="pointer-events-none absolute bottom-0 right-0 h-28 w-72 bg-gradient-to-tl from-bg via-bg/80 to-transparent" />
           <div className="absolute bottom-5 left-6">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent-light">
               The automator · after hours
