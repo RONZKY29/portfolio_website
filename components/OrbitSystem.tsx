@@ -81,17 +81,18 @@ export default function OrbitSystem() {
                   className="absolute left-1/2 top-1/2"
                   style={{ transform: `rotate(${angle}deg) translateX(calc(${scale} / 2))` }}
                 >
-                  {/* counter-rotate so chips stay upright */}
+                  {/* layer 1: cancel the ring's spin */}
                   <div
                     style={{
-                      transform: `rotate(${-angle}deg)`,
                       animation: `${ring.reverse ? "orbitSpin" : "orbitSpinRev"} ${ring.duration}s linear infinite`,
                     }}
-                    className="-translate-x-1/2 -translate-y-1/2"
                   >
-                    <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-paper2 bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-md shadow-navy/10">
-                      <span className="text-sm">{t.emoji}</span> {t.label}
-                    </span>
+                    {/* layer 2: cancel this chip's static angle, center the chip */}
+                    <div style={{ transform: `translate(-50%, -50%) rotate(${-angle}deg)` }}>
+                      <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-paper2 bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-md shadow-navy/10">
+                        <span className="text-sm">{t.emoji}</span> {t.label}
+                      </span>
+                    </div>
                   </div>
                 </div>
               );
