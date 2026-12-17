@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section className="halftone relative flex min-h-screen items-center overflow-hidden px-6 pt-20">
       <motion.div
-        className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent/15 blur-[120px]"
+        className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent/10 blur-[120px]"
         animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -33,38 +33,37 @@ export default function Hero() {
         >
           <motion.p
             variants={item}
-            className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-gray-500"
+            className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-muted"
           >
             Automation · Data · AI
           </motion.p>
           <motion.h1
             variants={item}
-            className="mb-3 font-serif text-6xl font-medium tracking-tight text-white md:text-8xl"
-            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+            className="mb-3 font-grotesk text-6xl font-bold tracking-tight text-navy md:text-8xl"
           >
             Ronric <span className="serif-accent text-accent-light">Manguiat</span>
           </motion.h1>
           <motion.h2
             variants={item}
-            className="mb-6 min-h-[2em] text-2xl font-bold text-white md:text-4xl"
+            className="mb-6 min-h-[2em] text-2xl font-bold text-navy md:text-4xl"
           >
             <Typewriter />
           </motion.h2>
-          <motion.p variants={item} className="mb-10 max-w-lg text-lg text-gray-400">
-            Crafting systems with <span className="serif-accent text-white">clarity &amp; motion</span> —
+          <motion.p variants={item} className="mb-10 max-w-lg text-lg text-muted">
+            Crafting systems with <span className="serif-accent text-navy">clarity &amp; motion</span> —
             across e-commerce, real estate, healthcare, web3 and beyond. Manual work
             becomes pipelines; data becomes decisions.
           </motion.p>
           <motion.div variants={item} className="flex gap-4">
             <a
               href="#projects"
-              className="rounded-full bg-white px-7 py-3 font-semibold text-black transition hover:bg-accent-light hover:text-white"
+              className="rounded-full bg-accent px-7 py-3 font-semibold text-white transition hover:bg-accent-light hover:shadow-lg hover:shadow-accent/30"
             >
               View my work
             </a>
             <a
               href="#contact"
-              className="rounded-full border border-gray-700 px-7 py-3 font-semibold text-gray-300 transition hover:border-accent hover:text-white"
+              className="rounded-full border border-paper2 bg-surface px-7 py-3 font-semibold text-muted transition hover:border-accent hover:text-accent"
             >
               Get in touch
             </a>
@@ -77,7 +76,7 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
           className="relative mx-auto w-64 md:col-span-2 md:w-full md:max-w-sm"
         >
-          <div className="group relative aspect-[3/4] overflow-hidden rounded-3xl border border-gray-800">
+          <div className="group relative aspect-[3/4] overflow-hidden rounded-3xl border border-paper2">
             <video
               src="/hero.mp4"
               autoPlay
@@ -90,7 +89,7 @@ export default function Hero() {
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent" />
             <div className="pointer-events-none absolute bottom-0 right-0 h-20 w-40 bg-gradient-to-tl from-bg via-bg/70 to-transparent" />
           </div>
-          <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-full border border-gray-800 bg-surface px-5 py-2 font-mono text-xs text-gray-400">
+          <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-full border border-paper2 bg-surface px-5 py-2 font-mono text-xs text-muted">
             automation engineer
           </div>
         </motion.div>

@@ -4,13 +4,13 @@ export default function About() {
   return (
     <section id="about" className="mx-auto max-w-5xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-gray-500">01. About</h2>
-        <h3 className="mb-8 text-4xl font-bold text-white md:text-5xl">
+        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-muted">01. About</h2>
+        <h3 className="mb-8 text-4xl font-bold text-navy md:text-5xl">
           My <span className="serif-accent text-accent-light">story</span> so far
         </h3>
       </Reveal>
       <Reveal delay={0.1}>
-        <div className="group relative mb-12 overflow-hidden rounded-3xl border border-gray-800">
+        <div className="group relative mb-12 overflow-hidden rounded-3xl border border-paper2">
           <video
             src="/automator.mp4"
             autoPlay
@@ -30,7 +30,7 @@ export default function About() {
       </Reveal>
       <div className="grid gap-10 md:grid-cols-5">
         <Reveal delay={0.1} className="md:col-span-3">
-          <div className="space-y-4 text-gray-400">
+          <div className="space-y-4 text-muted">
             <p>
               I&apos;m an automation engineer. Whatever the industry — e-commerce,
               real estate, healthcare, web3, non-profits — the pattern is the same:
@@ -48,9 +48,9 @@ export default function About() {
           </div>
         </Reveal>
         <Reveal delay={0.25} className="md:col-span-2">
-          <div className="rounded-2xl border border-gray-800 bg-surface p-6">
-            <h4 className="mb-4 font-semibold text-white">Quick facts</h4>
-            <ul className="space-y-3 text-sm text-gray-400">
+          <div className="rounded-2xl border border-paper2 bg-surface p-6">
+            <h4 className="mb-4 font-semibold text-navy">Quick facts</h4>
+            <ul className="space-y-3 text-sm text-muted">
               <li>📍 Based in the Philippines</li>
               <li>💼 Automation across 6+ industries</li>
               <li>🔌 API-first: no wrappers, raw integrations</li>

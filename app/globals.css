@@ -1,74 +1,55 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+  }
+}
+
 ::selection {
-  background: #6366f1;
+  background: #2447ff;
   color: white;
 }
 
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
-.fade-up {
-  animation: fadeUp 0.7s ease-out both;
-}
+.fade-up { animation: fadeUp 0.7s ease-out both; }
 
 @keyframes gradientShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
+/* accent words inside headings: Space Grotesk, FSG blue, tight */
 .serif-accent {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-  font-weight: 500;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .halftone {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11, 13, 18, 0.06) 1px, transparent 1px);
   background-size: 14px 14px;
 }
 
 @keyframes marqueeScroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
-
-.marquee {
-  animation: marqueeScroll 40s linear infinite;
-}
-
-.marquee:hover {
-  animation-play-state: paused;
-}
-
+.marquee { animation: marqueeScroll 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    animation: none;
-  }
+  .marquee { animation: none; }
 }
 
 .animated-gradient-text {
-  background: linear-gradient(90deg, #fff, #818cf8, #e879f9, #fff);
+  background: linear-gradient(90deg, #0f172a, #2447ff, #8fa6ff, #0f172a);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;

@@ -55,7 +55,7 @@ export default function TiltCard({
           className="absolute -inset-3 -z-10 rounded-[2rem] opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-50"
           style={{ background: `radial-gradient(60% 60% at 50% 50%, rgba(${glow},0.35), transparent)` }}
         />
-        <div className="relative h-full overflow-hidden rounded-3xl bg-surface/90 backdrop-blur">
+        <div className="relative h-full overflow-hidden rounded-3xl bg-surface shadow-sm">
           {/* moving glare */}
           <motion.div
             className="pointer-events-none absolute h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0 blur-3xl transition-opacity duration-300 group-hover:opacity-100"

@@ -35,7 +35,7 @@ export default function DataStreams() {
     resize();
     window.addEventListener("resize", resize);
 
-    const hues = [243, 265, 190]; // indigo, violet, cyan
+    const hues = [228, 222, 200]; // FSG blues
     const streams: Stream[] = Array.from({ length: 34 }, () => ({
       x: Math.random() * 2000,
       y: Math.random() * 1200,
@@ -50,7 +50,7 @@ export default function DataStreams() {
       ctx.clearRect(0, 0, w, h);
 
       // grid
-      ctx.strokeStyle = "rgba(99,102,241,0.05)";
+      ctx.strokeStyle = "rgba(15,23,42,0.06)";
       ctx.lineWidth = 1;
       const grid = 80;
       for (let gx = 0; gx < w; gx += grid) {
@@ -73,8 +73,8 @@ export default function DataStreams() {
           s.y = Math.random() * h;
         }
         const grad = ctx.createLinearGradient(s.x - s.length, s.y, s.x, s.y);
-        grad.addColorStop(0, `hsla(${s.hue}, 90%, 65%, 0)`);
-        grad.addColorStop(1, `hsla(${s.hue}, 90%, 70%, 0.55)`);
+        grad.addColorStop(0, `hsla(${s.hue}, 95%, 55%, 0)`);
+        grad.addColorStop(1, `hsla(${s.hue}, 95%, 55%, 0.4)`);
         ctx.strokeStyle = grad;
         ctx.lineWidth = s.width;
         ctx.beginPath();
@@ -83,7 +83,7 @@ export default function DataStreams() {
         ctx.stroke();
 
         // head glow
-        ctx.fillStyle = `hsla(${s.hue}, 95%, 75%, 0.9)`;
+        ctx.fillStyle = `hsla(${s.hue}, 95%, 50%, 0.8)`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.width + 0.5, 0, Math.PI * 2);
         ctx.fill();

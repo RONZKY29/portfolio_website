@@ -8,14 +8,14 @@ const tech = [
 export default function TechMarquee() {
   const row = [...tech, ...tech];
   return (
-    <section className="overflow-hidden border-y border-gray-800/60 py-10">
+    <section className="overflow-hidden border-y border-paper2/60 py-10">
       <div className="marquee flex w-max gap-10">
         {row.map((t, i) => (
           <span
             key={i}
-            className="whitespace-nowrap font-mono text-lg text-gray-500 transition hover:text-accent-light"
+            className="whitespace-nowrap font-mono text-lg text-muted transition hover:text-accent-light"
           >
-            {t} <span className="mx-3 text-gray-700">·</span>
+            {t} <span className="mx-3 text-paper2">·</span>
           </span>
         ))}
       </div>

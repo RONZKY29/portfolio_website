@@ -29,9 +29,9 @@ function CountUp({ target, suffix, start }: { target: number; suffix: string; st
   }, [start, target]);
 
   return (
-    <span className="font-mono text-4xl font-bold text-white md:text-6xl">
+    <span className="font-mono text-4xl font-bold text-accent md:text-6xl">
       {value}
-      <span className="text-accent-light">{suffix}</span>
+      <span className="text-navy">{suffix}</span>
     </span>
   );
 }
@@ -41,12 +41,12 @@ export default function StatsStrip() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="border-y border-gray-800/60 bg-surface/40">
+    <section ref={ref} className="border-y border-paper2/60 bg-surface/40">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-16 md:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="text-center">
             <CountUp target={s.value} suffix={s.suffix} start={inView} />
-            <p className="mt-2 text-xs uppercase tracking-widest text-gray-500">{s.label}</p>
+            <p className="mt-2 text-xs uppercase tracking-widest text-muted">{s.label}</p>
           </div>
         ))}
       </div>

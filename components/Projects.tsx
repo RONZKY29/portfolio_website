@@ -8,7 +8,7 @@ import TiltCard from "./TiltCard";
 function IconFrame({ id, glow, children }: { id: string; glow: string; children: React.ReactNode }) {
   return (
     <div
-      className="relative mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10"
+      className="relative mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-paper2"
       style={{ background: `linear-gradient(145deg, rgba(${glow},0.18), rgba(${glow},0.04))`, boxShadow: `0 0 24px rgba(${glow},0.25), inset 0 1px 0 rgba(255,255,255,0.08)` }}
     >
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -167,11 +167,11 @@ export default function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-gray-500">03. Projects</h2>
-        <h3 className="mb-3 text-4xl font-bold text-white md:text-5xl">
+        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-muted">03. Projects</h2>
+        <h3 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
           What I <span className="serif-accent text-accent-light">build</span>
         </h3>
-        <p className="mb-12 max-w-2xl text-gray-400">
+        <p className="mb-12 max-w-2xl text-muted">
           Systems that run businesses while nobody is watching — every one of them
           demonstrated live in the playground below.
         </p>
@@ -189,24 +189,24 @@ export default function Projects() {
                 >
                   {s.tagline}
                 </p>
-                <h4 className="mb-3 text-xl font-semibold text-white">{s.title}</h4>
-                <p className="mb-5 flex-1 text-[13.5px] leading-relaxed text-gray-400">
+                <h4 className="mb-3 text-xl font-semibold text-navy">{s.title}</h4>
+                <p className="mb-5 flex-1 text-[13.5px] leading-relaxed text-muted">
                   {s.description}
                 </p>
                 <div className="mb-5 flex flex-wrap gap-2">
                   {s.chips.map((c) => (
                     <span
                       key={c}
-                      className="rounded-full border px-3 py-1 text-[11px] font-medium text-gray-300"
+                      className="rounded-full border px-3 py-1 text-[11px] font-medium text-ink"
                       style={{ borderColor: `rgba(${s.glow},0.35)`, background: `rgba(${s.glow},0.08)` }}
                     >
                       ⚡ {c}
                     </span>
                   ))}
                 </div>
-                <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-white/5 pt-4">
+                <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-paper2 pt-4">
                   {s.stack.map((t) => (
-                    <span key={t} className="font-mono text-[11px] text-gray-500">
+                    <span key={t} className="font-mono text-[11px] text-muted">
                       {t}
                     </span>
                   ))}
@@ -219,10 +219,10 @@ export default function Projects() {
 
       {/* Industry demos */}
       <Reveal>
-        <h3 className="mb-3 mt-28 text-3xl font-bold text-white md:text-4xl">
+        <h3 className="mb-3 mt-28 text-3xl font-bold text-navy md:text-4xl">
           The <span className="serif-accent text-accent-light">playground</span> — one live build per industry
         </h3>
-        <p className="mb-12 max-w-2xl text-gray-400">
+        <p className="mb-12 max-w-2xl text-muted">
           Five standalone websites I designed and built to show what automation looks like in
           your field. Each one is alive: real 3D, real interactions, and automation running
           on its own while you watch.
@@ -236,7 +236,7 @@ export default function Projects() {
                 <div className="flex h-full flex-col p-7">
                   <div className="mb-5 flex items-center justify-between">
                     <span
-                      className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 text-2xl"
+                      className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-paper2 text-2xl"
                       style={{
                         background: `linear-gradient(145deg, rgba(${demo.glow},0.2), rgba(${demo.glow},0.04))`,
                         boxShadow: `0 0 20px rgba(${demo.glow},0.3)`,
@@ -255,8 +255,8 @@ export default function Projects() {
                       {demo.field}
                     </span>
                   </div>
-                  <h4 className="mb-2 text-lg font-semibold text-white">{demo.title}</h4>
-                  <p className="flex-1 text-[13.5px] leading-relaxed text-gray-400">{demo.description}</p>
+                  <h4 className="mb-2 text-lg font-semibold text-navy">{demo.title}</h4>
+                  <p className="flex-1 text-[13.5px] leading-relaxed text-muted">{demo.description}</p>
                   <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs" style={{ color: `rgb(${demo.glow})` }}>
                     Enter live site
                     <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

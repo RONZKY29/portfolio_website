@@ -18,9 +18,9 @@ export default function Mission() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         words,
-        { color: "#374151" },
+        { color: "#cfc8b8" },
         {
-          color: "#ffffff",
+          color: "#0F172A",
           stagger: 0.06,
           scrollTrigger: {
             trigger: ref.current,

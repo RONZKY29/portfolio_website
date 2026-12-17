@@ -41,7 +41,7 @@ export default function Typewriter() {
   return (
     <span>
       Automation for{" "}
-      <span className="bg-gradient-to-r from-accent-light via-purple-400 to-pink-400 bg-clip-text text-transparent">
+      <span className="bg-gradient-to-r from-accent via-blue-soft to-accent bg-clip-text text-transparent">
         {text}
       </span>
       <span className="animate-pulse text-accent-light">|</span>

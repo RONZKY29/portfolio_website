@@ -15,18 +15,19 @@ export default function Nav() {
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 z-50 w-full border-b border-gray-800/50 bg-bg/70 backdrop-blur-md"
+      className="fixed top-0 z-50 w-full"
+      style={{ background: "linear-gradient(90deg,#0F172A,#16224A 55%,#2447FF)", boxShadow: "0 2px 14px rgba(15,23,42,.18)" }}
     >
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" className="font-mono text-lg font-bold text-accent-light">
-          RM<span className="text-white">.</span>
+        <a href="#" className="font-grotesk text-lg font-bold text-white">
+          RM<span className="text-lime">.</span>
         </a>
         <div className="flex gap-6 text-sm">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-gray-400 transition hover:text-accent-light"
+              className="text-blue-tint transition hover:text-white"
             >
               {link.label}
             </a>
