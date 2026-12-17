@@ -48,38 +48,73 @@ const ReportIcon = () => (
   </IconFrame>
 );
 
+const CrmIcon = () => (
+  <IconFrame id="g4" glow="230, 73, 194">
+    <circle cx="12" cy="7" r="3" stroke="url(#g4)" strokeWidth="1.8" />
+    <path d="M5 20c.8-3.2 3.6-5 7-5s6.2 1.8 7 5" stroke="url(#g4)" strokeWidth="1.8" strokeLinecap="round" />
+    <path d="M19 4l1 1 2-2.5M2.5 5.5 4 7l2-2.5" stroke="url(#g4)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+  </IconFrame>
+);
+
+const SparkIcon = () => (
+  <IconFrame id="g5" glow="240, 160, 94">
+    <path d="M12 2l2.2 6.2L21 10l-6.8 1.8L12 18l-2.2-6.2L3 10l6.8-1.8L12 2z" stroke="url(#g5)" strokeWidth="1.6" strokeLinejoin="round" />
+    <path d="M19 15l.9 2.5L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.5L19 15z" fill="url(#g5)" opacity="0.85" />
+  </IconFrame>
+);
+
 /* ---------- data ---------- */
 
 const systems = [
   {
     icon: <PipelineIcon />,
     glow: "99, 102, 241",
-    title: "Amazon SP-API Data Pipeline",
-    tagline: "The nervous system",
+    title: "E-commerce API Pipelines",
+    tagline: "Your store, on autopilot",
     description:
-      "A production data pipeline speaking directly to Amazon's Selling Partner API — raw HTTP, zero wrapper libraries. Every morning it wakes itself on GitHub Actions, pulls sales, traffic and FBA inventory for a growing roster of brands, reconciles the lag windows Amazon doesn't tell you about, and lands clean datasets in Google Sheets before anyone's first coffee.",
-    chips: ["Runs itself daily", "Multi-brand registry", "Throttle-aware retries"],
-    stack: ["Python", "SP-API", "GitHub Actions", "Google Sheets"],
+      "Direct integrations with marketplace and storefront APIs — Amazon SP-API, Shopify, Walmart — built raw, with zero wrapper libraries. Sales, traffic, inventory and refunds pull themselves on a schedule, reconcile the reporting lags platforms don't warn you about, and land as clean datasets your team can actually use. Stockout prediction and reorder alerts come standard.",
+    chips: ["Scheduled self-running pulls", "Stockout prediction", "Throttle-aware retries"],
+    stack: ["Amazon SP-API", "Shopify", "GitHub Actions", "Python"],
+  },
+  {
+    icon: <CrmIcon />,
+    glow: "230, 73, 194",
+    title: "CRM Automations",
+    tagline: "No lead left behind",
+    description:
+      "End-to-end CRM wiring across HubSpot, Salesforce, GoHighLevel and ClickUp: new leads scored and routed to the right owner in seconds, follow-up sequences that fire themselves, pipelines that update from real activity instead of memory, and win-back campaigns for contacts going cold — so the CRM works the team, not the other way around.",
+    chips: ["Lead scoring & routing", "Auto follow-up sequences", "Cross-tool sync"],
+    stack: ["HubSpot", "Salesforce", "GoHighLevel", "Zapier/Make"],
   },
   {
     icon: <ChipIcon />,
     glow: "34, 211, 238",
-    title: "MCP Analytics Server",
+    title: "MCP Server Creation",
     tagline: "Data you can talk to",
     description:
-      "A Model Context Protocol server that turns live marketplace data into tools an AI assistant can call mid-conversation. Ask \"how did the brand do last week?\" in plain English and the answer comes back from real API data — smart-cached so repeat questions are instant and rate limits stay untouched.",
-    chips: ["Chat-queryable", "6h smart cache", "Zero-dashboard analytics"],
-    stack: ["Python", "MCP", "AI Tooling", "Caching"],
+      "Custom Model Context Protocol servers that turn your business data into tools an AI assistant can call mid-conversation. Ask \"how did we do last week?\" in plain English and the answer comes back from your live systems — smart-cached so repeat questions are instant and API rate limits stay untouched. Your data becomes a colleague you can question.",
+    chips: ["Chat-queryable data", "Smart caching", "Any API as a tool"],
+    stack: ["MCP", "Python", "Claude / LLM apps", "AI Tooling"],
   },
   {
     icon: <ReportIcon />,
     glow: "52, 211, 153",
-    title: "Automated Weekly Brand Reports",
+    title: "Automated Reporting Engines",
     tagline: "Reports that write themselves",
     description:
-      "A reporting engine that assembles the weekly story of a brand without a human touching a spreadsheet: headline metrics with week-over-week deltas, daily performance tables, per-ASIN breakdowns, and stockout cross-references that flag when a sales dip is really an inventory problem.",
-    chips: ["Self-assembling", "WoW deltas", "Stockout detection"],
-    stack: ["Automation", "Reporting", "Data Analysis"],
+      "Reporting systems that assemble the weekly story of a business without anyone touching a spreadsheet: headline metrics with week-over-week deltas, breakdowns per product or channel, and cross-references that flag when a sales dip is really an inventory problem — generated, formatted and delivered to inboxes or Slack on schedule.",
+    chips: ["Self-assembling", "WoW deltas", "Scheduled delivery"],
+    stack: ["Automation", "Google Sheets", "Slack/Email", "Data Analysis"],
+  },
+  {
+    icon: <SparkIcon />,
+    glow: "240, 160, 94",
+    title: "…and whatever eats your hours",
+    tagline: "Custom automation",
+    description:
+      "Web3 feeds, property/MLS syncs, donor platforms, booking systems, internal tools — if your team does it manually twice, I build the system that does it the third time. The five live demos below are exactly this: each one a working build of what automation looks like in a different industry.",
+    chips: ["API-first", "Any industry", "Built to run unattended"],
+    stack: ["REST & GraphQL", "Web3 RPCs", "Google Apps Script", "Node.js"],
   },
 ];
 
@@ -134,15 +169,15 @@ export default function Projects() {
       <Reveal>
         <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-gray-500">03. Projects</h2>
         <h3 className="mb-3 text-4xl font-bold text-white md:text-5xl">
-          Production <span className="serif-accent text-accent-light">systems</span>
+          What I <span className="serif-accent text-accent-light">build</span>
         </h3>
         <p className="mb-12 max-w-2xl text-gray-400">
-          Running in production for Flagship Growth, an Amazon agency — moving real
-          marketplace data for real brands, every single day.
+          Systems that run businesses while nobody is watching — every one of them
+          demonstrated live in the playground below.
         </p>
       </Reveal>
 
-      <div className="grid gap-7 lg:grid-cols-3">
+      <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
         {systems.map((s, i) => (
           <Reveal key={s.title} delay={i * 0.12}>
             <TiltCard glow={s.glow} className="h-full">
