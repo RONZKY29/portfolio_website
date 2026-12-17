@@ -42,7 +42,7 @@ export default function Hero() {
             className="mb-3 font-serif text-6xl font-medium tracking-tight text-white md:text-8xl"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
-            Ron <span className="serif-accent text-accent-light">Manguiat</span>
+            Ronric <span className="serif-accent text-accent-light">Manguiat</span>
           </motion.h1>
           <motion.h2
             variants={item}

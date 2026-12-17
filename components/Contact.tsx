@@ -34,7 +34,7 @@ export default function Contact() {
           </a>
         </Reveal>
         <footer className="mt-28 border-t border-gray-800 pt-8 text-sm text-gray-600">
-          <p>Designed &amp; built by Ron Manguiat · {new Date().getFullYear()}</p>
+          <p>Designed &amp; built by Ronric Manguiat · {new Date().getFullYear()}</p>
         </footer>
       </div>
     </section>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ron Manguiat — Data Engineer",
+  title: "Ronric Manguiat — Data Engineer",
   description:
     "Data engineer and automation specialist building data pipelines, APIs, and e-commerce analytics.",
 };
