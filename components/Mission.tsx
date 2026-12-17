@@ -46,14 +46,20 @@ export default function Mission() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-5xl px-6 py-36">
-      <p className="mb-6 font-mono text-sm text-accent-light">The mission</p>
-      <p ref={ref} className="text-3xl font-bold leading-snug md:text-5xl md:leading-snug">
-        {MISSION.split(" ").map((word, i) => (
-          <span key={i}>{word} </span>
-        ))}
-      </p>
-      <OrbitSystem />
+    <section className="mx-auto max-w-6xl px-6 py-36">
+      <div className="grid items-center gap-12 md:grid-cols-2">
+        <div className="order-2 md:order-1">
+          <OrbitSystem />
+        </div>
+        <div className="order-1 md:order-2">
+          <p className="mb-6 font-mono text-sm text-accent-light">The mission</p>
+          <p ref={ref} className="text-3xl font-bold leading-snug md:text-4xl md:leading-snug">
+            {MISSION.split(" ").map((word, i) => (
+              <span key={i}>{word} </span>
+            ))}
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

@@ -87,10 +87,20 @@ export default function OrbitSystem() {
                       animation: `${ring.reverse ? "orbitSpin" : "orbitSpinRev"} ${ring.duration}s linear infinite`,
                     }}
                   >
-                    {/* layer 2: cancel this chip's static angle, center the chip */}
+                    {/* layer 2: cancel this chip's static angle, center the orb */}
                     <div style={{ transform: `translate(-50%, -50%) rotate(${-angle}deg)` }}>
-                      <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-paper2 bg-surface px-3 py-1.5 text-xs font-semibold text-ink shadow-md shadow-navy/10">
-                        <span className="text-sm">{t.emoji}</span> {t.label}
+                      <span
+                        title={t.label}
+                        className="flex h-12 w-12 items-center justify-center rounded-full border border-paper2 text-xl md:h-14 md:w-14 md:text-2xl"
+                        style={{
+                          background:
+                            "radial-gradient(circle at 30% 26%, rgba(255,255,255,0.95), rgba(255,255,255,0.18) 22%, transparent 45%), radial-gradient(circle at 50% 55%, rgb(var(--surface)), rgb(var(--line)))",
+                          boxShadow:
+                            "inset 0 -10px 16px rgb(var(--ink) / 0.18), inset 0 2px 4px rgba(255,255,255,0.35), 0 12px 24px rgb(var(--heading) / 0.28), 0 0 18px rgba(36,71,255,0.3)",
+                          textShadow: "0 3px 6px rgba(0,0,0,0.3)",
+                        }}
+                      >
+                        {t.emoji}
                       </span>
                     </div>
                   </div>
