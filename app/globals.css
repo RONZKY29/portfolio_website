@@ -4,6 +4,35 @@
 @tailwind components;
 @tailwind utilities;
 
+/* FSG theme tokens (RGB triplets so Tailwind alpha works) */
+:root {
+  --bg: 246 243 236;        /* paper #F6F3EC */
+  --surface: 255 255 255;
+  --line: 236 231 217;      /* #ECE7D9 */
+  --ink: 11 13 18;          /* #0B0D12 */
+  --heading: 15 23 42;      /* navy #0F172A */
+  --muted: 107 101 88;      /* #6B6558 */
+  --blue-tint: 232 237 255; /* #E8EDFF */
+  --dots: 11 13 18;
+  --mission-from: #cfc8b8;
+  --mission-to: #0f172a;
+}
+.dark {
+  --bg: 7 12 31;            /* deep navy-ink */
+  --surface: 15 23 42;      /* navy card #0F172A */
+  --line: 32 44 80;
+  --ink: 232 237 255;       /* soft blue text */
+  --heading: 255 255 255;
+  --muted: 154 166 207;
+  --blue-tint: 22 34 74;
+  --dots: 232 237 255;
+  --mission-from: #2b3558;
+  --mission-to: #ffffff;
+}
+
+html { background: rgb(var(--bg)); }
+body { transition: background-color .35s ease, color .35s ease; }
+
 @layer base {
   h1, h2, h3, h4 {
     font-family: "Space Grotesk", system-ui, sans-serif;
@@ -34,7 +63,7 @@
 }
 
 .halftone {
-  background-image: radial-gradient(rgba(11, 13, 18, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--dots) / 0.06) 1px, transparent 1px);
   background-size: 14px 14px;
 }
 
@@ -49,7 +78,7 @@
 }
 
 .animated-gradient-text {
-  background: linear-gradient(90deg, #0f172a, #2447ff, #8fa6ff, #0f172a);
+  background: linear-gradient(90deg, rgb(var(--heading)), #2447ff, #8fa6ff, rgb(var(--heading)));
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;

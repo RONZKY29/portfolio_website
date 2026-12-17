@@ -1,20 +1,21 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        bg: "#F6F3EC", // warm paper
-        surface: "#FFFFFF",
-        paper2: "#ECE7D9", // secondary surfaces & lines
-        ink: "#0B0D12",
-        navy: "#0F172A",
-        muted: "#6B6558",
-        accent: "#2447FF", // FSG blue
+        bg: "rgb(var(--bg) / <alpha-value>)",
+        surface: "rgb(var(--surface) / <alpha-value>)",
+        paper2: "rgb(var(--line) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        navy: "rgb(var(--heading) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        "blue-tint": "rgb(var(--blue-tint) / <alpha-value>)",
+        accent: "#2447FF",
         "accent-light": "#4663FF",
         "blue-soft": "#8FA6FF",
-        "blue-tint": "#E8EDFF",
         lime: "#D6FF3F",
         good: "#16A34A",
         bad: "#DC2626",

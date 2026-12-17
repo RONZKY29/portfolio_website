@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "#about", label: "About" },
@@ -22,16 +23,17 @@ export default function Nav() {
         <a href="#" className="font-grotesk text-lg font-bold text-white">
           RM<span className="text-lime">.</span>
         </a>
-        <div className="flex gap-6 text-sm">
+        <div className="flex items-center gap-6 text-sm">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-blue-tint transition hover:text-white"
+              className="text-[#C9D4FF] transition hover:text-white"
             >
               {link.label}
             </a>
           ))}
+          <ThemeToggle />
         </div>
       </div>
     </motion.nav>

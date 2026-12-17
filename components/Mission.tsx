@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import OrbitSystem from "./OrbitSystem";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,12 +16,18 @@ export default function Mission() {
   useEffect(() => {
     const words = ref.current?.querySelectorAll("span");
     if (!words) return;
-    const ctx = gsap.context(() => {
+    let ctx: gsap.Context;
+    const build = () => {
+      ctx?.revert();
+      const cs = getComputedStyle(document.documentElement);
+      const from = cs.getPropertyValue("--mission-from").trim();
+      const to = cs.getPropertyValue("--mission-to").trim();
+      ctx = gsap.context(() => {
       gsap.fromTo(
         words,
-        { color: "#cfc8b8" },
+        { color: from },
         {
-          color: "#0F172A",
+          color: to,
           stagger: 0.06,
           scrollTrigger: {
             trigger: ref.current,
@@ -30,8 +37,12 @@ export default function Mission() {
           },
         }
       );
-    });
-    return () => ctx.revert();
+      });
+    };
+    build();
+    const mo = new MutationObserver(build);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => { mo.disconnect(); ctx?.revert(); };
   }, []);
 
   return (
@@ -42,6 +53,7 @@ export default function Mission() {
           <span key={i}>{word} </span>
         ))}
       </p>
+      <OrbitSystem />
     </section>
   );
 }

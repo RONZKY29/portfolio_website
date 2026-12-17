@@ -50,7 +50,7 @@ export default function DataStreams() {
       ctx.clearRect(0, 0, w, h);
 
       // grid
-      ctx.strokeStyle = "rgba(15,23,42,0.06)";
+      ctx.strokeStyle = "rgba(110,134,255,0.08)";
       ctx.lineWidth = 1;
       const grid = 80;
       for (let gx = 0; gx < w; gx += grid) {
