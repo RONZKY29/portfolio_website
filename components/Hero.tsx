@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Typewriter from "./Typewriter";
+import ParticlePortrait from "./ParticlePortrait";
 import DataStreams from "./DataStreams";
 
 const container = {
@@ -77,18 +77,11 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
           className="relative mx-auto w-64 md:col-span-2 md:w-full md:max-w-sm"
         >
-          <div className="group relative overflow-hidden rounded-3xl border border-paper2 shadow-lg shadow-navy/10">
-            <Image
-              src="/ron.png"
-              alt="Ronric Manguiat"
-              width={543}
-              height={724}
-              priority
-              className="w-full saturate-[0.9] transition duration-700 group-hover:scale-105 group-hover:saturate-100"
-            />
+          <div className="relative aspect-[3/4] w-full">
+            <ParticlePortrait />
           </div>
           <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-full border border-paper2 bg-surface px-5 py-2 font-mono text-xs text-muted">
-            automation engineer
+            automation engineer · move your cursor
           </div>
         </motion.div>
       </div>
