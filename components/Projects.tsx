@@ -152,6 +152,14 @@ const demos = [
     href: "https://ronzky29.github.io/ledgerline-treasury/",
   },
   {
+    emoji: "📊",
+    field: "Agency analytics",
+    glow: "214, 255, 63",
+    title: "Brandboard",
+    description: "Amazon brand dashboard: Today strip, KPI tiles, forecast pace and severity-ranked recommendations — real freshness rules on simulated data.",
+    href: "https://ronzky29.github.io/brandboard/",
+  },
+  {
     emoji: "💛",
     field: "Non-profit",
     glow: "232, 96, 60",
