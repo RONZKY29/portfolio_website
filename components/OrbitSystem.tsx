@@ -10,7 +10,7 @@ type Tool = { label: string; slug: string; color: string; src?: string };
 
 const RINGS: { radius: number; speed: number; tools: Tool[] }[] = [
   {
-    radius: 0.22,
+    radius: 0.25,
     speed: 0.55,
     tools: [
       { label: "Claude", slug: "claude", color: "#D97757" },
@@ -19,7 +19,7 @@ const RINGS: { radius: number; speed: number; tools: Tool[] }[] = [
     ],
   },
   {
-    radius: 0.345,
+    radius: 0.39,
     speed: -0.34,
     tools: [
       { label: "Amazon", slug: "amazon", color: "#FF9900", src: "https://unpkg.com/simple-icons@9.21.0/icons/amazon.svg" },
@@ -29,7 +29,7 @@ const RINGS: { radius: number; speed: number; tools: Tool[] }[] = [
     ],
   },
   {
-    radius: 0.47,
+    radius: 0.53,
     speed: 0.22,
     tools: [
       { label: "Google Sheets", slug: "googlesheets", color: "#34A853" },
@@ -67,7 +67,7 @@ export default function OrbitSystem() {
       const H = wrap.offsetHeight;
       const cx = W / 2;
       const cy = H / 2;
-      const base = Math.min(W, 760);
+      const base = Math.min(W, 840);
 
       FLAT.forEach((p, i) => {
         const ring = RINGS[p.ring];
@@ -107,7 +107,7 @@ export default function OrbitSystem() {
   return (
     <div
       ref={wrapRef}
-      className="relative mx-auto my-4 h-[400px] w-full max-w-[760px] md:h-[660px]"
+      className="relative mx-auto my-4 h-[420px] w-full max-w-[840px] md:h-[700px]"
       aria-hidden
     >
       <style>{`
@@ -120,7 +120,7 @@ export default function OrbitSystem() {
           key={ri}
           className="absolute left-1/2 top-1/2 rounded-full border border-paper2"
           style={{
-            width: `calc(min(100%, 760px) * ${ring.radius * 2})`,
+            width: `calc(min(100%, 840px) * ${ring.radius * 2})`,
             aspectRatio: "1",
             transform: `translate(-50%, -50%) scaleY(${Y_SQUASH})`,
           }}
@@ -156,7 +156,14 @@ export default function OrbitSystem() {
           animation: "corePulse 3.5s ease-in-out infinite",
         }}
       >
-        ⚛️
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="white" strokeWidth="1.1" opacity="0.9" />
+          <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="white" strokeWidth="1.1" opacity="0.9" transform="rotate(60 12 12)" />
+          <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="white" strokeWidth="1.1" opacity="0.9" transform="rotate(-60 12 12)" />
+          <circle cx="12" cy="12" r="2.1" fill="#D6FF3F" />
+          <circle cx="12" cy="7.8" r="1" fill="white" />
+          <circle cx="16.5" cy="14.5" r="1" fill="white" />
+        </svg>
         <span className="absolute -bottom-7 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
           automation core
         </span>

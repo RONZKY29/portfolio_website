@@ -98,6 +98,20 @@ export default function ParticlePortrait() {
       const points = new THREE.Points(geo, mat);
       const scene = new THREE.Scene();
       scene.add(points);
+
+      // shooting-star streaks: one trailing segment per particle
+      const spos = new Float32Array(N * 6);
+      const sgeo = new THREE.BufferGeometry();
+      sgeo.setAttribute("position", new THREE.BufferAttribute(spos, 3));
+      const smat = new THREE.LineBasicMaterial({
+        color: 0xaebdff,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthTest: false,
+      });
+      const streaks = new THREE.LineSegments(sgeo, smat);
+      scene.add(streaks);
       const cam = new THREE.OrthographicCamera(-CW / 2, CW / 2, CH / 2, -CH / 2, -10, 10);
 
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
@@ -121,24 +135,36 @@ export default function ParticlePortrait() {
         // crossfade: solid photo gone by p=0.18
         if (imgRef.current) imgRef.current.style.opacity = String(Math.max(0, 1 - p * 6));
         mat.opacity = p < 0.02 ? 0 : Math.max(0, 1 - p * 0.85);
+        if (p < 0.02) smat.opacity = 0;
         mat.size = scale * (1.35 + p * 2.2); // dots grow as they fly
 
         if (mat.opacity > 0) {
           const spread = Math.pow(p, 1.5) * maxR;
+          const streak = p * p * 110;
           for (let i = 0; i < N; i++) {
             const i3 = i * 3;
             const wig = p * (1 - p) * 26;
-            pos[i3] = home[i3] + dirx[i] * spread * distf[i] + Math.sin(t * 1.3 + phase[i]) * wig;
-            pos[i3 + 1] = home[i3 + 1] + diry[i] * spread * distf[i] + Math.cos(t * 1.1 + phase[i] * 1.7) * wig;
+            const x = home[i3] + dirx[i] * spread * distf[i] + Math.sin(t * 1.3 + phase[i]) * wig;
+            const y = home[i3 + 1] + diry[i] * spread * distf[i] + Math.cos(t * 1.1 + phase[i] * 1.7) * wig;
+            pos[i3] = x;
+            pos[i3 + 1] = y;
+            // trail behind the direction of travel — shooting star
+            const i6 = i * 6;
+            spos[i6] = x; spos[i6 + 1] = y; spos[i6 + 2] = 0;
+            spos[i6 + 3] = x - dirx[i] * streak * distf[i];
+            spos[i6 + 4] = y - diry[i] * streak * distf[i];
+            spos[i6 + 5] = 0;
           }
           geo.attributes.position.needsUpdate = true;
+          sgeo.attributes.position.needsUpdate = true;
+          smat.opacity = Math.max(0, p * 0.5 * (1.1 - p));
         }
         renderer!.render(scene, cam);
         raf = requestAnimationFrame(tick);
       };
       tick();
 
-      (wrap as any).__cleanup = () => { geo.dispose(); mat.dispose(); };
+      (wrap as any).__cleanup = () => { geo.dispose(); mat.dispose(); sgeo.dispose(); smat.dispose(); };
     };
     img.onerror = () => setFallback(true);
 
