@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 
@@ -69,7 +70,12 @@ const PHASES = [
   },
 ];
 
+const STEP = 1.15; // seconds per phase in the auto-played sequence
+
 export default function Transformation() {
+  const seqRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(seqRef, { once: true, margin: "-120px" });
+
   return (
     <section id="transformation" className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
@@ -83,15 +89,9 @@ export default function Transformation() {
         </p>
       </Reveal>
 
-      <div className="relative">
-        {/* animated connecting line */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-          className="absolute left-0 right-0 top-8 hidden lg:block"
-        >
+      <div className="relative" ref={seqRef}>
+        {/* connecting line: draws itself segment by segment, then flows */}
+        <div className="absolute left-0 right-0 top-8 hidden lg:block">
           <style>{`
             @keyframes dashFlow { to { stroke-dashoffset: -26; } }
             @keyframes pulseRun { 0% { left: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
@@ -101,11 +101,15 @@ export default function Transformation() {
           `}</style>
           <svg className="h-[4px] w-full" preserveAspectRatio="none" viewBox="0 0 100 4">
             <line x1="0" y1="2" x2="100" y2="2" stroke="rgb(var(--line))" strokeWidth="2" />
-            <line
+            {/* the drawing stroke */}
+            <motion.line
               x1="0" y1="2" x2="100" y2="2"
-              stroke="url(#connGrad)" strokeWidth="2"
-              strokeDasharray="7 6"
-              style={{ animation: "dashFlow 1.2s linear infinite" }}
+              stroke="url(#connGrad)" strokeWidth="2.4"
+              strokeDasharray="100"
+              initial={{ strokeDashoffset: 100 }}
+              animate={inView ? { strokeDashoffset: 0 } : {}}
+              transition={{ duration: STEP * 3, delay: STEP * 0.5, ease: "linear" }}
+              style={{ filter: "drop-shadow(0 0 4px rgba(139,124,255,0.8))" }}
             />
             <defs>
               <linearGradient id="connGrad" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
@@ -115,20 +119,38 @@ export default function Transformation() {
               </linearGradient>
             </defs>
           </svg>
-          <span
-            className="pulse-dot absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-lime"
-            style={{ animation: "pulseRun 3.2s linear infinite", boxShadow: "0 0 10px #D6FF3F" }}
-          />
-          <span
-            className="pulse-dot absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-blue-soft"
-            style={{ animation: "pulseRun 3.2s linear 1.6s infinite", boxShadow: "0 0 10px #8FA6FF" }}
-          />
-        </motion.div>
+          {/* after the draw completes: flowing dashes + traveling pulses */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ delay: STEP * 3.6, duration: 0.6 }}
+            className="absolute inset-0"
+          >
+            <svg className="h-[4px] w-full" preserveAspectRatio="none" viewBox="0 0 100 4">
+              <line
+                x1="0" y1="2" x2="100" y2="2"
+                stroke="url(#connGrad)" strokeWidth="2"
+                strokeDasharray="7 6"
+                style={{ animation: "dashFlow 1.2s linear infinite" }}
+              />
+            </svg>
+            <span
+              className="pulse-dot absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-lime"
+              style={{ animation: "pulseRun 3.2s linear infinite", boxShadow: "0 0 10px #D6FF3F" }}
+            />
+            <span
+              className="pulse-dot absolute top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-blue-soft"
+              style={{ animation: "pulseRun 3.2s linear 1.6s infinite", boxShadow: "0 0 10px #8FA6FF" }}
+            />
+          </motion.div>
+        </div>
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-4">
           {PHASES.map((p, i) => (
-            <Reveal key={p.n} delay={i * 0.15}>
-              <div className="relative">
-                <div
+            <div key={p.n} className="relative">
+                <motion.div
+                  initial={{ scale: 0, rotate: -90 }}
+                  animate={inView ? { scale: 1, rotate: 0 } : {}}
+                  transition={{ delay: i * STEP, type: "spring", stiffness: 220, damping: 14 }}
                   className="orb-float relative z-10 mb-5 inline-flex h-16 w-16 items-center justify-center rounded-full"
                   style={{
                     animationDelay: `${i * 0.6}s`,
@@ -138,7 +160,12 @@ export default function Transformation() {
                   }}
                 >
                   {p.icon}
-                </div>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 28 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: i * STEP + 0.3, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+                >
                 <TiltCard glow={p.glow} className="h-full">
                   <div className="flex h-full flex-col p-6">
                     <p className="mb-1 font-mono text-[11px] tracking-[0.25em]" style={{ color: `rgb(${p.glow})` }}>
@@ -158,8 +185,8 @@ export default function Transformation() {
                     </p>
                   </div>
                 </TiltCard>
-              </div>
-            </Reveal>
+                </motion.div>
+            </div>
           ))}
         </div>
       </div>

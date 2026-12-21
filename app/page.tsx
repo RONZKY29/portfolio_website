@@ -8,6 +8,7 @@ import Mission from "@/components/Mission";
 import Transformation from "@/components/Transformation";
 import TechMarquee from "@/components/TechMarquee";
 import Hero from "@/components/Hero";
+import MeteorBurst from "@/components/MeteorBurst";
 import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
@@ -21,6 +22,7 @@ export default function Home() {
         <CursorGlow />
         <Grain />
         <Nav />
+        <MeteorBurst />
         <Hero />
         <StatsStrip />
         <Mission />
