@@ -36,7 +36,7 @@ export default function Hero() {
             variants={item}
             className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-muted"
           >
-            Automation · Data · AI
+            Automation · AI · Emerging Tech
           </motion.p>
           <motion.h1
             variants={item}
@@ -51,9 +51,9 @@ export default function Hero() {
             <Typewriter />
           </motion.h2>
           <motion.p variants={item} className="mb-10 max-w-lg text-lg text-muted">
-            Crafting systems with <span className="serif-accent text-navy">clarity &amp; motion</span> —
-            across e-commerce, real estate, healthcare, web3 and beyond. Manual work
-            becomes pipelines; data becomes decisions.
+            I don&apos;t automate tasks — I <span className="serif-accent text-accent">transform businesses</span>.
+            Every workflow mapped, the repetitive made automatic, AI layered where it earns
+            its keep — while the quality your customers feel never drops.
           </motion.p>
           <motion.div variants={item} className="flex gap-4">
             <a

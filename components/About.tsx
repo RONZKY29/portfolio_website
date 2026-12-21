@@ -32,18 +32,21 @@ export default function About() {
         <Reveal delay={0.1} className="md:col-span-3">
           <div className="space-y-4 text-muted">
             <p>
-              I&apos;m an automation engineer. Whatever the industry — e-commerce,
-              real estate, healthcare, web3, non-profits — the pattern is the same:
-              scattered data, manual work, hours lost. I replace that with pipelines,
-              integrations, and reports that run themselves.
+              I&apos;m a business transformation engineer. I don&apos;t show up to automate
+              one task — I map how the whole operation actually runs, then rebuild it:
+              the repetitive becomes automatic, scattered data becomes one source of
+              truth, and AI is wired in only where it genuinely earns its keep.
             </p>
             <p>
-              I&apos;ve built direct API integrations (no wrapper libraries), automated
-              daily data pulls with GitHub Actions, wired CRMs end to end, and connected
-              live business data to AI assistants so insights are one question away.
+              In practice that means direct API integrations with no wrapper libraries,
+              pipelines that wake themselves on schedule, CRMs that work the team instead
+              of the other way around, and MCP servers that let anyone question live
+              business data in plain English — a migration into emerging tech that never
+              gambles with the workflows already making money.
             </p>
             <p>
-              When something gets done manually twice, I automate it the third time.
+              The rule every build answers to: the business gets faster, and the quality
+              your customers feel never drops.
             </p>
           </div>
         </Reveal>
@@ -52,9 +55,10 @@ export default function About() {
             <h4 className="mb-4 font-semibold text-navy">Quick facts</h4>
             <ul className="space-y-3 text-sm text-muted">
               <li>📍 Based in the Philippines</li>
-              <li>💼 Automation across 6+ industries</li>
+              <li>🏢 Whole-business transformation, not point fixes</li>
               <li>🔌 API-first: no wrappers, raw integrations</li>
-              <li>🤖 Building AI-assisted reporting workflows</li>
+              <li>🤖 AI &amp; MCP layered where they earn their keep</li>
+              <li>🛡️ Workflow quality guarded at every step</li>
             </ul>
           </div>
         </Reveal>

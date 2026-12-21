@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 
 const phrases = [
-  "e-commerce.",
-  "real estate.",
-  "healthcare.",
-  "web3.",
-  "non-profits.",
-  "your business.",
+  "end to end.",
+  "with AI that earns its keep.",
+  "into emerging tech.",
+  "without breaking what works.",
+  "while quality holds.",
 ];
 
 export default function Typewriter() {
@@ -40,7 +39,7 @@ export default function Typewriter() {
 
   return (
     <span>
-      Automation for{" "}
+      Transforming business{" "}
       <span className="bg-gradient-to-r from-accent via-blue-soft to-accent bg-clip-text text-transparent">
         {text}
       </span>

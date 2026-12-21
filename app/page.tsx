@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Grain from "@/components/Grain";
 import StatsStrip from "@/components/StatsStrip";
 import Mission from "@/components/Mission";
+import Transformation from "@/components/Transformation";
 import TechMarquee from "@/components/TechMarquee";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -23,6 +24,7 @@ export default function Home() {
         <Hero />
         <StatsStrip />
         <Mission />
+        <Transformation />
         <Skills />
         <About />
         <TechMarquee />

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ronric Manguiat — Data Engineer",
+  title: "Ronric Manguiat — Business Automation & Transformation",
   description:
-    "Data engineer and automation specialist building data pipelines, APIs, and e-commerce analytics.",
+    "I automate businesses end to end and move them into emerging technologies — AI, MCP, modern data systems — without breaking the workflows that already work.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

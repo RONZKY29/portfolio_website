@@ -8,7 +8,7 @@ import OrbitSystem from "./OrbitSystem";
 gsap.registerPlugin(ScrollTrigger);
 
 const MISSION =
-  "Every business runs on repetitive work. I turn that work into systems — pipelines that pull the data, reports that write themselves, tools that answer before you ask. So the business grows while you sleep.";
+  "I don’t automate a department — I transform the whole operation. Every workflow mapped, the repetitive made automatic, AI and emerging tech layered in where they earn their keep. The business runs faster, and the quality your customers feel never drops.";
 
 export default function Mission() {
   const ref = useRef<HTMLParagraphElement>(null);

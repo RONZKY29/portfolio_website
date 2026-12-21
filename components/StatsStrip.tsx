@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
 const stats = [
-  { value: 15, suffix: "+", label: "businesses automated" },
-  { value: 6, suffix: "", label: "industries served" },
+  { value: 15, suffix: "+", label: "businesses transformed" },
+  { value: 6, suffix: "", label: "industries modernized" },
   { value: 10, suffix: "k+", label: "manual hours eliminated" },
   { value: 1, suffix: "M+", label: "data points processed daily" },
 ];
