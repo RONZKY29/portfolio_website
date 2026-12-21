@@ -67,7 +67,7 @@ export default function OrbitSystem() {
       const H = wrap.offsetHeight;
       const cx = W / 2;
       const cy = H / 2;
-      const base = Math.min(W, 560);
+      const base = Math.min(W, 760);
 
       FLAT.forEach((p, i) => {
         const ring = RINGS[p.ring];
@@ -107,7 +107,7 @@ export default function OrbitSystem() {
   return (
     <div
       ref={wrapRef}
-      className="relative mx-auto my-4 h-[360px] w-full max-w-[560px] md:h-[520px]"
+      className="relative mx-auto my-4 h-[400px] w-full max-w-[760px] md:h-[660px]"
       aria-hidden
     >
       <style>{`
@@ -120,7 +120,7 @@ export default function OrbitSystem() {
           key={ri}
           className="absolute left-1/2 top-1/2 rounded-full border border-paper2"
           style={{
-            width: `calc(min(100%, 560px) * ${ring.radius * 2})`,
+            width: `calc(min(100%, 760px) * ${ring.radius * 2})`,
             aspectRatio: "1",
             transform: `translate(-50%, -50%) scaleY(${Y_SQUASH})`,
           }}
@@ -139,7 +139,7 @@ export default function OrbitSystem() {
             />
             <circle
               ref={(el) => { dotRefs.current[i] = el; }}
-              r="2.4"
+              r="3"
               fill={i % 2 ? "#D6FF3F" : "#8FA6FF"}
               style={{ filter: `drop-shadow(0 0 4px ${i % 2 ? "#D6FF3F" : "#8FA6FF"})` }}
             />
@@ -149,7 +149,7 @@ export default function OrbitSystem() {
 
       {/* core */}
       <div
-        className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-blue-soft/40 text-3xl md:h-28 md:w-28"
+        className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-blue-soft/40 text-4xl md:h-36 md:w-36"
         style={{
           zIndex: 100,
           background: "radial-gradient(circle at 35% 30%, #4663FF, #2447FF 55%, #0F172A)",
@@ -171,7 +171,7 @@ export default function OrbitSystem() {
         >
           <span
             title={t.label}
-            className="flex h-12 w-12 items-center justify-center rounded-full md:h-14 md:w-14"
+            className="flex h-14 w-14 items-center justify-center rounded-full md:h-[68px] md:w-[68px]"
             style={{
               background: `radial-gradient(circle at 30% 26%, rgba(255,255,255,0.8), rgba(255,255,255,0.12) 26%, transparent 48%), radial-gradient(circle at 50% 58%, color-mix(in srgb, ${t.color}, white 12%), color-mix(in srgb, ${t.color}, black 38%))`,
               border: "1px solid rgba(255,255,255,0.25)",
