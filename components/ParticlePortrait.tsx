@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-/* Portrait rendered as thousands of flowing hair-like strands (like the
-   reference video): each sampled pixel grows a filament that sways with
-   noise and scatters from the cursor. Photo fallback for mobile/reduced motion. */
-
-const SEGS = 3; // segments per strand
+/* Solid portrait that DISSOLVES INTO PARTICLES as you scroll down
+   (and reassembles scrolling back) — like the reference video.
+   Photo-only fallback for mobile / reduced motion. */
 
 export default function ParticlePortrait() {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
@@ -34,138 +33,112 @@ export default function ParticlePortrait() {
       if (disposed) return;
       const W = wrap.offsetWidth;
       const H = wrap.offsetHeight;
+      // canvas is bigger than the card so particles can fly past its edges
+      const PAD = 1.9;
+      const CW = W * PAD, CH = H * PAD;
 
-      const SW = 92;
+      const SW = 150;
       const SH = Math.round((SW * img.height) / img.width);
       const cv = document.createElement("canvas");
       cv.width = SW; cv.height = SH;
-      const cx2 = cv.getContext("2d")!;
-      cx2.drawImage(img, 0, 0, SW, SH);
-      const px = cx2.getImageData(0, 0, SW, SH).data;
+      const c2 = cv.getContext("2d")!;
+      c2.drawImage(img, 0, 0, SW, SH);
+      const px = c2.getImageData(0, 0, SW, SH).data;
 
-      const scale = Math.min(W / SW, H / SH) * 0.9;
-
-      // build strands
+      const scale = Math.min(W / SW, H / SH);
       const home: number[] = [];
-      const dir: number[] = [];
-      const len: number[] = [];
+      const cols: number[] = [];
+      const dirx: number[] = [];
+      const diry: number[] = [];
+      const distf: number[] = [];
       const phase: number[] = [];
-      const speed: number[] = [];
-      const colByStrand: number[] = [];
       for (let y = 0; y < SH; y++) {
         for (let x = 0; x < SW; x++) {
           const i = (y * SW + x) * 4;
           if (px[i + 3] < 40) continue;
           const wx = (x - SW / 2) * scale;
           const wy = (SH / 2 - y) * scale;
-          home.push(wx, wy);
-          // flow direction: radial from portrait center + jitter (video look)
-          const base = Math.atan2(wy, wx);
-          dir.push(base + (Math.random() - 0.5) * 1.1);
-          const lum = (px[i] + px[i + 1] + px[i + 2]) / 765;
-          len.push(scale * (1.5 + (1 - lum) * 3.2 + Math.random() * 1.2));
+          home.push(wx, wy, 0);
+          cols.push(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255);
+          // scatter direction: radial + upward bias + randomness (wind)
+          const a = Math.atan2(wy, wx) + (Math.random() - 0.5) * 1.3;
+          dirx.push(Math.cos(a) * 0.7 + (Math.random() - 0.5) * 0.6);
+          diry.push(Math.sin(a) * 0.7 + 0.55 + Math.random() * 0.5);
+          distf.push(0.45 + Math.random() * 1.1);
           phase.push(Math.random() * Math.PI * 2);
-          speed.push(0.6 + Math.random() * 1.1);
-          colByStrand.push(px[i] / 255, px[i + 1] / 255, px[i + 2] / 255);
         }
       }
-      const N = home.length / 2;
-      const root = new Float32Array(home);
-      const vel = new Float32Array(N * 2);
+      const N = home.length / 3;
+      const pos = new Float32Array(home);
 
-      // line segments: SEGS per strand, 2 verts per seg
-      const VPS = SEGS * 2;
-      const pos = new Float32Array(N * VPS * 3);
-      const col = new Float32Array(N * VPS * 3);
-      for (let s = 0; s < N; s++) {
-        const r = colByStrand[s * 3], g = colByStrand[s * 3 + 1], b = colByStrand[s * 3 + 2];
-        for (let v = 0; v < VPS; v++) {
-          const k = (s * VPS + v) * 3;
-          const fade = 1 - (Math.floor(v / 2) / SEGS) * 0.55; // tips fade out
-          col[k] = r * fade + (1 - fade) * 0.95;
-          col[k + 1] = g * fade + (1 - fade) * 0.94;
-          col[k + 2] = b * fade + (1 - fade) * 0.9;
-        }
-      }
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
-      const mat = new THREE.LineBasicMaterial({
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.85,
-      });
-      const lines = new THREE.LineSegments(geo, mat);
-      const scene = new THREE.Scene();
-      scene.add(lines);
-      const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -10, 10);
+      geo.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3));
 
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(W, H);
+      // round dot sprite
+      const dot = document.createElement("canvas");
+      dot.width = dot.height = 64;
+      const dctx = dot.getContext("2d")!;
+      const grad = dctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(255,255,255,1)");
+      grad.addColorStop(0.7, "rgba(255,255,255,1)");
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      dctx.fillStyle = grad;
+      dctx.beginPath(); dctx.arc(32, 32, 32, 0, Math.PI * 2); dctx.fill();
+
+      const mat = new THREE.PointsMaterial({
+        size: scale * 1.35,
+        vertexColors: true,
+        map: new THREE.CanvasTexture(dot),
+        transparent: true,
+        alphaTest: 0.2,
+        opacity: 1,
+        depthTest: false,
+      });
+      const points = new THREE.Points(geo, mat);
+      const scene = new THREE.Scene();
+      scene.add(points);
+      const cam = new THREE.OrthographicCamera(-CW / 2, CW / 2, CH / 2, -CH / 2, -10, 10);
+
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+      renderer.setSize(CW, CH);
       renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      Object.assign(renderer.domElement.style, {
+        position: "absolute",
+        left: `${-(CW - W) / 2}px`,
+        top: `${-(CH - H) / 2}px`,
+        pointerEvents: "none",
+      });
       wrap.appendChild(renderer.domElement);
 
-      let mx = 99999, my = 99999;
-      const onMove = (e: MouseEvent) => {
-        const r = wrap.getBoundingClientRect();
-        mx = e.clientX - r.left - W / 2;
-        my = -(e.clientY - r.top - H / 2);
-      };
-      const onLeave = () => { mx = 99999; my = 99999; };
-      window.addEventListener("mousemove", onMove);
-      window.addEventListener("mouseout", onLeave);
-
-      const R = W * 0.16;
+      const maxR = W * 1.05; // how far particles fly
       let t = 0;
       const tick = () => {
         t += 0.016;
-        for (let s = 0; s < N; s++) {
-          const s2 = s * 2;
-          const hx = home[s2], hy = home[s2 + 1];
-          let x = root[s2], y = root[s2 + 1];
-          const dx = x - mx, dy = y - my;
-          const d2 = dx * dx + dy * dy;
-          let agitate = 0;
-          if (d2 < R * R) {
-            const d = Math.sqrt(d2) || 1;
-            const f = ((R - d) / R) * 3.4;
-            vel[s2] += (dx / d) * f;
-            vel[s2 + 1] += (dy / d) * f;
-            agitate = (R - d) / R;
-          }
-          vel[s2] += (hx - x) * 0.055;
-          vel[s2 + 1] += (hy - y) * 0.055;
-          vel[s2] *= 0.83;
-          vel[s2 + 1] *= 0.83;
-          x += vel[s2]; y += vel[s2 + 1];
-          root[s2] = x; root[s2 + 1] = y;
+        // scroll progress: dissolve over the first ~70% of the hero's height
+        const sp = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.7)));
+        const p = sp * sp * (3 - 2 * sp); // smoothstep
+        // crossfade: solid photo gone by p=0.18
+        if (imgRef.current) imgRef.current.style.opacity = String(Math.max(0, 1 - p * 6));
+        mat.opacity = p < 0.02 ? 0 : Math.max(0, 1 - p * 0.85);
+        mat.size = scale * (1.35 + p * 2.2); // dots grow as they fly
 
-          // grow the filament with sway + curl
-          const sway = Math.sin(t * speed[s] + phase[s]) * (0.22 + agitate * 1.4);
-          const a0 = dir[s] + sway;
-          const L = len[s] / SEGS;
-          let pxx = x, pyy = y, ang = a0;
-          const base = (s * VPS) * 3;
-          for (let seg = 0; seg < SEGS; seg++) {
-            const o = base + seg * 6;
-            pos[o] = pxx; pos[o + 1] = pyy; pos[o + 2] = 0;
-            ang += sway * 0.6 + 0.08 * Math.sin(t * 0.7 + phase[s] + seg);
-            pxx += Math.cos(ang) * L;
-            pyy += Math.sin(ang) * L;
-            pos[o + 3] = pxx; pos[o + 4] = pyy; pos[o + 5] = 0;
+        if (mat.opacity > 0) {
+          const spread = Math.pow(p, 1.5) * maxR;
+          for (let i = 0; i < N; i++) {
+            const i3 = i * 3;
+            const wig = p * (1 - p) * 26;
+            pos[i3] = home[i3] + dirx[i] * spread * distf[i] + Math.sin(t * 1.3 + phase[i]) * wig;
+            pos[i3 + 1] = home[i3 + 1] + diry[i] * spread * distf[i] + Math.cos(t * 1.1 + phase[i] * 1.7) * wig;
           }
+          geo.attributes.position.needsUpdate = true;
         }
-        geo.attributes.position.needsUpdate = true;
         renderer!.render(scene, cam);
         raf = requestAnimationFrame(tick);
       };
       tick();
 
-      (wrap as any).__cleanup = () => {
-        window.removeEventListener("mousemove", onMove);
-        window.removeEventListener("mouseout", onLeave);
-        geo.dispose(); mat.dispose();
-      };
+      (wrap as any).__cleanup = () => { geo.dispose(); mat.dispose(); };
     };
     img.onerror = () => setFallback(true);
 
@@ -173,10 +146,7 @@ export default function ParticlePortrait() {
       disposed = true;
       cancelAnimationFrame(raf);
       (wrap as any).__cleanup?.();
-      if (renderer) {
-        renderer.dispose();
-        renderer.domElement.remove();
-      }
+      if (renderer) { renderer.dispose(); renderer.domElement.remove(); }
     };
   }, []);
 
@@ -186,5 +156,15 @@ export default function ParticlePortrait() {
       <img src="/ron.png" alt="Ronric Manguiat" className="w-full rounded-3xl border border-paper2" />
     );
   }
-  return <div ref={wrapRef} className="h-full w-full" aria-label="Ronric Manguiat" />;
+  return (
+    <div ref={wrapRef} className="relative h-full w-full" aria-label="Ronric Manguiat">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={imgRef}
+        src="/ron.png"
+        alt="Ronric Manguiat"
+        className="h-full w-full rounded-3xl border border-paper2 object-cover shadow-lg shadow-navy/20"
+      />
+    </div>
+  );
 }

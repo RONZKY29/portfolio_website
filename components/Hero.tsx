@@ -81,7 +81,7 @@ export default function Hero() {
             <ParticlePortrait />
           </div>
           <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-full border border-paper2 bg-surface px-5 py-2 font-mono text-xs text-muted">
-            automation engineer · move your cursor
+            automation engineer · scroll down
           </div>
         </motion.div>
       </div>
