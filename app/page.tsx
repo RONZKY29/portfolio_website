@@ -42,13 +42,9 @@ export default function Home() {
         <SectionThread />
         <Slide><SystemFlow /></Slide>
         <SectionThread />
-        <Slide><Lab /></Slide>
+        <Slide><Lab /><StatsStrip /></Slide>
         <SectionThread />
-        <Slide><StatsStrip /></Slide>
-        <SectionThread />
-        <Slide><About /></Slide>
-        <SectionThread />
-        <Slide><Credentials /></Slide>
+        <Slide><About /><Credentials /></Slide>
         <SectionThread />
         <Slide><Offer /></Slide>
         <SectionThread />

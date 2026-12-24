@@ -43,7 +43,7 @@ export default function Loader() {
       return;
     }
     const t0 = performance.now();
-    const DUR = 4000; // full cinematic intro — Skip stays one keypress away
+    const DUR = 3000; // cinematic but brisk — Skip stays one keypress away
     const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
     const tick = (t: number) => {
       const raw = Math.min(1, (t - t0) / DUR);
@@ -52,8 +52,8 @@ export default function Loader() {
       else finish();
     };
     timers.current.raf = requestAnimationFrame(tick);
-    // one word per second: 0.3s in, ~0.4s held fully legible, 0.3s out
-    timers.current.word = setInterval(() => setWord((x) => (x + 1) % WORDS.length), 1000);
+    // 4 words across 3s: 0.25s in, ~0.25s held fully legible, 0.25s out
+    timers.current.word = setInterval(() => setWord((x) => (x + 1) % WORDS.length), 750);
     skipRef.current?.focus();
     const trap = (e: KeyboardEvent) => {
       // guard on the button existing: the trap disarms itself once the overlay leaves
@@ -94,7 +94,7 @@ export default function Loader() {
                 initial={{ opacity: 0, filter: "blur(10px)", y: 10 }}
                 animate={{ opacity: 0.9, filter: "blur(0px)", y: 0 }}
                 exit={{ opacity: 0, filter: "blur(10px)", y: -10 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
                 className="serif-accent text-5xl md:text-6xl"
               >
                 {WORDS[word]}

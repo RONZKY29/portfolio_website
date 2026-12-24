@@ -58,7 +58,7 @@ WHAT IS REAL VS SYNTHETIC (honesty contract)
   deliverables really download. In live-model mode a real LLM plans and calls tools; without a
   key the hub runs a labeled tool-sandbox (real tools, scripted plan). Modes are never hidden.
 - Site metrics (15+ brands automated, 09 live deployments, 06 platforms integrated, 07 agents
-  & jobs on schedule) are the verified claims published on the Highlights section.
+  & jobs on schedule) are the verified claims published as the proof band under the Automation Lab.
 
 HIRING / ENGAGEMENT (what working together looks like)
 - Three engagements: (1) Automation Audit — 1 week, fixed fee: a map of where the team's

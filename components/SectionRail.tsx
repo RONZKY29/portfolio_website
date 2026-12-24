@@ -14,11 +14,9 @@ const SECTIONS: [string, string, string][] = [
   ["expertise", "04", "Expertise"],
   ["architecture", "05", "System"],
   ["lab", "06", "Lab"],
-  ["highlights", "07", "Highlights"],
-  ["about", "08", "About"],
-  ["credentials", "09", "Credentials"],
-  ["offer", "10", "Start"],
-  ["contact", "11", "Contact"],
+  ["about", "07", "About"],
+  ["offer", "08", "Start"],
+  ["contact", "09", "Contact"],
 ];
 
 export default function SectionRail() {

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import Reveal from "./Reveal";
 
 const stats = [
   { n: "01", value: "15+", label: "Brands automated", sub: "across agency engagements · 2021–2026", href: "#about" },
@@ -50,24 +49,7 @@ function CountUp({ value }: { value: string }) {
 
 export default function StatsStrip() {
   return (
-    <section id="highlights" className="mx-auto max-w-6xl px-6 py-24">
-      <Reveal>
-        <div className="mb-10 flex items-center gap-4">
-          <span className="relative h-px flex-1 overflow-visible bg-paper2/50">
-            <motion.span
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.1, ease: "easeOut" }}
-              className="absolute inset-0 origin-left bg-gradient-to-r from-transparent via-accent to-accent"
-              style={{ boxShadow: "0 0 12px rgb(var(--accent) / 0.8)" }}
-            />
-          </span>
-          <span className="rounded-full border border-paper2 bg-surface px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
-            07 · Highlights
-          </span>
-        </div>
-      </Reveal>
+    <section aria-label="Proof in numbers" className="mx-auto max-w-6xl px-6 pb-24 pt-2">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <motion.a

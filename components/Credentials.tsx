@@ -19,10 +19,10 @@ export default function Credentials() {
   const [cat, setCat] = useState<(typeof CATS)[number]>("All");
   const shown = CREDS.filter((c: any) => cat === "All" || c.cat === cat);
   return (
-    <section id="credentials" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="credentials" className="mx-auto max-w-6xl px-6 pb-28 pt-4">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">09 / Credentials & Proof</p>
-        <h2 className="mb-6 text-4xl font-bold text-navy md:text-5xl">
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">Credentials &amp; proof</p>
+        <h2 className="mb-6 text-2xl font-bold text-navy md:text-3xl">
           Verified <span className="serif-accent">work</span> &amp; trust
         </h2>
         <div className="mb-10 flex flex-wrap items-center gap-2">

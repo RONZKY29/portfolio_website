@@ -13,9 +13,7 @@ const links = [
   { href: "#expertise", label: "Expertise" },
   { href: "#architecture", label: "System" },
   { href: "#lab", label: "Lab" },
-  { href: "#highlights", label: "Highlights" },
   { href: "#about", label: "About" },
-  { href: "#credentials", label: "Credentials" },
 ];
 
 export default function Nav() {
@@ -23,7 +21,7 @@ export default function Nav() {
   const [menu, setMenu] = useState(false);
   const ready = useLoaderReady();
   useEffect(() => {
-    const ids = ["home", "work", "stack", "expertise", "architecture", "lab", "highlights", "about", "credentials", "contact"];
+    const ids = ["home", "work", "stack", "expertise", "architecture", "lab", "about", "contact"];
     const obs = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-40% 0px -55% 0px" }
