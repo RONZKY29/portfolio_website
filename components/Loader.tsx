@@ -18,14 +18,16 @@ export default function Loader() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) { setDone(true); return; }
     const t0 = performance.now();
+    const DUR = 1800; // one beat per word, then done — eased so the count lands, not rushes
+    const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
     const tick = (t: number) => {
-      const p = Math.min(100, Math.round(((t - t0) / 800) * 100));
+      const p = Math.min(100, Math.round(easeOut(Math.min(1, (t - t0) / DUR)) * 100));
       setN(p);
       if (p < 100) timers.current.raf = requestAnimationFrame(tick);
       else finish();
     };
     timers.current.raf = requestAnimationFrame(tick);
-    timers.current.word = setInterval(() => setWord((x) => (x + 1) % WORDS.length), 380);
+    timers.current.word = setInterval(() => setWord((x) => (x + 1) % WORDS.length), 450);
     skipRef.current?.focus();
     const trap = (e: KeyboardEvent) => { if (e.key === "Tab") { e.preventDefault(); skipRef.current?.focus(); } };
     document.addEventListener("keydown", trap);
