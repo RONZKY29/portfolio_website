@@ -103,7 +103,7 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
             transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
             onClick={(e) => e.stopPropagation()}
             id="inquiry-panel"
-            className="relative grid max-h-[88vh] w-full max-w-3xl gap-8 overflow-y-auto overscroll-contain rounded-2xl border border-white/12 bg-[#101014] p-8 shadow-2xl shadow-black/60 md:grid-cols-5"
+            className="relative grid max-h-[88vh] w-full max-w-3xl gap-8 overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#101014] p-8 shadow-2xl shadow-black/60 md:grid-cols-5"
           >
             <Confetti />
             <button onClick={onClose} data-autofocus aria-label="Close inquiry form" className="absolute right-4 top-3 font-mono text-sm text-white/40 hover:text-white">✕</button>
@@ -140,12 +140,12 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
             <div className="relative space-y-4 md:col-span-3">
               <div className="grid grid-cols-2 gap-3">
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name *" aria-label="Your name (required)" required
-                  className="rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                  className="rounded-xl border border-white/[0.12] bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
                 <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email *" type="email" aria-label="Your email (required)" required
-                  className="rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                  className="rounded-xl border border-white/[0.12] bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
               </div>
               <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company / brand" aria-label="Company or brand"
-                className="w-full rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                className="w-full rounded-xl border border-white/[0.12] bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
               <input value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" placeholder="Website"
                 className="absolute -left-[9999px] top-0 h-px w-px opacity-0" />
               <div>
@@ -188,7 +188,7 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
                 </div>
                 <textarea value={brief} onChange={(e) => setBrief(e.target.value.slice(0, 1000))} rows={4} aria-label="Project brief or message (required)" required
                   placeholder="Share what you are building, key workflows, or what eats your team's hours…"
-                  className="w-full resize-none rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                  className="w-full resize-none rounded-xl border border-white/[0.12] bg-white/5 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
               </div>
               <button onClick={send} disabled={!valid || status === "sending"}
                 className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35">

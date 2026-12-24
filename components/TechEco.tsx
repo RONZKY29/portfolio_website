@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import useModalA11y from "./useModalA11y";
+import { TECH_ICONS } from "./techIcons";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "./Reveal";
 
@@ -17,27 +18,28 @@ const PROJECTS: Record<string, { title: string; href: string; meta: string }> = 
   backbone: { title: "Multi-channel Data Backbone", href: "https://insights.flagshipgrowth.com", meta: "06 · Production · Flagship Growth" },
 };
 
-type Tool = { name: string; glyph: string; cat: string; usage: string; projects: (keyof typeof PROJECTS)[] };
+type Tool = { name: string; glyph: string; icon?: string; cat: string; usage: string; projects: (keyof typeof PROJECTS)[] };
 
 const TOOLS: Tool[] = [
-  { name: "Python", glyph: "Py", cat: "Automation", usage: "Pipelines, schedulers, API clients and report engines — the workhorse behind every daily pull.", projects: ["backbone", "reportforge"] },
+  { name: "Python", icon: "python", glyph: "Py", cat: "Automation", usage: "Pipelines, schedulers, API clients and report engines — the workhorse behind every daily pull.", projects: ["backbone", "reportforge"] },
   { name: "Amazon SP-API", glyph: "SP", cat: "Automation", usage: "Direct, wrapper-free integration for sales, traffic, inventory and settlement data.", projects: ["backbone", "brandboard"] },
-  { name: "GitHub Actions", glyph: "GA", cat: "Automation", usage: "Cloud schedulers that wake the pipelines — cron, retries, logs and failure alerts.", projects: ["backbone", "reportforge"] },
+  { name: "GitHub Actions", icon: "githubactions", glyph: "GA", cat: "Automation", usage: "Cloud schedulers that wake the pipelines — cron, retries, logs and failure alerts.", projects: ["backbone", "reportforge"] },
   { name: "MCP", glyph: "◆", cat: "AI", usage: "Model Context Protocol servers exposing live business data as AI-callable tools.", projects: ["datadesk", "backbone"] },
-  { name: "Claude / LLM apps", glyph: "✳", cat: "AI", usage: "AI assistants wired to real systems — chat-queryable analytics and self-writing reports.", projects: ["datadesk", "reportforge"] },
-  { name: "TypeScript", glyph: "TS", cat: "Frontend", usage: "Typed UI systems — this portfolio, dashboards and client-facing views.", projects: ["brandboard", "flowops"] },
-  { name: "Next.js / React", glyph: "N", cat: "Frontend", usage: "App-router sites and interactive dashboards with motion systems.", projects: ["brandboard", "flowops", "basecamp"] },
-  { name: "Tailwind CSS", glyph: "Tw", cat: "Frontend", usage: "Design systems as utilities — the editorial identity across every build.", projects: ["brandboard", "basecamp"] },
-  { name: "PostgreSQL", glyph: "Pg", cat: "Data", usage: "Relational backbone for pipeline landing zones and reporting marts.", projects: ["backbone"] },
-  { name: "Google Sheets API", glyph: "Sh", cat: "Data", usage: "The delivery surface ops teams actually live in — upserts, not overwrites.", projects: ["backbone", "reportforge"] },
-  { name: "HubSpot / GHL", glyph: "Hs", cat: "Ops", usage: "CRM wiring: lead scoring, routing, sequences and win-back automations.", projects: ["flowops"] },
-  { name: "Zapier / Make", glyph: "Zp", cat: "Ops", usage: "Glue automations between the tools a business already runs on.", projects: ["flowops"] },
+  { name: "Claude / LLM apps", icon: "claude", glyph: "✳", cat: "AI", usage: "AI assistants wired to real systems — chat-queryable analytics and self-writing reports.", projects: ["datadesk", "reportforge"] },
+  { name: "TypeScript", icon: "typescript", glyph: "TS", cat: "Frontend", usage: "Typed UI systems — this portfolio, dashboards and client-facing views.", projects: ["brandboard", "flowops"] },
+  { name: "Next.js / React", icon: "react", glyph: "N", cat: "Frontend", usage: "App-router sites and interactive dashboards with motion systems.", projects: ["brandboard", "flowops", "basecamp"] },
+  { name: "Tailwind CSS", icon: "tailwindcss", glyph: "Tw", cat: "Frontend", usage: "Design systems as utilities — the editorial identity across every build.", projects: ["brandboard", "basecamp"] },
+  { name: "PostgreSQL", icon: "postgresql", glyph: "Pg", cat: "Data", usage: "Relational backbone for pipeline landing zones and reporting marts.", projects: ["backbone"] },
+  { name: "Google Sheets API", icon: "googlesheets", glyph: "Sh", cat: "Data", usage: "The delivery surface ops teams actually live in — upserts, not overwrites.", projects: ["backbone", "reportforge"] },
+  { name: "HubSpot / GHL", icon: "hubspot", glyph: "Hs", cat: "Ops", usage: "CRM wiring: lead scoring, routing, sequences and win-back automations.", projects: ["flowops"] },
+  { name: "Zapier / Make", icon: "zapier", glyph: "Zp", cat: "Ops", usage: "Glue automations between the tools a business already runs on.", projects: ["flowops"] },
 ];
 
 const CATS = ["All", "Automation", "AI", "Frontend", "Data", "Ops"];
 
 export default function TechEco() {
   const [cat, setCat] = useState("All");
+  const icoFor = (t: Tool) => (t.icon ? TECH_ICONS[t.icon] : undefined);
   const [tool, setTool] = useState<Tool | null>(null);
   const shown = TOOLS.filter((t) => cat === "All" || t.cat === cat);
 
@@ -55,6 +57,7 @@ export default function TechEco() {
             <button
               key={c}
               onClick={() => setCat(c)}
+              aria-pressed={cat === c}
               className={`rounded-full px-4 py-1.5 text-[12.5px] transition ${cat === c ? "bg-navy font-semibold text-bg" : "border border-paper2 text-muted hover:text-ink"}`}
             >
               {c}
@@ -68,7 +71,7 @@ export default function TechEco() {
 
       <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
-          {shown.map((t) => (
+          {shown.map((t, idx) => (
             <motion.button
               key={t.name}
               layout
@@ -79,8 +82,14 @@ export default function TechEco() {
               onClick={() => setTool(t)}
               className="group flex items-center gap-4 rounded-2xl border border-paper2 bg-surface p-4 text-left transition hover:-translate-y-0.5 hover:border-muted"
             >
-              <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-tint font-mono text-sm font-semibold text-navy">
-                {t.glyph}
+              <span aria-hidden className="tech-float flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-paper2 bg-bg" style={{ animationDelay: `${(idx % 6) * 0.65}s` }}>
+                {icoFor(t) ? (
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path d={icoFor(t)!.path} className="tech-ico" style={{ "--brand": icoFor(t)!.hex } as React.CSSProperties} />
+                  </svg>
+                ) : (
+                  <span className="font-mono text-sm font-semibold text-navy">{t.glyph}</span>
+                )}
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-[14px] font-semibold text-ink">{t.name}</span>
@@ -114,12 +123,18 @@ export default function TechEco() {
               transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
               onClick={(e) => e.stopPropagation()}
               id="tool-panel"
-              className="max-h-[88vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-white/12 bg-[#101014] p-8 shadow-2xl shadow-black/60"
+              className="max-h-[88vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#101014] p-8 shadow-2xl shadow-black/60"
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/8 font-mono text-base font-semibold text-white">
-                    {tool.glyph}
+                  <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.08]">
+                    {tool.icon && TECH_ICONS[tool.icon] ? (
+                      <svg viewBox="0 0 24 24" width="24" height="24">
+                        <path d={TECH_ICONS[tool.icon].path} fill={TECH_ICONS[tool.icon].hex} style={{ filter: `drop-shadow(0 0 8px ${TECH_ICONS[tool.icon].hex})` }} />
+                      </svg>
+                    ) : (
+                      <span className="font-mono text-base font-semibold text-white">{tool.glyph}</span>
+                    )}
                   </span>
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">{tool.cat} · Core stack</p>
@@ -141,7 +156,7 @@ export default function TechEco() {
                       href={p.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/4 px-4 py-3 transition hover:border-white/30"
+                      className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 transition hover:border-white/30"
                     >
                       <span className="font-mono text-[10px] text-white/40">{p.meta}</span>
                       <span className="serif ml-auto text-[16px] italic text-white">{p.title}</span>

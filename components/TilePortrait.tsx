@@ -24,10 +24,12 @@ export default function TilePortrait() {
     }
 
     let raf = 0;
+    let dead = false;
     let cleanup = () => {};
     const img = new Image();
     img.src = "/ron.png";
     img.onload = () => {
+      if (dead || wrap.childElementCount > 0) return;
       const W = wrap.offsetWidth;
       const H = Math.round((W * img.height) / img.width);
       const cv = document.createElement("canvas");
@@ -115,7 +117,7 @@ export default function TilePortrait() {
     };
     img.onerror = () => setFallback(true);
 
-    return () => { cancelAnimationFrame(raf); cleanup(); };
+    return () => { dead = true; cancelAnimationFrame(raf); cleanup(); };
   }, []);
 
   if (fallback) {
@@ -124,5 +126,5 @@ export default function TilePortrait() {
       <img src="/ron.png" alt="Ronric Manguiat" className="w-full" />
     );
   }
-  return <div ref={wrapRef} className="w-full" aria-label="Ronric Manguiat" />;
+  return <div ref={wrapRef} role="img" className="w-full" aria-label="Ronric Manguiat" />;
 }

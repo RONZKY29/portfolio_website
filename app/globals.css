@@ -103,3 +103,32 @@ body { transition: background-color .35s ease, color .35s ease; }
 }
 @keyframes flowDash { to { background-position: 20px 0; } }
 @media (prefers-reduced-motion: reduce) { .flow-dash { animation: none; } }
+
+/* ---- premium pass ---- */
+.tech-ico { fill: rgb(var(--ink) / 0.82); transition: fill .25s ease, filter .25s ease; }
+.group:hover .tech-ico, .group:focus-visible .tech-ico { fill: color-mix(in srgb, var(--brand) 55%, rgb(var(--ink))); filter: drop-shadow(0 0 7px var(--brand)); }
+.dark .group:hover .tech-ico, .dark .group:focus-visible .tech-ico { fill: var(--brand); }
+.tech-float { animation: techFloat 7s ease-in-out infinite; }
+@keyframes techFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+.flow-edge { animation: edgeCrawl 1.1s linear infinite; }
+@keyframes edgeCrawl { to { stroke-dashoffset: -22; } }
+
+.badge-sheen { background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / 0.13) 46%, transparent 60%); background-size: 240% 100%; animation: sheen 6s ease-in-out infinite; }
+@keyframes sheen { 0%, 100% { background-position: 130% 0; } 50% { background-position: -30% 0; } }
+
+.scanlines { background: repeating-linear-gradient(0deg, rgb(var(--heading) / 0.045) 0 1px, transparent 1px 4px); animation: scanDrift 9s linear infinite; opacity: .65; }
+@keyframes scanDrift { to { background-position: 0 -120px; } }
+
+.holo-glow { background: radial-gradient(55% 90% at 50% 0%, rgb(var(--heading) / 0.3), transparent 72%); filter: blur(2px); }
+.holo-grid { background-image: linear-gradient(rgb(var(--heading) / 0.16) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--heading) / 0.16) 1px, transparent 1px); background-size: 17px 9px; transform: perspective(160px) rotateX(58deg); transform-origin: top; -webkit-mask-image: linear-gradient(to bottom, black 8%, transparent 85%); mask-image: linear-gradient(to bottom, black 8%, transparent 85%); }
+
+.hero-depth::before, .hero-depth::after { content: ""; position: absolute; inset: -12%; pointer-events: none; }
+.hero-depth::before { background: radial-gradient(34% 30% at 24% 28%, rgb(var(--heading) / 0.1), transparent 70%); transform: translate3d(calc(var(--hx, 0) * 26px), calc(var(--hy, 0) * 22px), 0); }
+.hero-depth::after { background: radial-gradient(30% 34% at 78% 66%, rgb(var(--heading) / 0.07), transparent 70%); transform: translate3d(calc(var(--hx, 0) * -34px), calc(var(--hy, 0) * -26px), 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-float, .flow-edge, .badge-sheen, .scanlines { animation: none; }
+  .star { animation: none; opacity: .4; }
+  .hero-depth::before, .hero-depth::after { transform: none; }
+}

@@ -27,7 +27,7 @@ export default function Contact() {
 
       <div className="relative mx-auto max-w-3xl px-6">
         <Reveal>
-          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.35em] text-white/45">
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.35em] text-white/60">
             Ready to collaborate?
           </p>
           <motion.h2
@@ -39,7 +39,7 @@ export default function Contact() {
             Let&apos;s build your next<br />
             <span className="serif-accent font-medium text-white">automation</span> together.
           </motion.h2>
-          <p className="mb-8 font-mono text-[10.5px] uppercase tracking-[0.3em] text-white/40">
+          <p className="mb-8 font-mono text-[10.5px] uppercase tracking-[0.3em] text-white/60">
             — flip the pass, then send a direct message —
           </p>
         </Reveal>
@@ -50,9 +50,10 @@ export default function Contact() {
             whileHover={{ rotate: -1.5, scale: 1.04 }}
             animate={{ y: [0, -9, 0], rotate: [-1.1, 1.1, -1.1] }}
             transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-            className="mx-auto mb-10 w-72 rounded-2xl border border-white/15 bg-gradient-to-b from-[#181a22] to-[#07080d] p-6 text-left shadow-2xl shadow-black/50"
+            className="relative mx-auto mb-10 w-72 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#181a22] to-[#07080d] p-6 text-left shadow-2xl shadow-black/50"
           >
-            <div className="flex items-start justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/45">
+            <span aria-hidden className="badge-sheen pointer-events-none absolute inset-0 rounded-2xl" />
+            <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
               <span>Collection &apos;26<br />@ronzky29</span>
               <span className="text-right">Seat 01<br />Row RM</span>
             </div>

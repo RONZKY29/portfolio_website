@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const SITE = "https://portfolio-website-five-delta-67.vercel.app";
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="bg-bg text-ink antialiased">{children}</body>
+      <body className="bg-bg text-ink antialiased"><MotionProvider>{children}</MotionProvider></body>
     </html>
   );
 }

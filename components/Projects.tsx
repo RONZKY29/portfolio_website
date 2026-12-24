@@ -32,7 +32,7 @@ const STUDIES: Study[] = [
     grad: "from-indigo-600 to-violet-800", badge: "Live Production ↗",
     challenge: "Agencies juggle five dashboards per brand, numbers restate for 48 hours, and clients see internal chaos.",
     solution: "One dashboard with freshness rules (no partial days, not-final flags), role-based client views, SQP branded-search logic and settlement reconciliation.",
-    screens: ["Overview · Today strip & KPI tiles", "Products · searchable per-ASIN table", "Agents · status & health"],
+    screens: ["Overview · channels, KPIs & December goal", "Products · searchable per-ASIN table", "Agents · status & health"],
   },
   {
     n: "02", meta: "CRM Automation Engineer · Speed-to-Lead · 2026",
@@ -43,7 +43,7 @@ const STUDIES: Study[] = [
     grad: "from-orange-600 to-red-800", badge: "Live ↗",
     challenge: "78% of customers buy from whoever answers first — the average business takes 47 minutes.",
     solution: "Leads scored on arrival, routed round-robin (hot → senior), first SMS in ~40 seconds, SLA breach re-routing and automated win-backs, with revenue protected counted live.",
-    screens: ["Live lead inbox · scoring", "Routing board · reps & load", "ROI strip · revenue protected"],
+    screens: ["Speed-to-lead · live inbox & SLA stats", "Routing — who gets it · pipeline", "Automation log · first touch in 53s"],
   },
   {
     n: "03", meta: "Automation Engineer · Reporting · 2026",
@@ -54,7 +54,7 @@ const STUDIES: Study[] = [
     grad: "from-emerald-600 to-teal-800", badge: "Live ↗",
     challenge: "An analyst loses half a day every week assembling the same report by hand.",
     solution: "A pipeline pulls the data, computes WoW deltas, writes the narrative and insights, and delivers by email or Slack — 8.4 seconds instead of 3.5 hours.",
-    screens: ["Build pipeline · steps ticking", "The report · writing itself", "Deliver · email, Slack, download"],
+    screens: ["The engine · pipeline ready", "Generating · steps ticking live", "The report · written & delivered"],
   },
   {
     n: "04", meta: "MCP / AI Engineer · Chat-queryable Data · 2026",
@@ -65,7 +65,7 @@ const STUDIES: Study[] = [
     grad: "from-violet-600 to-purple-900", badge: "Live ↗",
     challenge: "Answering 'how did we do last week?' means opening three dashboards and exporting a CSV.",
     solution: "An MCP server exposes live business data as AI-callable tools — ask in plain English, watch the tool calls run, and repeat questions hit a smart cache for free.",
-    screens: ["Chat · visible MCP tool calls", "Cache hits · $0 and 0ms", "Session stats · cost avoided"],
+    screens: ["Chat · ask your business anything", "Tool calls · answered from live data", "Compare · smart cache, $0 repeats"],
   },
   {
     n: "05", meta: "E-commerce Ops Engineer · Self-running Store · 2026",
@@ -76,7 +76,7 @@ const STUDIES: Study[] = [
     grad: "from-green-700 to-lime-900", badge: "Live ↗",
     challenge: "Stockouts are found after they happen — when revenue is already gone.",
     solution: "Inventory drains with real orders, cover is computed from live velocity, and purchase orders fire themselves before the stockout — visible on a live KPI dashboard.",
-    screens: ["Storefront · live stock badges", "Auto-PO · restock pipeline", "KPIs · revenue & cover"],
+    screens: ["Storefront · live KPIs & 3D crates", "Product grid · live stock badges", "Automation log · auto-PO fired"],
   },
   {
     n: "06", meta: "Data & AI Analyst · Production · Flagship Growth",
@@ -87,14 +87,14 @@ const STUDIES: Study[] = [
     grad: "from-blue-700 to-indigo-900", badge: "In production ↗",
     challenge: "Multiple brands across five channels, each with its own lagging, throttled, restating API.",
     solution: "Direct integrations (no wrappers) on scheduled runners with retries, re-pull windows and alerting — clean datasets landing in dashboards, Sheets and AI tools daily.",
-    screens: ["Pipelines · daily scheduled pulls", "Sheets & dashboards · delivery", "MCP tools · chat answers"],
+    screens: ["Pipeline map · sources to decisions", "Daily schedule · runs itself", "Delivery · Sheets, reports & MCP chat"],
   },
 ];
 
 function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
   const [slide, setSlide] = useState(0);
   const [full, setFull] = useState(false);
-  useModalA11y(true, onClose, "case-panel");
+  useModalA11y(true, full ? () => setFull(false) : onClose, full ? "case-light" : "case-panel");
   return (
     <motion.div
       data-lenis-prevent
@@ -114,7 +114,7 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
         onClick={(e) => e.stopPropagation()}
         id="case-panel"
-        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/12 bg-[#101014] p-8 shadow-2xl shadow-black/60"
+        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#101014] p-8 shadow-2xl shadow-black/60"
       >
         <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">{s.n} · {s.meta}</p>
         <h3 className="serif mb-1 mt-2 text-4xl italic text-white">{s.title}</h3>
@@ -130,15 +130,18 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
 
         {/* screens carousel — real captures */}
         <div aria-live="polite" aria-atomic="true" className="relative h-64 overflow-hidden rounded-xl border border-white/10 bg-black/40 md:h-80">
-          <motion.div key={slide} initial={{ opacity: 0.35, scale: 1.015 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35 }} className="absolute inset-0">
-            <Image
-              src={`/screens/${s.img}-${slide + 1}.jpg`}
-              alt={`${s.title} — ${s.screens[slide]}`}
-              fill sizes="(max-width: 768px) 100vw, 672px"
-              className="cursor-zoom-in object-cover object-top"
-              onClick={() => setFull(true)}
-            />
-          </motion.div>
+          {s.screens.map((_, k) => (
+            <div key={k} className={`absolute inset-0 transition-opacity duration-300 ${k === slide ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+              <Image
+                src={`/screens/${s.img}-${k + 1}.jpg`}
+                alt={k === slide ? `${s.title} — ${s.screens[k]}` : ""}
+                fill sizes="(max-width: 768px) 100vw, 672px"
+                quality={88}
+                className="cursor-zoom-in object-cover object-top"
+                onClick={() => setFull(true)}
+              />
+            </div>
+          ))}
           <button onClick={() => setSlide((slide + s.screens.length - 1) % s.screens.length)} aria-label="Previous screen"
             className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80">‹</button>
           <button onClick={() => setSlide((slide + 1) % s.screens.length)} aria-label="Next screen"
@@ -158,9 +161,9 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         </div>
 
         {full && (
-          <div className="fixed inset-0 z-[220] flex items-center justify-center bg-black/95 p-4" onClick={() => setFull(false)} role="dialog" aria-modal="true" aria-label={`${s.title} — full screen image`}>
-            <Image src={`/screens/${s.img}-${slide + 1}.jpg`} alt={`${s.title} — ${s.screens[slide]}`} fill sizes="100vw" className="object-contain p-6" />
-            <button aria-label="Close full image" onClick={() => setFull(false)}
+          <div id="case-light" className="fixed inset-0 z-[220] flex items-center justify-center bg-black/95 p-4" onClick={() => setFull(false)} role="dialog" aria-modal="true" aria-label={`${s.title} — full screen image`}>
+            <Image src={`/screens/${s.img}-${slide + 1}.jpg`} alt={`${s.title} — ${s.screens[slide]}`} fill sizes="100vw" quality={92} className="object-contain p-6" />
+            <button aria-label="Close full image" data-autofocus onClick={() => setFull(false)}
               className="absolute right-5 top-4 z-10 rounded-full border border-white/30 bg-black/50 px-3.5 py-1.5 text-sm text-white">✕</button>
           </div>
         )}
@@ -211,15 +214,12 @@ export default function Projects() {
             >
               {/* preview block */}
               <div className="relative h-44 overflow-hidden">
-                <Image src={`/screens/${s.img}-1.jpg`} alt={`${s.title} — live build preview`} fill sizes="(max-width: 768px) 100vw, 560px"
+                <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
                   className="object-cover object-top transition duration-500 group-hover:scale-[1.05]" />
-                <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-30`} />
-                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40" />
+                <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-20`} />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25" />
                 <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
                   {s.n} · {s.meta.split("·")[1]?.trim()}
-                </span>
-                <span className="serif absolute bottom-4 left-4 text-3xl text-white" style={{ fontStyle: "italic" }}>
-                  {s.title}
                 </span>
                 <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">
                   {s.badge}

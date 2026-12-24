@@ -45,7 +45,9 @@ function FlipBadge() {
   const [flip, setFlip] = useState(false);
   return (
     <div className="mx-auto w-60" style={{ perspective: 1000 }}>
-      <motion.div
+      <motion.button
+        type="button"
+        aria-pressed={flip}
         onClick={() => setFlip(!flip)}
         drag="x"
         dragConstraints={{ left: 0, right: 0 }}
@@ -53,13 +55,15 @@ function FlipBadge() {
         onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 60) setFlip(f => !f); }}
         animate={{ rotateY: flip ? 180 : 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative h-80 w-full cursor-pointer"
+        className="relative block h-80 w-full cursor-pointer appearance-none border-0 bg-transparent p-0"
         style={{ transformStyle: "preserve-3d" }}
       >
         <div
           className="absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-paper2 bg-gradient-to-b from-[#161616] to-[#060606] shadow-2xl shadow-black/40"
           style={{ backfaceVisibility: "hidden" }}
         >
+          <span aria-hidden className="badge-sheen pointer-events-none absolute inset-0 rounded-2xl" />
+          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 via-transparent to-transparent" />
           <span className="serif text-6xl italic text-white">RM</span>
           <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">est. 2026</span>
         </div>
@@ -78,7 +82,7 @@ function FlipBadge() {
             <p>STATUS · AVAILABLE FOR PROJECTS</p>
           </div>
         </div>
-      </motion.div>
+      </motion.button>
       <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
         Drag or click pass to flip · @ronzky29
       </p>
@@ -93,7 +97,7 @@ export default function About() {
     <section id="about" className="mx-auto max-w-6xl px-6 py-28">
       <div className="grid items-center gap-14 md:grid-cols-5">
         <Reveal className="md:col-span-3">
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">05 / About & Career Highlights</p>
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">07 / About & Career Highlights</p>
           <h2 className="mb-6 text-4xl font-bold leading-tight text-navy md:text-5xl">
             <TextReveal>Crafting systems with</TextReveal> <span className="serif-accent">clarity &amp; motion</span>
           </h2>
@@ -126,17 +130,36 @@ export default function About() {
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
             Engineering &amp; Career Highlights
           </p>
-          <div className="flex items-center gap-2 font-mono text-[11px] text-muted">
+          <span className="font-mono text-[11px] text-muted opacity-60">2021 — 2026</span>
+        </div>
+        <div className="relative mb-2">
+          <span aria-hidden className="absolute left-[12%] right-[12%] top-[5px] hidden h-px bg-paper2 sm:block" />
+          <div role="tablist" aria-label="Career timeline" className="relative grid grid-cols-2 gap-y-6 sm:grid-cols-4">
             {TIMELINE.map((x, i) => (
               <button
                 key={x.n}
                 onClick={() => setIdx(i)}
-                className={`rounded-full px-3 py-1 transition ${i === idx ? "bg-navy text-bg" : "hover:text-ink"}`}
+                role="tab"
+                id={`career-tab-${i}`}
+                aria-selected={i === idx}
+                aria-controls="career-panel"
+                className="group flex flex-col items-center gap-2 px-2 text-center"
               >
-                {x.n}
+                <span
+                  aria-hidden
+                  className={`relative z-10 h-[11px] w-[11px] rounded-full border-2 transition ${
+                    i === idx
+                      ? "scale-125 border-navy bg-navy shadow-[0_0_12px_rgb(var(--heading)/0.55)]"
+                      : "border-muted bg-bg group-hover:border-navy"
+                  }`}
+                />
+                <span className={`font-mono text-[10px] tracking-wider ${i === idx ? "text-navy" : "text-muted"}`}>{x.years}</span>
+                <span className={`text-[12px] leading-tight transition ${i === idx ? "font-semibold text-ink" : "text-muted group-hover:text-ink"}`}>
+                  {x.title}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted">{x.tag.split("·")[1]?.trim() ?? ""}</span>
               </button>
             ))}
-            <span className="ml-2 opacity-60">2021 — 2026</span>
           </div>
         </div>
       </Reveal>
@@ -145,6 +168,9 @@ export default function About() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
+        id="career-panel"
+        role="tabpanel"
+        aria-labelledby={`career-tab-${idx}`}
         className="rounded-2xl border border-paper2 bg-surface p-8"
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

@@ -2,6 +2,47 @@
 
 Living log per the build spec. Newest first.
 
+## 2026-12-25 — Phase 3 premium pass + fully-functional demos
+
+**Portfolio (this repo)**
+- SystemFlow is now the signature animated data-flow: measured SVG edges,
+  traveling packets (SMIL, negative begins so none stack at origin), tablist
+  semantics, logo chips. Edge geometry uses offsetLeft/Top so entrance
+  transforms can't skew it (verified aligned at t=1.2s).
+- Real brand logos (simple-icons paths, local module) in TechEco with glow
+  hovers — light-theme contrast handled via color-mix; dark keeps raw brand hex.
+- Hero: cursor-tilt + glare + scanlines + holographic plinth under the
+  portrait; cinematic masked name reveal (em-based descender allowance);
+  role titles on their own line in a grid stack (no wrap/clip/gap);
+  rAF-throttled depth parallax; reduced-motion honored app-wide via
+  MotionConfig + useReducedMotion in cyclers.
+- Screenshot treatment: lighter overlays, no duplicate title, stacked
+  no-flash carousel, higher-quality lightbox, captions verified against
+  real captures (brandboard tabs, ReportForge finished report, DataDesk
+  mid-answer). Backbone views fully fictionalized (no client figures).
+- Career timeline rail (tablist), numbering fixed (05 System → 06 Highlights
+  → 07 About → 08 Credentials), System in nav (full row now lg+ to avoid
+  768px overflow), serif R. monogram.
+- 23 adversarial-verify findings fixed, including Tailwind /12 /8 /4 alpha
+  classes that silently didn't compile, FlipBadge keyboard access, lightbox
+  Escape routing, star/scanline reduced-motion, contrast bumps.
+
+**Demo apps (all five, each pushed to its own repo)**
+- DataDesk: real deterministic answer engine (one 120-day dataset all tools
+  read), range parsing, per-product/compare/ads/inventory/help intents,
+  6h-TTL cache with persisted session stats, honest fallback, reset.
+- ReportForge: delivery buttons now work (mailto, Slack clipboard, download),
+  per-week report archive restored on reload, normalized product shares,
+  persisted Monday-7AM schedule toggle with next-run countdown.
+- FlowOps: lifetime ROI persists, closed leads restore, pipeline cards
+  clickable (manual advance/win), pause/resume simulation, log export.
+- Basecamp: order history modal + downloadable receipts, PO-en-route badges,
+  pause/resume shoppers, demo reset.
+- Brandboard: Explore chips swap the expansion pitch, CTA links to contact,
+  Sync-now restates the 2 preliminary days, products CSV export, View-as
+  role persists.
+- All five passed a scripted puppeteer click-through (zero page errors).
+
 ## 2026-12-25 — Resend backend + LinkedIn (follow-up release)
 
 - Contact form now submits to `/app/api/contact/route.ts`: validation, honeypot,

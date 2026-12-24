@@ -9,6 +9,7 @@ const links = [
   { href: "#work", label: "Work" },
   { href: "#stack", label: "Stack" },
   { href: "#expertise", label: "Expertise" },
+  { href: "#architecture", label: "System" },
   { href: "#highlights", label: "Highlights" },
   { href: "#about", label: "About" },
   { href: "#credentials", label: "Credentials" },
@@ -18,7 +19,7 @@ export default function Nav() {
   const [active, setActive] = useState("home");
   const [menu, setMenu] = useState(false);
   useEffect(() => {
-    const ids = ["home", "work", "stack", "expertise", "highlights", "about", "credentials", "contact"];
+    const ids = ["home", "work", "stack", "expertise", "architecture", "highlights", "about", "credentials", "contact"];
     const obs = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-40% 0px -55% 0px" }
@@ -40,9 +41,9 @@ export default function Nav() {
           className="mx-1 flex h-7 w-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-bg"
           aria-label="Home"
         >
-          ✦
+          <span className="serif text-[13px] italic">R.</span>
         </a>
-        <div className="hidden items-center md:flex">
+        <div className="hidden items-center lg:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -58,12 +59,12 @@ export default function Nav() {
           onClick={() => setMenu(!menu)}
           aria-expanded={menu}
           aria-controls="nav-menu"
-          aria-label="Open section menu"
-          className="flex h-7 w-8 items-center justify-center rounded-full text-sm text-muted transition hover:text-navy md:hidden"
+          aria-label={menu ? "Close section menu" : "Open section menu"}
+          className="flex h-7 w-8 items-center justify-center rounded-full text-sm text-muted transition hover:text-navy lg:hidden"
         >
           {menu ? "✕" : "☰"}
         </button>
-        <span className="mx-1 hidden h-4 w-px bg-paper2 md:block" />
+        <span className="mx-1 hidden h-4 w-px bg-paper2 lg:block" />
         <ThemeToggle />
         <a
           href="#contact"
@@ -73,7 +74,7 @@ export default function Nav() {
         </a>
       </div>
       {menu && (
-        <div id="nav-menu" className="mt-2 flex flex-col rounded-2xl border border-paper2 bg-surface/95 p-2 shadow-xl shadow-black/25 backdrop-blur-md md:hidden">
+        <div id="nav-menu" className="mt-2 flex flex-col rounded-2xl border border-paper2 bg-surface/95 p-2 shadow-xl shadow-black/25 backdrop-blur-md lg:hidden">
           {links.map((l) => (
             <a
               key={l.href}
