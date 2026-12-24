@@ -1,14 +1,51 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const stats = [
-  { n: "01", value: "15+", label: "Businesses automated", sub: "e-commerce, CRM, ops & reporting" },
-  { n: "02", value: "09", label: "Live deployments", sub: "Brandboard, FlowOps, ReportForge, DataDesk…" },
-  { n: "03", value: "06", label: "Industries served", sub: "from marketplaces to real estate & web3" },
+  { n: "01", value: "15+", label: "Brands automated", sub: "e-commerce, CRM, ops & reporting" },
+  { n: "02", value: "09", label: "Live deployments", sub: "public builds on GitHub Pages & Vercel" },
+  { n: "03", value: "06", label: "Platforms integrated", sub: "Amazon · Walmart · TikTok · Shopify · Meta · Sheets" },
   { n: "04", value: "24/7", label: "Systems on watch", sub: "pipelines that wake themselves on schedule" },
 ];
+
+function CountUp({ value }: { value: string }) {
+  const m = value.match(/^(\d+)(.*)$/);
+  const target = m ? parseInt(m[1], 10) : 0;
+  const suffix = m ? m[2] : value;
+  const pad = m ? m[1].length : 0;
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { setN(target); return; }
+    let raf = 0;
+    let started = false;
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting) || started) return;
+      started = true;
+      io.disconnect();
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 1300);
+        setN(Math.round((1 - Math.pow(1 - p, 3)) * target));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el);
+    const safety = window.setTimeout(() => { if (!started) setN(target); }, 6000);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); window.clearTimeout(safety); };
+  }, [target]);
+  return (
+    <p ref={ref} className="serif mb-3 text-5xl text-navy" style={{ fontStyle: "italic" }}>
+      {String(n).padStart(pad, "0")}{suffix}
+    </p>
+  );
+}
 
 export default function StatsStrip() {
   return (
@@ -43,7 +80,7 @@ export default function StatsStrip() {
               <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
                 {s.n} · Highlight
               </p>
-              <p className="serif mb-3 text-5xl text-navy" style={{ fontStyle: "italic" }}>{s.value}</p>
+              <CountUp value={s.value} />
               <p className="text-sm font-semibold text-ink">{s.label}</p>
               <p className="mt-1 text-xs leading-relaxed text-muted">{s.sub}</p>
               <span className="mt-4 block h-px w-8 bg-muted/50" />

@@ -104,8 +104,8 @@ export default function About() {
             and the executive workflows that hold them together.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <a href="mailto:ronricmanguiat29@gmail.com" className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-bg transition hover:opacity-85">
-              📄 Printable Resume / CV
+            <a href="/Ronric-Manguiat-Resume.pdf" download className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-bg transition hover:opacity-85">
+              📄 Download Resume (PDF)
             </a>
             <span className="rounded-full border border-paper2 bg-surface px-5 py-2.5 font-mono text-xs text-muted">
               ✉ ronricmanguiat29@gmail.com

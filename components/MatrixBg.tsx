@@ -38,6 +38,11 @@ export default function MatrixBg() {
       document.documentElement.classList.contains("dark") ? "235,235,235" : "24,24,24";
 
     let raf = 0;
+    const onVis = () => {
+      cancelAnimationFrame(raf);
+      if (!document.hidden) raf = requestAnimationFrame(tick);
+    };
+    document.addEventListener("visibilitychange", onVis);
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
       ctx.font = "11px 'JetBrains Mono', monospace";
@@ -53,8 +58,8 @@ export default function MatrixBg() {
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+    if (!document.hidden) raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); document.removeEventListener("visibilitychange", onVis); };
   }, []);
 
   return <canvas ref={ref} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden />;

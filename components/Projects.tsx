@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
+import useModalA11y from "./useModalA11y";
 
 type Study = {
   n: string;
@@ -17,6 +19,7 @@ type Study = {
   challenge: string;
   solution: string;
   screens: string[];
+  img: string;
 };
 
 const STUDIES: Study[] = [
@@ -25,7 +28,7 @@ const STUDIES: Study[] = [
     title: "Brandboard",
     desc: "A complete Amazon brand dashboard with freshness rules, role-based client views, SQP branded-search logic, settlements and agent health — the agency back office, automated.",
     tech: ["SP-API", "Ads API", "Role-based views", "SQP", "Settlements"],
-    href: "https://ronzky29.github.io/brandboard/",
+    href: "https://ronzky29.github.io/brandboard/", img: "brandboard",
     grad: "from-indigo-600 to-violet-800", badge: "Live Production ↗",
     challenge: "Agencies juggle five dashboards per brand, numbers restate for 48 hours, and clients see internal chaos.",
     solution: "One dashboard with freshness rules (no partial days, not-final flags), role-based client views, SQP branded-search logic and settlement reconciliation.",
@@ -36,7 +39,7 @@ const STUDIES: Study[] = [
     title: "FlowOps Command Center",
     desc: "Leads scored, routed and texted in under a minute; SLA breach alarms re-route to the next rep; win-back sequences rescue the 40% that go quiet — with revenue protected counted live.",
     tech: ["Lead scoring", "Round-robin routing", "SLA engine", "Win-back"],
-    href: "https://ronzky29.github.io/flowops/",
+    href: "https://ronzky29.github.io/flowops/", img: "flowops",
     grad: "from-orange-600 to-red-800", badge: "Live ↗",
     challenge: "78% of customers buy from whoever answers first — the average business takes 47 minutes.",
     solution: "Leads scored on arrival, routed round-robin (hot → senior), first SMS in ~40 seconds, SLA breach re-routing and automated win-backs, with revenue protected counted live.",
@@ -47,7 +50,7 @@ const STUDIES: Study[] = [
     title: "ReportForge",
     desc: "Watch a Monday-morning brand report write itself in 15 seconds — pulls, WoW deltas, narrative and insights assembled by pipeline, then emailed, Slacked or downloaded.",
     tech: ["Self-writing reports", "WoW deltas", "Slack/Email delivery"],
-    href: "https://ronzky29.github.io/reportforge/",
+    href: "https://ronzky29.github.io/reportforge/", img: "reportforge",
     grad: "from-emerald-600 to-teal-800", badge: "Live ↗",
     challenge: "An analyst loses half a day every week assembling the same report by hand.",
     solution: "A pipeline pulls the data, computes WoW deltas, writes the narrative and insights, and delivers by email or Slack — 8.4 seconds instead of 3.5 hours.",
@@ -58,7 +61,7 @@ const STUDIES: Study[] = [
     title: "DataDesk",
     desc: "Ask your business anything in plain English and watch the MCP tool calls answer from live data — with a smart cache that makes repeat questions instant and free.",
     tech: ["MCP server", "AI tool calls", "Smart caching"],
-    href: "https://ronzky29.github.io/datadesk/",
+    href: "https://ronzky29.github.io/datadesk/", img: "datadesk",
     grad: "from-violet-600 to-purple-900", badge: "Live ↗",
     challenge: "Answering 'how did we do last week?' means opening three dashboards and exporting a CSV.",
     solution: "An MCP server exposes live business data as AI-callable tools — ask in plain English, watch the tool calls run, and repeat questions hit a smart cache for free.",
@@ -69,7 +72,7 @@ const STUDIES: Study[] = [
     title: "Basecamp Outfitters",
     desc: "A storefront that runs itself: live KPIs, stock draining with real orders, and purchase orders that fire automatically the moment cover runs low.",
     tech: ["Live inventory", "Auto purchase orders", "KPI dashboard"],
-    href: "https://ronzky29.github.io/basecamp-outfitters/",
+    href: "https://ronzky29.github.io/basecamp-outfitters/", img: "basecamp",
     grad: "from-green-700 to-lime-900", badge: "Live ↗",
     challenge: "Stockouts are found after they happen — when revenue is already gone.",
     solution: "Inventory drains with real orders, cover is computed from live velocity, and purchase orders fire themselves before the stockout — visible on a live KPI dashboard.",
@@ -80,7 +83,7 @@ const STUDIES: Study[] = [
     title: "Multi-channel Data Backbone",
     desc: "Direct marketplace & ads API integrations — Amazon, Walmart, TikTok Shop, Shopify, Meta — pulling daily sales, inventory and refunds into dashboards, Sheets and AI tools.",
     tech: ["Python", "SP-API", "GitHub Actions", "MCP", "Google Sheets"],
-    href: "https://insights.flagshipgrowth.com",
+    href: "https://insights.flagshipgrowth.com", img: "backbone",
     grad: "from-blue-700 to-indigo-900", badge: "In production ↗",
     challenge: "Multiple brands across five channels, each with its own lagging, throttled, restating API.",
     solution: "Direct integrations (no wrappers) on scheduled runners with retries, re-pull windows and alerting — clean datasets landing in dashboards, Sheets and AI tools daily.",
@@ -90,13 +93,19 @@ const STUDIES: Study[] = [
 
 function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
   const [slide, setSlide] = useState(0);
+  const [full, setFull] = useState(false);
+  useModalA11y(true, onClose, "case-panel");
   return (
     <motion.div
+      data-lenis-prevent
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[150] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={s.title}
     >
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 18 }}
@@ -104,7 +113,8 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
         transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-white/12 bg-[#101014] p-8 shadow-2xl shadow-black/60"
+        id="case-panel"
+        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/12 bg-[#101014] p-8 shadow-2xl shadow-black/60"
       >
         <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">{s.n} · {s.meta}</p>
         <h3 className="serif mb-1 mt-2 text-4xl italic text-white">{s.title}</h3>
@@ -115,27 +125,45 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
             ⧉ Open Live Build ↗
           </a>
           <span className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-[11px] text-white/50">{s.badge}</span>
-          <button onClick={onClose} className="ml-auto rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/60 hover:text-white">✕ Close</button>
+          <button onClick={onClose} data-autofocus aria-label="Close case study" className="ml-auto rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/60 hover:text-white">✕ Close</button>
         </div>
 
-        {/* screens carousel */}
-        <div className={`relative flex h-52 items-end overflow-hidden rounded-xl bg-gradient-to-br ${s.grad} p-5`}>
-          <button onClick={() => setSlide((slide + s.screens.length - 1) % s.screens.length)}
-            className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white">‹</button>
-          <button onClick={() => setSlide((slide + 1) % s.screens.length)}
-            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-white">›</button>
-          <motion.p key={slide} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            className="serif text-2xl italic text-white">
-            {s.screens[slide]}
-          </motion.p>
-          <span className="absolute right-4 top-3 font-mono text-[10px] text-white/70">{slide + 1} / {s.screens.length}</span>
+        {/* screens carousel — real captures */}
+        <div aria-live="polite" aria-atomic="true" className="relative h-64 overflow-hidden rounded-xl border border-white/10 bg-black/40 md:h-80">
+          <motion.div key={slide} initial={{ opacity: 0.35, scale: 1.015 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35 }} className="absolute inset-0">
+            <Image
+              src={`/screens/${s.img}-${slide + 1}.jpg`}
+              alt={`${s.title} — ${s.screens[slide]}`}
+              fill sizes="(max-width: 768px) 100vw, 672px"
+              className="cursor-zoom-in object-cover object-top"
+              onClick={() => setFull(true)}
+            />
+          </motion.div>
+          <button onClick={() => setSlide((slide + s.screens.length - 1) % s.screens.length)} aria-label="Previous screen"
+            className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80">‹</button>
+          <button onClick={() => setSlide((slide + 1) % s.screens.length)} aria-label="Next screen"
+            className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80">›</button>
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 font-mono text-[10.5px] text-white backdrop-blur">
+            {s.screens[slide]} · click to enlarge
+          </span>
+          <span className="absolute right-4 top-3 rounded bg-black/50 px-2 py-0.5 font-mono text-[10px] text-white/90">{slide + 1} / {s.screens.length}</span>
         </div>
         <div className="mt-3 flex gap-2">
           {s.screens.map((sc, i) => (
             <button key={sc} onClick={() => setSlide(i)}
-              className={`h-1.5 flex-1 rounded-full transition ${i === slide ? "bg-white" : "bg-white/20"}`} aria-label={sc} />
+              className={`relative h-12 flex-1 overflow-hidden rounded-md border transition ${i === slide ? "border-white" : "border-white/15 opacity-60 hover:opacity-100"}`} aria-label={sc}>
+              <Image src={`/screens/${s.img}-${i + 1}.jpg`} alt="" fill sizes="220px" className="object-cover object-top" />
+            </button>
           ))}
         </div>
+
+        {full && (
+          <div className="fixed inset-0 z-[220] flex items-center justify-center bg-black/95 p-4" onClick={() => setFull(false)} role="dialog" aria-modal="true" aria-label={`${s.title} — full screen image`}>
+            <Image src={`/screens/${s.img}-${slide + 1}.jpg`} alt={`${s.title} — ${s.screens[slide]}`} fill sizes="100vw" className="object-contain p-6" />
+            <button aria-label="Close full image" onClick={() => setFull(false)}
+              className="absolute right-5 top-4 z-10 rounded-full border border-white/30 bg-black/50 px-3.5 py-1.5 text-sm text-white">✕</button>
+          </div>
+        )}
 
         <div className="mt-7 grid gap-6 md:grid-cols-2">
           <div>
@@ -182,7 +210,11 @@ export default function Projects() {
               className="group block h-full w-full overflow-hidden rounded-2xl border border-paper2 bg-surface text-left transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/30"
             >
               {/* preview block */}
-              <div className={`relative h-44 bg-gradient-to-br ${s.grad}`}>
+              <div className="relative h-44 overflow-hidden">
+                <Image src={`/screens/${s.img}-1.jpg`} alt={`${s.title} — live build preview`} fill sizes="(max-width: 768px) 100vw, 560px"
+                  className="object-cover object-top transition duration-500 group-hover:scale-[1.05]" />
+                <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-30`} />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40" />
                 <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
                   {s.n} · {s.meta.split("·")[1]?.trim()}
                 </span>

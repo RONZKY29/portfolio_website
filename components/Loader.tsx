@@ -10,9 +10,13 @@ export default function Loader() {
   const [done, setDone] = useState(false);
   const [word, setWord] = useState(0);
   const timers = useRef<{ raf: number; word?: ReturnType<typeof setInterval> }>({ raf: 0 });
+  const skipRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (sessionStorage.getItem("rm_loaded")) { setDone(true); return; }
+    if (
+      sessionStorage.getItem("rm_loaded") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) { setDone(true); return; }
     const t0 = performance.now();
     const tick = (t: number) => {
       const p = Math.min(100, Math.round(((t - t0) / 2600) * 100));
@@ -22,7 +26,10 @@ export default function Loader() {
     };
     timers.current.raf = requestAnimationFrame(tick);
     timers.current.word = setInterval(() => setWord((x) => (x + 1) % WORDS.length), 700);
-    return () => { cancelAnimationFrame(timers.current.raf); clearInterval(timers.current.word); };
+    skipRef.current?.focus();
+    const trap = (e: KeyboardEvent) => { if (e.key === "Tab") { e.preventDefault(); skipRef.current?.focus(); } };
+    document.addEventListener("keydown", trap);
+    return () => { cancelAnimationFrame(timers.current.raf); clearInterval(timers.current.word); document.removeEventListener("keydown", trap); };
   }, []);
 
   const finish = () => {
@@ -37,11 +44,13 @@ export default function Loader() {
       {!done && (
         <motion.div
           exit={{ opacity: 0, transition: { duration: 0.6 } }}
+          role="status"
+          aria-label="Loading portfolio"
           className="rm-loader fixed inset-0 z-[200] flex flex-col bg-[#0a0a0a] text-[#fafafa]"
         >
           <div className="flex items-center justify-between px-6 py-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#8a8a8a]">
-            <span>Portfolio&nbsp;&nbsp;·&nbsp;&nbsp;Ronric C. Manguiat</span>
-            <button onClick={finish} className="tracking-[0.2em] hover:text-white">Skip ↗</button>
+            <span>Portfolio&nbsp;&nbsp;·&nbsp;&nbsp;Ronric D. Manguiat</span>
+            <button ref={skipRef} onClick={finish} className="tracking-[0.2em] hover:text-white">Skip ↗</button>
           </div>
 
           <div className="flex flex-1 items-center justify-center">

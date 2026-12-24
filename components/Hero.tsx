@@ -5,7 +5,7 @@ import TilePortrait from "./TilePortrait";
 import { useEffect, useState } from "react";
 import MatrixBg from "./MatrixBg";
 
-const ROLES = ["Automation Engineer", "Executive Virtual Assistant", "AI Systems Builder", "Business Transformer"];
+const ROLES = ["Business Automation & AI Systems Engineer", "Executive Virtual Assistant", "AI Systems Builder", "Automation Engineer"];
 
 function RoleCycler() {
   const [i, setI] = useState(0);
@@ -54,7 +54,7 @@ export default function Hero() {
             Ronric Manguiat
           </motion.h1>
           <motion.p variants={item} className="mb-5 text-xl text-muted md:text-2xl">
-            An <RoleCycler /> based in the Philippines.
+            <RoleCycler /> · based in the Philippines.
           </motion.p>
           <motion.p variants={item} className="mb-9 max-w-md text-[15px] leading-relaxed text-muted">
             Building end-to-end business automation, AI-queryable data systems, and
@@ -74,6 +74,7 @@ export default function Hero() {
           <motion.div variants={item} className="flex items-center gap-5 font-mono text-[12px] text-muted">
             <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-navy">GitHub ↗</a>
             <a href="mailto:ronricmanguiat29@gmail.com" className="hover:text-navy">Email ↗</a>
+            <a href="/Ronric-Manguiat-Resume.pdf" download className="hover:text-navy">Resume ↓</a>
             <span className="opacity-60">·</span>
             <span className="opacity-60">PH · GMT+8</span>
           </motion.div>

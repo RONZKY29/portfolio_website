@@ -1,0 +1,159 @@
+"use client";
+
+import { useState } from "react";
+import useModalA11y from "./useModalA11y";
+import { AnimatePresence, motion } from "framer-motion";
+import Reveal from "./Reveal";
+
+/* Technology ecosystem: filterable tool grid; each tool opens a dialog
+   listing the live case studies that actually use it. */
+
+const PROJECTS: Record<string, { title: string; href: string; meta: string }> = {
+  brandboard: { title: "Brandboard", href: "https://ronzky29.github.io/brandboard/", meta: "01 · Agency Analytics · 2026" },
+  flowops: { title: "FlowOps Command Center", href: "https://ronzky29.github.io/flowops/", meta: "02 · CRM Automation · 2026" },
+  reportforge: { title: "ReportForge", href: "https://ronzky29.github.io/reportforge/", meta: "03 · Auto Reporting · 2026" },
+  datadesk: { title: "DataDesk", href: "https://ronzky29.github.io/datadesk/", meta: "04 · MCP / AI · 2026" },
+  basecamp: { title: "Basecamp Outfitters", href: "https://ronzky29.github.io/basecamp-outfitters/", meta: "05 · E-commerce Ops · 2026" },
+  backbone: { title: "Multi-channel Data Backbone", href: "https://insights.flagshipgrowth.com", meta: "06 · Production · Flagship Growth" },
+};
+
+type Tool = { name: string; glyph: string; cat: string; usage: string; projects: (keyof typeof PROJECTS)[] };
+
+const TOOLS: Tool[] = [
+  { name: "Python", glyph: "Py", cat: "Automation", usage: "Pipelines, schedulers, API clients and report engines — the workhorse behind every daily pull.", projects: ["backbone", "reportforge"] },
+  { name: "Amazon SP-API", glyph: "SP", cat: "Automation", usage: "Direct, wrapper-free integration for sales, traffic, inventory and settlement data.", projects: ["backbone", "brandboard"] },
+  { name: "GitHub Actions", glyph: "GA", cat: "Automation", usage: "Cloud schedulers that wake the pipelines — cron, retries, logs and failure alerts.", projects: ["backbone", "reportforge"] },
+  { name: "MCP", glyph: "◆", cat: "AI", usage: "Model Context Protocol servers exposing live business data as AI-callable tools.", projects: ["datadesk", "backbone"] },
+  { name: "Claude / LLM apps", glyph: "✳", cat: "AI", usage: "AI assistants wired to real systems — chat-queryable analytics and self-writing reports.", projects: ["datadesk", "reportforge"] },
+  { name: "TypeScript", glyph: "TS", cat: "Frontend", usage: "Typed UI systems — this portfolio, dashboards and client-facing views.", projects: ["brandboard", "flowops"] },
+  { name: "Next.js / React", glyph: "N", cat: "Frontend", usage: "App-router sites and interactive dashboards with motion systems.", projects: ["brandboard", "flowops", "basecamp"] },
+  { name: "Tailwind CSS", glyph: "Tw", cat: "Frontend", usage: "Design systems as utilities — the editorial identity across every build.", projects: ["brandboard", "basecamp"] },
+  { name: "PostgreSQL", glyph: "Pg", cat: "Data", usage: "Relational backbone for pipeline landing zones and reporting marts.", projects: ["backbone"] },
+  { name: "Google Sheets API", glyph: "Sh", cat: "Data", usage: "The delivery surface ops teams actually live in — upserts, not overwrites.", projects: ["backbone", "reportforge"] },
+  { name: "HubSpot / GHL", glyph: "Hs", cat: "Ops", usage: "CRM wiring: lead scoring, routing, sequences and win-back automations.", projects: ["flowops"] },
+  { name: "Zapier / Make", glyph: "Zp", cat: "Ops", usage: "Glue automations between the tools a business already runs on.", projects: ["flowops"] },
+];
+
+const CATS = ["All", "Automation", "AI", "Frontend", "Data", "Ops"];
+
+export default function TechEco() {
+  const [cat, setCat] = useState("All");
+  const [tool, setTool] = useState<Tool | null>(null);
+  const shown = TOOLS.filter((t) => cat === "All" || t.cat === cat);
+
+  useModalA11y(!!tool, () => setTool(null), "tool-panel");
+
+  return (
+    <section id="stack" className="mx-auto max-w-6xl px-6 py-28">
+      <Reveal>
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">03 / Technology Ecosystem</p>
+        <h2 className="mb-6 text-4xl font-bold text-navy md:text-5xl">
+          The <span className="serif-accent">tools</span> behind the systems
+        </h2>
+        <div className="mb-10 flex flex-wrap items-center gap-2">
+          {CATS.map((c) => (
+            <button
+              key={c}
+              onClick={() => setCat(c)}
+              className={`rounded-full px-4 py-1.5 text-[12.5px] transition ${cat === c ? "bg-navy font-semibold text-bg" : "border border-paper2 text-muted hover:text-ink"}`}
+            >
+              {c}
+            </button>
+          ))}
+          <span className="ml-auto font-mono text-[11px] text-muted">
+            {String(shown.length).padStart(2, "0")} / {TOOLS.length} tools
+          </span>
+        </div>
+      </Reveal>
+
+      <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <AnimatePresence mode="popLayout">
+          {shown.map((t) => (
+            <motion.button
+              key={t.name}
+              layout
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setTool(t)}
+              className="group flex items-center gap-4 rounded-2xl border border-paper2 bg-surface p-4 text-left transition hover:-translate-y-0.5 hover:border-muted"
+            >
+              <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-tint font-mono text-sm font-semibold text-navy">
+                {t.glyph}
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-[14px] font-semibold text-ink">{t.name}</span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
+                  {t.cat} · {t.projects.length} build{t.projects.length > 1 ? "s" : ""}
+                </span>
+              </span>
+              <span aria-hidden className="ml-auto text-muted transition group-hover:translate-x-0.5 group-hover:text-navy">↗</span>
+            </motion.button>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+
+      <AnimatePresence>
+        {tool && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            data-lenis-prevent
+            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
+            onClick={() => setTool(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={tool.name}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
+              onClick={(e) => e.stopPropagation()}
+              id="tool-panel"
+              className="max-h-[88vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-white/12 bg-[#101014] p-8 shadow-2xl shadow-black/60"
+            >
+              <div className="mb-5 flex items-start justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/8 font-mono text-base font-semibold text-white">
+                    {tool.glyph}
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">{tool.cat} · Core stack</p>
+                    <h3 className="serif text-3xl italic text-white">{tool.name}</h3>
+                  </div>
+                </div>
+                <button onClick={() => setTool(null)} data-autofocus aria-label="Close tool details" className="rounded-full border border-white/15 px-3 py-1 text-sm text-white/60 hover:text-white">✕</button>
+              </div>
+              <p className="mb-6 text-[13.5px] leading-relaxed text-white/60">{tool.usage}</p>
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
+                Verified builds using {tool.name} ({tool.projects.length})
+              </p>
+              <div className="space-y-2.5">
+                {tool.projects.map((pid) => {
+                  const p = PROJECTS[pid];
+                  return (
+                    <a
+                      key={pid}
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/4 px-4 py-3 transition hover:border-white/30"
+                    >
+                      <span className="font-mono text-[10px] text-white/40">{p.meta}</span>
+                      <span className="serif ml-auto text-[16px] italic text-white">{p.title}</span>
+                      <span aria-hidden className="text-white/50 transition group-hover:translate-x-0.5 group-hover:text-white">↗</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

@@ -39,11 +39,11 @@ const ROWS = [
 export default function Skills() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="stack" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="expertise" className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">03 / Expertise</p>
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">04 / Expertise</p>
             <h2 className="text-4xl font-bold text-navy md:text-5xl">
               <TextReveal>How I bring systems to</TextReveal> <span className="serif-accent">life</span>
             </h2>
@@ -61,6 +61,8 @@ export default function Skills() {
             <div key={r.n}>
               <button
                 onClick={() => setOpen(isOpen ? -1 : i)}
+                aria-expanded={isOpen}
+                aria-controls={`expertise-panel-${r.n}`}
                 className={`flex w-full flex-wrap items-center gap-4 py-6 text-left ${isOpen ? "row-sweep" : ""}`}
               >
                 <span className="font-mono text-[11px] text-muted">{r.n}</span>
@@ -68,13 +70,13 @@ export default function Skills() {
                   {r.a} <span className="serif-accent font-medium">{r.b}</span>
                 </span>
                 <span className="ml-auto hidden font-mono text-[11px] text-muted md:block">{r.chips}</span>
-                <span className={`flex h-9 w-9 items-center justify-center rounded-full border border-paper2 text-lg text-ink transition ${isOpen ? "rotate-45 bg-navy text-bg" : ""}`}>
+                <span aria-hidden className={`flex h-9 w-9 items-center justify-center rounded-full border border-paper2 text-lg text-ink transition ${isOpen ? "rotate-45 bg-navy text-bg" : ""}`}>
                   +
                 </span>
               </button>
               <AnimatePresence initial={false}>
                 {isOpen && (
-                  <motion.div
+                  <motion.div id={`expertise-panel-${r.n}`}
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
