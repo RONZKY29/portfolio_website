@@ -170,7 +170,13 @@ export default function Projects() {
 
       <div className="grid gap-7 md:grid-cols-2">
         {STUDIES.map((s, i) => (
-          <Reveal key={s.n} delay={(i % 2) * 0.12}>
+          <motion.div
+            key={s.n}
+            initial={{ opacity: 0, y: 30, filter: "brightness(0.45)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "brightness(1)" }}
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ delay: (i % 2) * 0.15, duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+          >
             <button
               onClick={() => setOpenStudy(s)}
               className="group block h-full w-full overflow-hidden rounded-2xl border border-paper2 bg-surface text-left transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/30"
@@ -201,7 +207,7 @@ export default function Projects() {
                 </p>
               </div>
             </button>
-          </Reveal>
+          </motion.div>
         ))}
       </div>
       <AnimatePresence>

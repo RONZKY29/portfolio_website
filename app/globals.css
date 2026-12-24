@@ -67,3 +67,31 @@ body { transition: background-color .35s ease, color .35s ease; }
 .loader-done .rm-loader { display: none; }
 
 .halftone { background-image: radial-gradient(rgb(var(--dots) / 0.05) 1px, transparent 1px); background-size: 14px 14px; }
+
+/* circular theme wipe (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  clip-path: circle(0px at var(--vt-x, 90%) var(--vt-y, 2rem));
+  animation: vtWipe 0.65s ease-in-out forwards;
+}
+@keyframes vtWipe {
+  to { clip-path: circle(150% at var(--vt-x, 90%) var(--vt-y, 2rem)); }
+}
+
+/* accordion open: highlight sweep */
+@keyframes rowSweep {
+  from { transform: translateX(-105%); }
+  to { transform: translateX(105%); }
+}
+.row-sweep { position: relative; overflow: hidden; }
+.row-sweep::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(var(--heading) / 0.14) 50%, transparent 80%);
+  animation: rowSweep 0.8s ease-out forwards;
+  pointer-events: none;
+}

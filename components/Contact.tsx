@@ -30,10 +30,15 @@ export default function Contact() {
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.35em] text-white/45">
             Ready to collaborate?
           </p>
-          <h2 className="mb-10 text-4xl font-bold leading-tight text-[#fafafa] md:text-6xl">
+          <motion.h2
+            initial={{ opacity: 0.15, filter: "blur(5px)", y: 18 }}
+            whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
+            className="mb-10 text-4xl font-bold leading-tight text-[#fafafa] md:text-6xl">
             Let&apos;s build your next<br />
             <span className="serif-accent font-medium text-white">automation</span> together.
-          </h2>
+          </motion.h2>
           <p className="mb-8 font-mono text-[10.5px] uppercase tracking-[0.3em] text-white/40">
             — flip the pass, then send a direct message —
           </p>
@@ -42,7 +47,9 @@ export default function Contact() {
         {/* collaboration ticket */}
         <Reveal delay={0.15}>
           <motion.div
-            whileHover={{ rotate: -1.5, scale: 1.02 }}
+            whileHover={{ rotate: -1.5, scale: 1.04 }}
+            animate={{ y: [0, -9, 0], rotate: [-1.1, 1.1, -1.1] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
             className="mx-auto mb-10 w-72 rounded-2xl border border-white/15 bg-gradient-to-b from-[#181a22] to-[#07080d] p-6 text-left shadow-2xl shadow-black/50"
           >
             <div className="flex items-start justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/45">

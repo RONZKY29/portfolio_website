@@ -61,7 +61,7 @@ export default function Skills() {
             <div key={r.n}>
               <button
                 onClick={() => setOpen(isOpen ? -1 : i)}
-                className="flex w-full flex-wrap items-center gap-4 py-6 text-left"
+                className={`flex w-full flex-wrap items-center gap-4 py-6 text-left ${isOpen ? "row-sweep" : ""}`}
               >
                 <span className="font-mono text-[11px] text-muted">{r.n}</span>
                 <span className="text-2xl font-semibold text-navy md:text-3xl">

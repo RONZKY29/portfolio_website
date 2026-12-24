@@ -9,11 +9,22 @@ export default function ThemeToggle() {
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
-  const toggle = () => {
+  const toggle = (e: React.MouseEvent) => {
     const next = !dark;
-    setDark(next);
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
+    const apply = () => {
+      setDark(next);
+      document.documentElement.classList.toggle("dark", next);
+      localStorage.setItem("theme", next ? "dark" : "light");
+    };
+    const doc = document as any;
+    if (doc.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // circular wipe expanding from the toggle button — like the reference
+      document.documentElement.style.setProperty("--vt-x", `${e.clientX}px`);
+      document.documentElement.style.setProperty("--vt-y", `${e.clientY}px`);
+      doc.startViewTransition(apply);
+    } else {
+      apply();
+    }
   };
 
   return (
