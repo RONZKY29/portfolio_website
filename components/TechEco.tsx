@@ -84,10 +84,10 @@ export default function TechEco() {
   useModalA11y(!!tool, () => setTool(null), "tool-panel");
 
   return (
-    <section id="stack" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="stack" className="mx-auto max-w-6xl px-6 pb-28 pt-4">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">03 / Technology Ecosystem</p>
-        <h2 className="mb-6 text-4xl font-bold text-navy md:text-5xl">
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">The stack behind it</p>
+        <h2 className="mb-6 text-2xl font-bold text-navy md:text-3xl">
           The <span className="serif-accent">tools</span> behind the systems
         </h2>
         <div className="mb-10 flex flex-wrap items-center gap-2">

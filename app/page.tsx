@@ -36,9 +36,7 @@ export default function Home() {
         <SectionThread />
         <Slide><Projects /></Slide>
         <SectionThread />
-        <Slide><TechEco /></Slide>
-        <SectionThread />
-        <Slide><Skills /></Slide>
+        <Slide><Skills /><TechEco /></Slide>
         <SectionThread />
         <Slide><SystemFlow /></Slide>
         <SectionThread />

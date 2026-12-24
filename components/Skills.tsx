@@ -43,7 +43,7 @@ export default function Skills() {
       <Reveal>
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">04 / Expertise</p>
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">03 / Expertise &amp; Stack</p>
             <h2 className="text-4xl font-bold text-navy md:text-5xl">
               <TextReveal>How I bring systems to</TextReveal> <span className="serif-accent">life</span>
             </h2>

@@ -76,7 +76,7 @@ export default function Offer() {
   return (
     <section id="offer" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">08 / Working together</p>
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">07 / Working together</p>
         <h2 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
           Three ways to <span className="serif-accent">start</span>
         </h2>

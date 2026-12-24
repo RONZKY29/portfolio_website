@@ -100,7 +100,7 @@ export default function Lab() {
   return (
     <section id="lab" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">06 / Automation Lab</p>
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">05 / Automation Lab</p>
         <h2 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
           Don&apos;t take the site&apos;s word — <span className="serif-accent">run it</span>
         </h2>

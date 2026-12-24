@@ -9,7 +9,6 @@ import useLoaderReady from "./useLoaderReady";
 const links = [
   { href: "#home", label: "Home" },
   { href: "#work", label: "Work" },
-  { href: "#stack", label: "Stack" },
   { href: "#expertise", label: "Expertise" },
   { href: "#architecture", label: "System" },
   { href: "#lab", label: "Lab" },
@@ -21,7 +20,7 @@ export default function Nav() {
   const [menu, setMenu] = useState(false);
   const ready = useLoaderReady();
   useEffect(() => {
-    const ids = ["home", "work", "stack", "expertise", "architecture", "lab", "about", "contact"];
+    const ids = ["home", "work", "expertise", "architecture", "lab", "about", "contact"];
     const obs = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-40% 0px -55% 0px" }

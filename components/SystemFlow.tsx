@@ -136,7 +136,7 @@ export default function SystemFlow() {
   return (
     <section id="architecture" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">05 / System Architecture</p>
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">04 / System Architecture</p>
         <h2 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
           One pipeline, <span className="serif-accent">end to end</span>
         </h2>

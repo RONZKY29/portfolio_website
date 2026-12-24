@@ -10,13 +10,12 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 const SECTIONS: [string, string, string][] = [
   ["home", "01", "Intro"],
   ["work", "02", "Work"],
-  ["stack", "03", "Stack"],
-  ["expertise", "04", "Expertise"],
-  ["architecture", "05", "System"],
-  ["lab", "06", "Lab"],
-  ["about", "07", "About"],
-  ["offer", "08", "Start"],
-  ["contact", "09", "Contact"],
+  ["expertise", "03", "Expertise"],
+  ["architecture", "04", "System"],
+  ["lab", "05", "Lab"],
+  ["about", "06", "About"],
+  ["offer", "07", "Start"],
+  ["contact", "08", "Contact"],
 ];
 
 export default function SectionRail() {
