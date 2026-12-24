@@ -34,9 +34,9 @@ export default function Nav() {
       initial={{ x: "-50%", y: -40, opacity: 0 }}
       animate={{ x: "-50%", y: 0, opacity: 1 }}
       transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-      className="fixed left-1/2 top-4 z-50 w-max"
+      className="fixed left-1/2 top-4 z-50 w-max max-w-[calc(100vw-24px)]"
     >
-      <div className="flex items-center gap-1 rounded-full border border-paper2 bg-surface/85 px-2 py-1.5 shadow-lg shadow-black/25 backdrop-blur-md">
+      <div className="flex items-center gap-1 rounded-full border border-paper2 bg-surface/95 px-2 py-1.5 shadow-lg backdrop-blur-md">
         <a
           href="#home"
           className="mx-1 flex h-7 w-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-bg"
@@ -45,13 +45,14 @@ export default function Nav() {
           <span className="serif text-[13px] italic">R.</span>
         </a>
         <div className="hidden items-center lg:flex">
-          {links.map((l) => (
+          {links.filter(l => l.href !== "#lab").map((l) => (
             <a
               key={l.href}
               href={l.href}
               aria-current={active === l.href.slice(1) ? "true" : undefined}
-              className={`rounded-full px-2.5 py-1.5 text-[12.5px] transition hover:text-navy ${active === l.href.slice(1) ? "bg-blue-tint font-semibold text-navy" : "text-muted"}`}
+              className={`relative isolate rounded-full px-2.5 py-1.5 text-[12px] transition hover:text-navy ${active === l.href.slice(1) ? "font-semibold text-navy" : "text-muted"}`}
             >
+              {active === l.href.slice(1) && <motion.span layoutId="nav-active" aria-hidden className="absolute inset-0 -z-10 rounded-full bg-blue-tint" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               {l.label}
             </a>
           ))}
@@ -67,9 +68,10 @@ export default function Nav() {
         </button>
         <span className="mx-1 hidden h-4 w-px bg-paper2 lg:block" />
         <ThemeToggle />
+        <a href="#lab" onClick={() => setMenu(false)} aria-current={active === "lab" ? "location" : undefined} className="nav-lab-link rounded-full px-3 py-1.5 text-[12px] font-semibold">✧ Lab</a>
         <a
           href="#contact"
-          className="ml-1 rounded-full bg-navy px-4 py-1.5 text-[13px] font-semibold text-bg transition hover:opacity-85"
+          className="ml-1 rounded-full bg-navy px-3 py-1.5 text-[12px] font-semibold text-bg transition hover:opacity-85"
         >
           Say hi ↗
         </a>

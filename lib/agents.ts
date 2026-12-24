@@ -309,28 +309,32 @@ export async function startRun(agentId: string, customTask?: string) {
   return { id, live, def, approveToken };
 }
 
-async function pushStep(id: string, steps: any[], step: any) {
+type StepObserver = (step: any) => void;
+
+async function pushStep(id: string, steps: any[], step: any, observe?: StepObserver) {
   steps.push({ ...step, at: new Date().toISOString() });
   await db.update("runs", id, { steps });
+  // Observer is an optional delivery channel, never part of the execution itself.
+  try { observe?.(steps[steps.length - 1]); } catch {}
 }
 
-export async function executeRun(id: string, def: AgentDef, task: string) {
+export async function executeRun(id: string, def: AgentDef, task: string, observe?: StepObserver) {
   const steps: any[] = [];
   const live = !!provider();
   try {
     if (live) {
-      await runLive(id, def, task, steps);
+      await runLive(id, def, task, steps, observe);
     } else {
-      await runSandbox(id, def, steps);
+      await runSandbox(id, def, steps, observe);
     }
   } catch (e: any) {
-    await pushStep(id, steps, { type: "error", detail: String(e?.message || e).slice(0, 300) });
+    await pushStep(id, steps, { type: "error", detail: String(e?.message || e).slice(0, 300) }, observe);
     await db.update("runs", id, { status: "error", result: "Run failed: " + String(e?.message || e).slice(0, 300) });
     await logEvent("opspilot", "run_failed", { id });
   }
 }
 
-async function execTool(def: AgentDef, id: string, steps: any[], name: string, args: any) {
+async function execTool(def: AgentDef, id: string, steps: any[], name: string, args: any, observe?: StepObserver) {
   const t = TOOLS[name];
   if (!t) return { error: `unknown tool ${name}` };
   const t0 = Date.now();
@@ -345,26 +349,26 @@ async function execTool(def: AgentDef, id: string, steps: any[], name: string, a
     args,
     ms: Date.now() - t0,
     result: JSON.stringify(out).slice(0, 1200),
-  });
+  }, observe);
   return out;
 }
 
-async function runSandbox(id: string, def: AgentDef, steps: any[]) {
+async function runSandbox(id: string, def: AgentDef, steps: any[], observe?: StepObserver) {
   await pushStep(id, steps, {
     type: "note",
     detail:
-      "SANDBOX MODE — no ANTHROPIC_API_KEY configured. Tools below really execute against the shared dataset; the plan is scripted, not model-chosen. Add the key in Vercel to run the real model loop.",
-  });
+      "SANDBOX MODE — no model provider configured. Tools below really execute against the shared dataset; the plan is scripted, not model-chosen.",
+  }, observe);
   const results: any[] = [];
   for (const p of def.sandboxPlan) {
-    results.push(await execTool(def, id, steps, p.tool, p.args));
+    results.push(await execTool(def, id, steps, p.tool, p.args, observe));
   }
   const result = def.sandboxSummary(results);
   await db.update("runs", id, { status: def.needsApproval ? "awaiting-approval" : "done", result });
   await logEvent("opspilot", "run_finished", { id, agent: def.name, mode: "tool-sandbox" });
 }
 
-async function runLive(id: string, def: AgentDef, task: string, steps: any[]) {
+async function runLive(id: string, def: AgentDef, task: string, steps: any[], observe?: StepObserver) {
   const prov = provider()!;
   const mem = await db.memGet(def.id);
   const memory = mem.length
@@ -396,7 +400,7 @@ async function runLive(id: string, def: AgentDef, task: string, steps: any[]) {
     await db.update("runs", id, { tokens_in: tokensIn, tokens_out: tokensOut });
 
     if (out.texts.length) {
-      await pushStep(id, steps, { type: "thought", detail: out.texts.join("\n").slice(0, 800) });
+      await pushStep(id, steps, { type: "thought", detail: out.texts.join("\n").slice(0, 800) }, observe);
     }
     if (out.stop === "length") {
       // truncation is an error, never a silent "final answer"
@@ -408,14 +412,17 @@ async function runLive(id: string, def: AgentDef, task: string, steps: any[]) {
     }
     const results: { id: string; content: string }[] = [];
     for (const tu of out.toolUses) {
-      const res = await execTool(def, id, steps, tu.name, tu.input);
+      const res = allowed.includes(tu.name)
+        ? await execTool(def, id, steps, tu.name, tu.input, observe)
+        : { error: "tool not allowed for this task" };
       results.push({ id: tu.id, content: JSON.stringify(res).slice(0, 4000) });
     }
     pushToolResults(convo, results);
   }
+  if (!finalText.trim()) throw new Error("Agent did not return a completed deliverable within the execution limit.");
   await db.update("runs", id, {
     status: def.needsApproval ? "awaiting-approval" : "done",
-    result: finalText || "(the model returned no final text — see steps)",
+    result: finalText,
   });
   await logEvent("opspilot", "run_finished", { id, agent: def.name, mode: `live-${prov.name}` });
 }

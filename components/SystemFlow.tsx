@@ -94,8 +94,23 @@ export default function SystemFlow() {
   const [open, setOpen] = useState(0);
   const [edges, setEdges] = useState<string[]>([]);
   const [motionOn, setMotionOn] = useState(false);
+  const [walking, setWalking] = useState(false);
+  const [inView, setInView] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const s = STAGES[open];
+  const select = (index: number) => { setWalking(false); setOpen(index); };
+  useEffect(() => {
+    if (!walking) return;
+    if (open >= STAGES.length - 1) { setWalking(false); return; }
+    const timer = window.setTimeout(() => setOpen(i => i + 1), 2600);
+    return () => window.clearTimeout(timer);
+  }, [walking, open]);
+  useEffect(() => {
+    if (!wrapRef.current || !("IntersectionObserver" in window)) { setInView(true); return; }
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(wrapRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -127,28 +142,30 @@ export default function SystemFlow() {
       setEdges(es);
     };
     calc();
-    const ro = new ResizeObserver(calc);
-    if (wrapRef.current) ro.observe(wrapRef.current);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(calc) : null;
+    if (wrapRef.current) ro?.observe(wrapRef.current);
     window.addEventListener("resize", calc);
-    return () => { ro.disconnect(); window.removeEventListener("resize", calc); mq.removeEventListener("change", syncMotion); };
+    return () => { ro?.disconnect(); window.removeEventListener("resize", calc); mq.removeEventListener("change", syncMotion); };
   }, []);
 
   return (
     <section id="architecture" className="mx-auto max-w-6xl px-6 py-24">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">05 / System Architecture</p>
+        <p className="section-eyebrow">System architecture</p>
         <h2 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
           One pipeline, <span className="serif-accent">end to end</span>
         </h2>
-        <p className="mb-12 max-w-2xl text-[14.5px] leading-relaxed text-muted">
-          Every build follows the same architecture — watch the data move from raw
-          source APIs to the dashboards and AI answers a business runs on. Tap a
-          stage for how it&apos;s engineered and which live builds use it.
+        <p className="mb-5 max-w-2xl text-[14.5px] leading-relaxed text-muted">
+          Explore how raw source APIs become business decisions. The guided walkthrough illustrates architecture; the Automation Lab executes real tool calls.
         </p>
+        <div className="mb-8 flex flex-wrap items-center gap-3">
+          <button className="signal-secondary" onClick={() => { if (walking) setWalking(false); else { setOpen(0); setWalking(true); } }}>{walking ? "Pause walkthrough" : "▶ Play architecture walkthrough"}</button>
+          <a href="#lab" className="text-sm font-medium text-signal-link">Try real execution ↗</a>
+        </div>
       </Reveal>
 
       {/* flow canvas */}
-      <div className="relative mb-4 rounded-3xl border border-paper2 bg-surface/60 p-5 md:p-7">
+      <div className="architecture-canvas relative mb-4 rounded-3xl border border-paper2 bg-surface/60 p-5 md:p-7">
         <span className="pointer-events-none absolute left-5 top-2.5 font-mono text-[9px] uppercase tracking-[0.3em] text-muted/70 md:top-3">
           ⇣ data in
         </span>
@@ -159,18 +176,18 @@ export default function SystemFlow() {
           <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
             <defs>
               <linearGradient id="flowEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgb(var(--accent) / 0.12)" />
-                <stop offset="50%" stopColor="rgb(var(--accent) / 0.7)" />
-                <stop offset="100%" stopColor="rgb(var(--accent) / 0.12)" />
+                <stop offset="0%" stopColor="rgb(var(--heading) / 0.12)" />
+                <stop offset="50%" stopColor="rgb(var(--signal) / 0.65)" />
+                <stop offset="100%" stopColor="rgb(var(--heading) / 0.12)" />
               </linearGradient>
             </defs>
             {edges.map((d, i) => (
               <g key={i}>
-                <path d={d} fill="none" stroke="rgb(var(--accent) / 0.16)" strokeWidth="5" style={{ filter: "blur(3px)" }} />
-                <path d={d} fill="none" stroke="url(#flowEdge)" strokeWidth="1.5" strokeDasharray="5 6" className={motionOn ? "flow-edge" : ""} />
-                {motionOn &&
+                <path d={d} fill="none" stroke="rgb(var(--signal) / 0.22)" strokeWidth="5" style={{ filter: "blur(3px)" }} />
+                <path d={d} fill="none" stroke="url(#flowEdge)" strokeWidth="1.5" strokeDasharray="5 6" className={motionOn && inView ? "flow-edge" : ""} />
+                {motionOn && inView &&
                   [0, 1].map((k) => (
-                    <circle key={k} r="3" fill="rgb(var(--accent))" style={{ filter: "drop-shadow(0 0 6px rgb(var(--accent) / 0.95))" }}>
+                    <circle key={k} r="3" fill="rgb(var(--signal))" style={{ filter: "drop-shadow(0 0 5px rgb(var(--signal) / 0.9))" }}>
                       <animateMotion dur="2.3s" begin={`${-(i * 0.32 + k * 1.15)}s`} repeatCount="indefinite" path={d} />
                     </circle>
                   ))}
@@ -183,29 +200,33 @@ export default function SystemFlow() {
               <motion.button
                 key={st.n}
                 data-flow-node
-                onClick={() => setOpen(i)}
+                onClick={() => select(i)}
+                tabIndex={open === i ? 0 : -1}
+                onKeyDown={(e) => {
+                  const next = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % STAGES.length
+                    : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i + STAGES.length - 1) % STAGES.length
+                    : e.key === "Home" ? 0 : e.key === "End" ? STAGES.length - 1 : -1;
+                  if (next >= 0) { e.preventDefault(); select(next); document.getElementById(`stage-tab-${next}`)?.focus(); }
+                }}
                 role="tab"
                 id={`stage-tab-${i}`}
                 aria-selected={open === i}
                 aria-controls="stage-panel"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
+                initial={false}
                 className={`group relative z-10 mx-0.5 flex flex-col items-center gap-2 rounded-2xl border p-4 text-center transition ${
                   open === i
-                    ? "border-navy bg-navy text-bg shadow-xl"
+                    ? "architecture-active shadow-xl"
                     : "border-paper2 bg-surface hover:-translate-y-0.5 hover:border-muted"
                 }`}
-                style={open === i ? { boxShadow: "0 0 26px rgb(var(--accent) / 0.35), 0 18px 34px rgb(0 0 0 / 0.25)" } : undefined}
+
               >
-                {open === i && motionOn && (
+                {open === i && walking && motionOn && inView && (
                   <span aria-hidden className="absolute inset-0 animate-pulse rounded-2xl border border-current opacity-25" />
                 )}
                 <span aria-hidden className={`text-xl ${open === i ? "" : "text-navy"}`}>{st.glyph}</span>
                 <span className="text-[12px] font-semibold leading-tight">{st.name}</span>
                 <span className={`font-mono text-[9px] uppercase tracking-wider ${open === i ? "opacity-70" : "text-muted"}`}>
-                  {open === i ? "● processing" : st.n}
+                  {open === i ? "● selected" : st.n}
                 </span>
               </motion.button>
             ))}
@@ -214,7 +235,7 @@ export default function SystemFlow() {
       </div>
 
       {/* detail panel */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={open}
           id="stage-panel"

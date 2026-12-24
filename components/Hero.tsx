@@ -1,167 +1,103 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import TilePortrait from "./TilePortrait";
-import { useEffect, useRef, useState } from "react";
-import MatrixBg from "./MatrixBg";
+import Image from "next/image";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
-const ROLES = ["Business Automation & AI Systems Engineer", "Executive Virtual Assistant", "AI Systems Builder", "Automation Engineer"];
-
-function RoleCycler() {
-  const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI(x => (x + 1) % ROLES.length), 2600);
-    return () => clearInterval(t);
-  }, [reduce]);
-  if (reduce) return <span className="serif-accent text-navy">{ROLES[0]}</span>;
-  return (
-    <span className="inline-grid align-bottom">
-      {ROLES.map((r, k) => (
-        <motion.span
-          key={r}
-          initial={false}
-          animate={{ opacity: k === i ? 1 : 0, y: k === i ? 0 : 10, filter: k === i ? "blur(0px)" : "blur(6px)" }}
-          transition={{ duration: 0.5 }}
-          aria-hidden={k !== i}
-          className="serif-accent col-start-1 row-start-1 whitespace-normal text-navy md:whitespace-nowrap"
-        >
-          {r}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
-
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
-const item = {
-  hidden: { opacity: 0, y: 26 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] } },
+const entrance = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 };
+const LINKS = [
+  { title: "Data systems", sub: "APIs · ETL · analytics", href: "#architecture", cls: "orbit-link-data", icon: "⛁" },
+  { title: "AI agents", sub: "MCP · tool execution", href: "#lab", cls: "orbit-link-ai", icon: "✧" },
+  { title: "Business operations", sub: "CRM · reports · workflows", href: "#work", cls: "orbit-link-ops", icon: "⇄" },
+];
 
 export default function Hero() {
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const sx = useSpring(px, { stiffness: 130, damping: 16 });
-  const sy = useSpring(py, { stiffness: 130, damping: 16 });
-  const rotateX = useTransform(sy, [0, 1], [5.5, -5.5]);
-  const rotateY = useTransform(sx, [0, 1], [-6.5, 6.5]);
-  const gx = useTransform(sx, (v) => v * 100);
-  const gy = useTransform(sy, (v) => v * 100);
-  const glare = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgb(255 255 255 / 0.11), transparent 55%)`;
-  const reduce = useReducedMotion();
-  const depthRaf = useRef(0);
-  return (
-    <section
-      id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24"
-      onMouseMove={(e) => {
-        if (reduce || depthRaf.current) return;
-        const el = e.currentTarget;
-        const x = e.clientX, y = e.clientY;
-        depthRaf.current = requestAnimationFrame(() => {
-          depthRaf.current = 0;
-          const r = el.getBoundingClientRect();
-          el.style.setProperty("--hx", String((x - r.left) / r.width - 0.5));
-          el.style.setProperty("--hy", String((y - r.top) / r.height - 0.5));
-        });
-      }}
-    >
-      <MatrixBg />
-      <div aria-hidden className="hero-depth absolute inset-0" />
+  const reduced = useReducedMotion();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rx = useSpring(useTransform(y, [-0.5, 0.5], [4, -4]), { stiffness: 120, damping: 24 });
+  const ry = useSpring(useTransform(x, [-0.5, 0.5], [-5, 5]), { stiffness: 120, damping: 24 });
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-5">
-        <motion.div variants={container} initial="hidden" animate="show" className="md:col-span-3">
-          <motion.p variants={item} className="mb-5 font-mono text-[11px] uppercase tracking-[0.35em] text-muted">
-            Collection &apos;26 &nbsp;·&nbsp; @ronzky29
-          </motion.p>
-          <motion.h1
-            variants={item}
-            className="serif mb-4 -mb-[0.1em] overflow-hidden pb-[0.15em] text-6xl font-medium leading-[1.08] tracking-tight text-navy md:text-[84px]"
-            style={{ fontStyle: "italic" }}
-          >
-            <motion.span
-              className="block will-change-transform"
-              initial={{ y: "112%", filter: "blur(10px)" }}
-              animate={{ y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 1.05, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
-            >
-              Ronric Manguiat
-            </motion.span>
-          </motion.h1>
-          <motion.p variants={item} className="mb-2 text-xl text-muted md:text-2xl">
-            <RoleCycler />
-          </motion.p>
-          <motion.p variants={item} className="mb-5 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">
-            Based in the Philippines · working worldwide
-          </motion.p>
-          <motion.p variants={item} className="mb-9 max-w-md text-[15px] leading-relaxed text-muted">
-            Building end-to-end business automation, AI-queryable data systems, and
-            executive workflows that run themselves — across e-commerce, CRM and beyond.
-          </motion.p>
-          <motion.div variants={item} className="mb-8 flex flex-wrap gap-3">
-            <a href="#work" className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-bg transition hover:opacity-85">
-              See Works
-            </a>
-            <a href="#stack" className="rounded-full border border-paper2 bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:border-muted">
-              Explore Tech Stack
-            </a>
-            <a href="#contact" className="rounded-full border border-paper2 px-6 py-3 text-sm font-semibold text-muted transition hover:border-muted hover:text-ink">
-              Reach out…
-            </a>
+  return (
+    <section id="home" className="signal-hero relative isolate overflow-hidden px-6 pb-10 pt-28 lg:pt-24">
+      <div aria-hidden className="signal-grid" />
+      <div aria-hidden className="signal-light" />
+      <div className="signal-hero-inner relative z-10 mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+        <motion.div
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+          initial={reduced ? false : "hidden"}
+          animate="show"
+          className="min-w-0"
+        >
+          <motion.div variants={entrance} className="hero-kicker">
+            <span className="hero-kicker-mark" aria-hidden />
+            <span>Based in the Philippines · Working worldwide</span>
           </motion.div>
-          <motion.div variants={item} className="flex items-center gap-5 font-mono text-[12px] text-muted">
-            <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-navy">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/ronricmanguiat" target="_blank" rel="noopener noreferrer" className="hover:text-navy">LinkedIn ↗</a>
-            <a href="mailto:ronricmanguiat29@gmail.com" className="hover:text-navy">Email ↗</a>
-            <a href="/Ronric-Manguiat-Resume.pdf" download className="hover:text-navy">Resume ↓</a>
-            <span className="opacity-60">·</span>
-            <span className="opacity-60">PH · GMT+8</span>
+          <motion.h1 variants={entrance} className="hero-name serif">
+            Ronric<br className="hidden lg:block" /> Manguiat<span className="hero-name-dot">.</span>
+          </motion.h1>
+          <motion.p variants={entrance} className="hero-role">
+            Business Automation &amp;<br className="hidden sm:block" /> <span>AI Systems Engineer</span>
+          </motion.p>
+          <motion.p variants={entrance} className="hero-description">
+            I connect data, AI and business operations into systems that run themselves — from marketplace integrations and analytics to intelligent agents and executive workflows.
+          </motion.p>
+          <motion.div variants={entrance} className="flex flex-wrap items-center gap-3">
+            <a href="#lab" className="signal-primary">
+              <span className="signal-play" aria-hidden>▶</span> Run an automation <span aria-hidden>↗</span>
+            </a>
+            <a href="#work" className="signal-secondary">Explore my work <span aria-hidden>↘</span></a>
+          </motion.div>
+          <motion.div variants={entrance} className="hero-socials">
+            <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/ronricmanguiat" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="/Ronric-Manguiat-Resume.pdf" download>Résumé ↓</a>
+            <a href="#contact">Contact ↗</a>
           </motion.div>
         </motion.div>
 
-        {/* portrait card — the first photo, first page */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="relative mx-auto w-64 md:col-span-2 md:w-full md:max-w-sm"
-        >
-          <motion.div
-            onMouseMove={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              px.set((e.clientX - r.left) / r.width);
-              py.set((e.clientY - r.top) / r.height);
-            }}
-            onMouseLeave={() => { px.set(0.5); py.set(0.5); }}
-            style={{ rotateX, rotateY, transformPerspective: 950 }}
-            className="group relative overflow-hidden rounded-2xl border border-paper2 bg-surface shadow-2xl shadow-black/30"
-          >
-            <motion.span aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-2xl" style={{ background: glare }} />
-            <span aria-hidden className="scanlines pointer-events-none absolute inset-0 z-10" />
-            <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              <span>@ronzky29</span>
-              <span>01 · Portrait</span>
-            </div>
-            <TilePortrait />
-            <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              <span>Run your cursor over me</span>
-              <span className="opacity-70">PH · 2026</span>
-            </div>
-          </motion.div>
-
-          {/* holographic plinth */}
-          <div aria-hidden className="relative mx-auto -mt-1 h-14 w-[88%]">
-            <span className="holo-glow absolute inset-x-0 top-0 h-full" />
-            <span className="holo-grid absolute inset-x-4 top-1 h-full" />
+        <motion.div initial={reduced ? false : { opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} className="hero-visual">
+          <div className="hero-orbit-plane" aria-hidden>
+            <div className="hero-orbit hero-orbit-one"><i /></div>
+            <div className="hero-orbit hero-orbit-two"><i /></div>
+            <div className="hero-orbit hero-orbit-three" />
+            <div className="hero-orbit-cross" />
           </div>
+          <motion.div
+            className="hero-portrait"
+            style={{ rotateX: reduced ? 0 : rx, rotateY: reduced ? 0 : ry, transformPerspective: 1200 }}
+            onPointerMove={(e) => {
+              if (reduced || e.pointerType !== "mouse") return;
+              const r = e.currentTarget.getBoundingClientRect();
+              x.set((e.clientX - r.left) / r.width - 0.5);
+              y.set((e.clientY - r.top) / r.height - 0.5);
+            }}
+            onPointerLeave={() => { x.set(0); y.set(0); }}
+          >
+            <div className="hero-portrait-top"><span>RM / Portfolio</span><span>PH · UTC+8</span></div>
+            <div className="hero-photo">
+              <Image src="/ron.png" alt="Ronric Manguiat" fill priority sizes="(max-width: 768px) 55vw, 300px" className="object-cover object-[center_38%]" />
+              <div className="hero-photo-sheen" aria-hidden />
+            </div>
+            <div className="hero-portrait-bottom"><span>Business &amp; technology</span><span>2026</span></div>
+          </motion.div>
+          {LINKS.map((link) => (
+            <a href={link.href} key={link.href} className={`hero-orbit-link ${link.cls}`}>
+              <span className="orbit-icon" aria-hidden>{link.icon}</span>
+              <span><strong>{link.title}</strong><small>{link.sub}</small></span>
+              <span className="orbit-arrow" aria-hidden>↗</span>
+            </a>
+          ))}
         </motion.div>
       </div>
-
-      <p className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.4em] text-muted">
-        Scroll
-      </p>
+      <div className="hero-bottom mx-auto grid max-w-6xl grid-cols-2 gap-3 border-t border-paper2 pt-5 sm:grid-cols-3">
+        <a href="#work"><span>01</span> <strong>Six case studies</strong><span aria-hidden>↗</span></a>
+        <a href="#architecture"><span>02</span> <strong>Explore the pipeline</strong><span aria-hidden>↗</span></a>
+        <a href="#lab"><span>03</span> <strong>Interactive Automation Lab</strong><span aria-hidden>↗</span></a>
+      </div>
     </section>
   );
 }

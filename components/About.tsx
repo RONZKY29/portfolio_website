@@ -122,7 +122,7 @@ export default function About() {
     <section id="about" className="mx-auto max-w-6xl px-6 py-28">
       <div className="grid items-center gap-14 md:grid-cols-5">
         <Reveal className="md:col-span-3">
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">08 / About & Career Highlights</p>
+          <p className="section-eyebrow">About &amp; Career Highlights</p>
           <h2 className="mb-6 text-4xl font-bold leading-tight text-navy md:text-5xl">
             <TextReveal>Crafting systems with</TextReveal> <span className="serif-accent">clarity &amp; motion</span>
           </h2>
