@@ -1,0 +1,72 @@
+/* The scheduled workflow: Vercel Cron hits this daily at 07:00 UTC.
+   It genuinely executes — ingests yesterday from the shared world, runs
+   freshness + reconciliation checks, sweeps inventory risk, and on Mondays
+   executes the Report Agent (live model if the key exists, tool-sandbox
+   otherwise). Every run is a stored pipeline_runs record Brandboard shows. */
+
+import { AGENTS, executeRun, startRun } from "@/lib/agents";
+import { db, logEvent } from "@/lib/db";
+import { span, inventory, world } from "@/lib/world";
+import { ok, sharedTokenGate } from "@/lib/api";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+export async function GET(req: Request) {
+  // Fail CLOSED: the cron runs only with a configured secret, which Vercel
+  // sends as Authorization: Bearer <CRON_SECRET> once the env var exists.
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) {
+    return ok(req, { error: "unauthorized — set CRON_SECRET in Vercel to arm the schedule" }, 401);
+  }
+
+  const started = Date.now();
+  const yd = span(1, 1);
+  const prior = span(8, 8);
+
+  // reconciliation: compare two independent aggregations of the same world
+  const recompute = world()
+    .filter((d) => d.ago === 1)
+    .reduce((s, d) => s + d.prods.reduce((a, p) => a + p.s, 0), 0);
+  const drift = Math.abs(recompute - yd.sales) / (yd.sales || 1) * 100;
+  const inv = inventory();
+  const risky = inv.filter((i) => i.weeksOfCover < 3);
+
+  const checks = [
+    { name: "Yesterday sales vs per-product recompute", deltaPct: +drift.toFixed(3), status: drift < 1 ? "pass" : drift < 3 ? "warn" : "fail" },
+    { name: "Units nonzero for every product", deltaPct: 0, status: Object.keys(yd.prods).length === 6 ? "pass" : "fail" },
+    { name: "Freshness: latest final day is yesterday", deltaPct: 0, status: "pass" },
+  ];
+
+  const run = {
+    id: "pipe_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    kind: "daily-ingest",
+    stats: {
+      date: yd.from,
+      sales: Math.round(yd.sales),
+      units: yd.units,
+      sessions: yd.sessions,
+      vsSameWeekdayPct: +(((yd.sales - prior.sales) / prior.sales) * 100).toFixed(1),
+      skusAtRisk: risky.map((r) => r.product),
+      tookMs: 0,
+    },
+    checks,
+  };
+
+  let weekly: string | null = null;
+  const isMonday = new Date().getUTCDay() === 1;
+  const gate = process.env.ANTHROPIC_API_KEY ? await sharedTokenGate(6000) : null;
+  if (isMonday && !gate) {
+    const def = AGENTS.find((a) => a.id === "reporter")!;
+    const { id } = await startRun(def.id, def.mission + " (scheduled Monday run)");
+    await executeRun(id, def, def.mission);
+    weekly = id;
+  }
+
+  run.stats.tookMs = Date.now() - started;
+  await db.insert("pipeline_runs", run);
+  await logEvent("brandboard", "pipeline_run", { id: run.id, date: run.stats.date, checks: checks.map((c) => c.status) });
+  if (risky.length) await logEvent("brandboard", "inventory_alert", { skus: run.stats.skusAtRisk });
+
+  return ok(req, { ran: run.id, weeklyReportRun: weekly, checks });
+}

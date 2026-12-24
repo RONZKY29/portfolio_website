@@ -2,6 +2,29 @@
 
 Living log per the build spec. Newest first.
 
+## 2026-12-25 — Automation hub + OpsPilot AI (real agents)
+
+- Central hub inside this Vercel app: shared deterministic world
+  (lib/world.ts), storage layer with Postgres-or-labeled-ephemeral fallback
+  (lib/db.ts), rate limits + daily token budget (lib/api.ts).
+- Real agent engine (lib/agents.ts): 5 agents, 7 genuinely-executing tools,
+  live Anthropic tool-use loop when ANTHROPIC_API_KEY exists, labeled
+  tool-sandbox otherwise; persistent memory; approval gates; downloadable
+  deliverables; per-run step/token records.
+- OpsPilot AI command center at /opspilot — replaces Basecamp as the featured
+  05 case study (Basecamp repo + site stay live as an archived demo).
+- Vercel Cron (07:00 UTC daily): real ingest + reconciliation checks into
+  pipeline_runs; Monday weekly-report agent run.
+- Demo fronts wired to the hub with graceful fallback + honest mode badges:
+  DataDesk live model-based tool selection (+hub cache), ReportForge live AI
+  narrative + server archive, FlowOps lead sync to shared layer, Brandboard
+  real pipeline execution history panel.
+- Brandboard fixes: month-goal NaN guard (empty month-to-date), date-aware
+  recommendation peaks (no more Black Friday in December).
+- See AGENTS.md for architecture + the honesty contract.
+- Owner setup pending: ANTHROPIC_API_KEY (live mode) and optional Neon
+  DATABASE_URL (durable storage) in Vercel, then redeploy.
+
 ## 2026-12-25 — Phase 3 premium pass + fully-functional demos
 
 **Portfolio (this repo)**

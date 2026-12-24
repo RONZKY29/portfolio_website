@@ -69,11 +69,11 @@ const STAGES: Stage[] = [
     blurb: "MCP servers · agents · scheduled jobs",
     detail:
       "The data becomes conversational and self-acting: MCP servers expose it to AI assistants as tools, scheduled agents write the reports, and automations fire on the numbers.",
-    tech: ["MCP", "Claude / LLM apps", "GitHub Actions cron"],
+    tech: ["MCP", "Claude / LLM apps", "Agent tool loops", "Vercel Cron"],
     icons: ["claude", "githubactions"],
     builds: [
+      { title: "OpsPilot AI", href: "/opspilot" },
       { title: "DataDesk", href: "https://ronzky29.github.io/datadesk/" },
-      { title: "ReportForge", href: "https://ronzky29.github.io/reportforge/" },
     ],
   },
   {
@@ -85,7 +85,7 @@ const STAGES: Stage[] = [
     icons: ["react", "googlesheets"],
     builds: [
       { title: "Brandboard", href: "https://ronzky29.github.io/brandboard/" },
-      { title: "Basecamp Outfitters", href: "https://ronzky29.github.io/basecamp-outfitters/" },
+      { title: "OpsPilot AI", href: "/opspilot" },
     ],
   },
 ];
