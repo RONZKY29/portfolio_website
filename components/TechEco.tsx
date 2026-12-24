@@ -48,7 +48,7 @@ export default function TechEco() {
   return (
     <section id="stack" className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">03 / Technology Ecosystem</p>
+        <p className="section-eyebrow">Technology ecosystem</p>
         <h2 className="mb-6 text-4xl font-bold text-navy md:text-5xl">
           The <span className="serif-accent">tools</span> behind the systems
         </h2>

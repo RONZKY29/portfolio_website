@@ -67,11 +67,11 @@ export default function Assistant() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[140] flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-[140] flex flex-col items-end gap-3 sm:bottom-5 sm:right-5">
       {open && (
         <div id="assistant-panel" className="flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0D1420] shadow-2xl shadow-black/60">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-            <span aria-hidden className="text-blue-300">✳</span>
+            <span aria-hidden className="text-blue-300">✧</span>
             <b className="text-[13.5px] text-white">Ask about Ronric</b>
             <span className="ml-auto font-mono text-[9.5px] uppercase tracking-wider text-white/40">
               {mode ? (mode.startsWith("live") ? `● ${mode}` : "● curated FAQ") : "grounded answers"}
@@ -114,7 +114,7 @@ export default function Assistant() {
             </button>
           </div>
           <p className="px-4 pb-3 text-[9.5px] leading-snug text-white/30">
-            Answers come only from a curated, verified knowledge base — "not in my notes" is an honest answer. Rate-limited public demo.
+            Grounded in curated portfolio information. Public demo; do not enter confidential information.
           </p>
         </div>
       )}
@@ -122,10 +122,11 @@ export default function Assistant() {
         ref={toggleRef}
         onClick={() => setOpen(!open)}
         aria-expanded={open}
+        aria-label={open ? "Close portfolio assistant" : "Ask about Ronric"}
         aria-controls="assistant-panel"
-        className="flex items-center gap-2 rounded-full border border-white/15 bg-[#0D1420]/95 px-4 py-2.5 text-[13px] font-semibold text-white shadow-xl shadow-black/40 backdrop-blur transition hover:border-blue-300/60"
+        className="assistant-launch flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-semibold shadow-xl backdrop-blur transition"
       >
-        <span aria-hidden className="text-blue-300">✳</span> {open ? "Close" : "Ask about Ronric"}
+        <span aria-hidden>✧</span><span className="hidden sm:inline">{open ? "Close" : "Ask about Ronric"}</span><span className="sm:hidden">{open ? "Close" : "Ask"}</span>
       </button>
     </div>
   );

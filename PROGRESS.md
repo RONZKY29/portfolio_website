@@ -161,3 +161,11 @@ Living log per the build spec. Newest first.
   accordion, credentials filters, draggable trust notes, starfield contact,
   circular theme wipe (View Transitions), brightness-ramp entrances, beam divider,
   accordion sweep, floating ticket. Dark/light themes, Lenis smooth scroll.
+
+## Portfolio Signal upgrade — 2026-12-25
+- Refined the existing Azure Circuit theme with responsive portrait/orbit animation, capability navigation, case-study previews, architecture walkthrough, mobile navigation, and a clearer contact flow.
+- Added per-execution NDJSON streaming for the agent lab, isolated event traces for concurrent requests, downloadable results, error handling and an honest sandbox/production distinction. Retained legacy JSON API compatibility.
+- Verified production build, TypeScript, sandbox smoke tests (including concurrent requests), and Chromium desktop/mobile interactions, theme switching, modal navigation and report download. Inquiry modal was opened but not submitted. Live integrations require the existing production credentials and remain unverified in this offline checkout.
+- GitHub source snapshot: `29cd2dec66eb6550642ba48f749366bfdaf63c45`. Branch creation was rejected by the GitHub integration (HTTP 403); no remote files or production deployment were changed.
+- To rerun agent smoke checks, start an isolated local app (no API key or durable database) with `npm run dev -- --port 3100` and run `node scripts/smoke-lab.mjs` in another terminal.
+- Follow-up: repository owner installed the GitHub connector on RONZKY29 and the feature branch was created successfully. Verified all 18 existing modified files against their original remote blob SHAs before uploading. Do not merge to main until the deployment preview is reviewed.
