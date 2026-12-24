@@ -20,9 +20,9 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle light/dark mode"
-      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-sm text-white transition hover:border-lime hover:text-lime"
+      className="flex items-center gap-1.5 rounded-full border border-paper2 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-muted transition hover:text-navy"
     >
-      {dark ? "☀" : "☾"}
+      {dark ? "☾ dark" : "☀ light"}
     </button>
   );
 }

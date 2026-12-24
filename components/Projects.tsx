@@ -1,268 +1,117 @@
 "use client";
 
 import Reveal from "./Reveal";
-import TiltCard from "./TiltCard";
 
-/* ---------- custom gradient icons ---------- */
+type Study = {
+  n: string;
+  meta: string;
+  title: string;
+  desc: string;
+  tech: string[];
+  href: string;
+  grad: string;
+  badge: string;
+};
 
-function IconFrame({ id, glow, children }: { id: string; glow: string; children: React.ReactNode }) {
-  return (
-    <div
-      className="relative mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-paper2"
-      style={{ background: `linear-gradient(145deg, rgba(${glow},0.18), rgba(${glow},0.04))`, boxShadow: `0 0 24px rgba(${glow},0.25), inset 0 1px 0 rgba(255,255,255,0.08)` }}
-    >
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden>
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="24" y2="24">
-            <stop offset="0%" stopColor={`rgb(${glow})`} />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.85" />
-          </linearGradient>
-        </defs>
-        {children}
-      </svg>
-    </div>
-  );
-}
-
-const PipelineIcon = () => (
-  <IconFrame id="g1" glow="99, 102, 241">
-    <path d="M3 5h4l3 7h4l3 7h4" stroke="url(#g1)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx="3.5" cy="5" r="2" fill="url(#g1)" />
-    <circle cx="12" cy="12" r="2" fill="url(#g1)" />
-    <circle cx="20.5" cy="19" r="2" fill="url(#g1)" />
-  </IconFrame>
-);
-
-const ChipIcon = () => (
-  <IconFrame id="g2" glow="34, 211, 238">
-    <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="url(#g2)" strokeWidth="1.8" />
-    <rect x="10" y="10" width="4" height="4" rx="1" fill="url(#g2)" />
-    <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="url(#g2)" strokeWidth="1.8" strokeLinecap="round" />
-  </IconFrame>
-);
-
-const ReportIcon = () => (
-  <IconFrame id="g3" glow="52, 211, 153">
-    <path d="M4 20V10M10 20V4M16 20v-8M21 20H3" stroke="url(#g3)" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M4 7l5-3 6 4 5-3" stroke="url(#g3)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
-  </IconFrame>
-);
-
-const CrmIcon = () => (
-  <IconFrame id="g4" glow="230, 73, 194">
-    <circle cx="12" cy="7" r="3" stroke="url(#g4)" strokeWidth="1.8" />
-    <path d="M5 20c.8-3.2 3.6-5 7-5s6.2 1.8 7 5" stroke="url(#g4)" strokeWidth="1.8" strokeLinecap="round" />
-    <path d="M19 4l1 1 2-2.5M2.5 5.5 4 7l2-2.5" stroke="url(#g4)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </IconFrame>
-);
-
-const SparkIcon = () => (
-  <IconFrame id="g5" glow="240, 160, 94">
-    <path d="M12 2l2.2 6.2L21 10l-6.8 1.8L12 18l-2.2-6.2L3 10l6.8-1.8L12 2z" stroke="url(#g5)" strokeWidth="1.6" strokeLinejoin="round" />
-    <path d="M19 15l.9 2.5L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.5L19 15z" fill="url(#g5)" opacity="0.85" />
-  </IconFrame>
-);
-
-/* ---------- data ---------- */
-
-const systems = [
+const STUDIES: Study[] = [
   {
-    icon: <PipelineIcon />,
-    glow: "99, 102, 241",
-    title: "E-commerce API Pipelines",
-    tagline: "Your store, on autopilot",
-    description:
-      "Direct integrations with marketplace and storefront APIs — Amazon SP-API, Shopify, Walmart — built raw, with zero wrapper libraries. Sales, traffic, inventory and refunds pull themselves on a schedule, reconcile the reporting lags platforms don't warn you about, and land as clean datasets your team can actually use. Stockout prediction and reorder alerts come standard.",
-    chips: ["Scheduled self-running pulls", "Stockout prediction", "Throttle-aware retries"],
-    stack: ["Amazon SP-API", "Shopify", "GitHub Actions", "Python"],
-  },
-  {
-    icon: <CrmIcon />,
-    glow: "230, 73, 194",
-    title: "CRM Automations",
-    tagline: "No lead left behind",
-    description:
-      "End-to-end CRM wiring across HubSpot, Salesforce, GoHighLevel and ClickUp: new leads scored and routed to the right owner in seconds, follow-up sequences that fire themselves, pipelines that update from real activity instead of memory, and win-back campaigns for contacts going cold — so the CRM works the team, not the other way around.",
-    chips: ["Lead scoring & routing", "Auto follow-up sequences", "Cross-tool sync"],
-    stack: ["HubSpot", "Salesforce", "GoHighLevel", "Zapier/Make"],
-  },
-  {
-    icon: <ChipIcon />,
-    glow: "34, 211, 238",
-    title: "MCP Server Creation",
-    tagline: "Data you can talk to",
-    description:
-      "Custom Model Context Protocol servers that turn your business data into tools an AI assistant can call mid-conversation. Ask \"how did we do last week?\" in plain English and the answer comes back from your live systems — smart-cached so repeat questions are instant and API rate limits stay untouched. Your data becomes a colleague you can question.",
-    chips: ["Chat-queryable data", "Smart caching", "Any API as a tool"],
-    stack: ["MCP", "Python", "Claude / LLM apps", "AI Tooling"],
-  },
-  {
-    icon: <ReportIcon />,
-    glow: "52, 211, 153",
-    title: "Automated Reporting Engines",
-    tagline: "Reports that write themselves",
-    description:
-      "Reporting systems that assemble the weekly story of a business without anyone touching a spreadsheet: headline metrics with week-over-week deltas, breakdowns per product or channel, and cross-references that flag when a sales dip is really an inventory problem — generated, formatted and delivered to inboxes or Slack on schedule.",
-    chips: ["Self-assembling", "WoW deltas", "Scheduled delivery"],
-    stack: ["Automation", "Google Sheets", "Slack/Email", "Data Analysis"],
-  },
-  {
-    icon: <SparkIcon />,
-    glow: "240, 160, 94",
-    title: "…and whatever eats your hours",
-    tagline: "Custom automation",
-    description:
-      "Web3 feeds, property/MLS syncs, donor platforms, booking systems, internal tools — if your team does it manually twice, I build the system that does it the third time. The five live demos below are exactly this: each one a working build of what automation looks like in a different industry.",
-    chips: ["API-first", "Any industry", "Built to run unattended"],
-    stack: ["REST & GraphQL", "Web3 RPCs", "Google Apps Script", "Node.js"],
-  },
-];
-
-const demos = [
-  {
-    emoji: "🛒",
-    field: "E-commerce ops",
-    glow: "74, 157, 90",
-    title: "Basecamp Outfitters",
-    description: "A store that runs itself: live KPIs, stock draining with real orders, and purchase orders that fire automatically when cover runs low.",
-    href: "https://ronzky29.github.io/basecamp-outfitters/",
-  },
-  {
-    emoji: "📊",
-    field: "Agency analytics",
-    glow: "214, 255, 63",
+    n: "01", meta: "Full-Stack & Data Engineer · Agency Analytics · 2026",
     title: "Brandboard",
-    description: "A full Amazon brand dashboard: freshness rules, role-based client views, SQP branded-search logic, settlements and agent health.",
+    desc: "A complete Amazon brand dashboard with freshness rules, role-based client views, SQP branded-search logic, settlements and agent health — the agency back office, automated.",
+    tech: ["SP-API", "Ads API", "Role-based views", "SQP", "Settlements"],
     href: "https://ronzky29.github.io/brandboard/",
+    grad: "from-indigo-600 to-violet-800", badge: "Live Production ↗",
   },
   {
-    emoji: "⚙️",
-    field: "CRM automation",
-    glow: "255, 107, 44",
-    title: "FlowOps",
-    description: "Speed-to-lead command center: leads scored, routed and texted in under a minute, SLA breach alarms, and win-backs that rescue revenue.",
+    n: "02", meta: "CRM Automation Engineer · Speed-to-Lead · 2026",
+    title: "FlowOps Command Center",
+    desc: "Leads scored, routed and texted in under a minute; SLA breach alarms re-route to the next rep; win-back sequences rescue the 40% that go quiet — with revenue protected counted live.",
+    tech: ["Lead scoring", "Round-robin routing", "SLA engine", "Win-back"],
     href: "https://ronzky29.github.io/flowops/",
+    grad: "from-orange-600 to-red-800", badge: "Live ↗",
   },
   {
-    emoji: "📝",
-    field: "Auto reporting",
-    glow: "61, 220, 132",
+    n: "03", meta: "Automation Engineer · Reporting · 2026",
     title: "ReportForge",
-    description: "Watch a weekly brand report write itself in 15 seconds — pulls, deltas, narrative, insights — then email, Slack or download it.",
+    desc: "Watch a Monday-morning brand report write itself in 15 seconds — pulls, WoW deltas, narrative and insights assembled by pipeline, then emailed, Slacked or downloaded.",
+    tech: ["Self-writing reports", "WoW deltas", "Slack/Email delivery"],
     href: "https://ronzky29.github.io/reportforge/",
+    grad: "from-emerald-600 to-teal-800", badge: "Live ↗",
   },
   {
-    emoji: "◆",
-    field: "MCP / AI tools",
-    glow: "139, 124, 255",
+    n: "04", meta: "MCP / AI Engineer · Chat-queryable Data · 2026",
     title: "DataDesk",
-    description: "Ask your business anything in plain English and watch the MCP tool calls answer — with a smart cache that makes repeats free.",
+    desc: "Ask your business anything in plain English and watch the MCP tool calls answer from live data — with a smart cache that makes repeat questions instant and free.",
+    tech: ["MCP server", "AI tool calls", "Smart caching"],
     href: "https://ronzky29.github.io/datadesk/",
+    grad: "from-violet-600 to-purple-900", badge: "Live ↗",
+  },
+  {
+    n: "05", meta: "E-commerce Ops Engineer · Self-running Store · 2026",
+    title: "Basecamp Outfitters",
+    desc: "A storefront that runs itself: live KPIs, stock draining with real orders, and purchase orders that fire automatically the moment cover runs low.",
+    tech: ["Live inventory", "Auto purchase orders", "KPI dashboard"],
+    href: "https://ronzky29.github.io/basecamp-outfitters/",
+    grad: "from-green-700 to-lime-900", badge: "Live ↗",
+  },
+  {
+    n: "06", meta: "Data & AI Analyst · Production · Flagship Growth",
+    title: "Multi-channel Data Backbone",
+    desc: "Direct marketplace & ads API integrations — Amazon, Walmart, TikTok Shop, Shopify, Meta — pulling daily sales, inventory and refunds into dashboards, Sheets and AI tools.",
+    tech: ["Python", "SP-API", "GitHub Actions", "MCP", "Google Sheets"],
+    href: "https://insights.flagshipgrowth.com",
+    grad: "from-blue-700 to-indigo-900", badge: "In production ↗",
   },
 ];
-
-/* ---------- section ---------- */
 
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="work" className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-muted">03. Projects</h2>
-        <h3 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
-          What I <span className="serif-accent text-accent-light">build</span>
-        </h3>
-        <p className="mb-12 max-w-2xl text-muted">
-          Systems that run businesses while nobody is watching — every one of them
-          demonstrated live in the playground below.
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">02 / Selected Work</p>
+        <h2 className="mb-4 text-4xl font-bold text-navy md:text-5xl">
+          Selected <span className="serif-accent">case studies</span>
+        </h2>
+        <p className="mb-12 max-w-xl text-sm text-muted">
+          Every build below is live — click through and use it. Each one is a working
+          sample of a system I ship for real businesses.
         </p>
       </Reveal>
 
-      <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-        {systems.map((s, i) => (
-          <Reveal key={s.title} delay={i * 0.12}>
-            <TiltCard glow={s.glow} className="h-full">
-              <div className="flex h-full flex-col p-7">
-                {s.icon}
-                <p
-                  className="mb-1 font-mono text-[11px] uppercase tracking-[0.25em]"
-                  style={{ color: `rgb(${s.glow})` }}
-                >
-                  {s.tagline}
-                </p>
-                <h4 className="mb-3 text-xl font-semibold text-navy">{s.title}</h4>
-                <p className="mb-5 flex-1 text-[13.5px] leading-relaxed text-muted">
-                  {s.description}
-                </p>
-                <div className="mb-5 flex flex-wrap gap-2">
-                  {s.chips.map((c) => (
-                    <span
-                      key={c}
-                      className="rounded-full border px-3 py-1 text-[11px] font-medium text-ink"
-                      style={{ borderColor: `rgba(${s.glow},0.35)`, background: `rgba(${s.glow},0.08)` }}
-                    >
-                      ⚡ {c}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-paper2 pt-4">
-                  {s.stack.map((t) => (
-                    <span key={t} className="font-mono text-[11px] text-muted">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* Industry demos */}
-      <Reveal>
-        <h3 className="mb-3 mt-28 text-3xl font-bold text-navy md:text-4xl">
-          The <span className="serif-accent text-accent-light">playground</span> — one live build per industry
-        </h3>
-        <p className="mb-12 max-w-2xl text-muted">
-          Five standalone websites I designed and built to show what automation looks like in
-          your field. Each one is alive: real 3D, real interactions, and automation running
-          on its own while you watch.
-        </p>
-      </Reveal>
-      <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {demos.map((demo, i) => (
-          <Reveal key={demo.href} delay={i * 0.08}>
-            <a href={demo.href} target="_blank" rel="noopener noreferrer" className="block h-full">
-              <TiltCard glow={demo.glow} className="h-full">
-                <div className="flex h-full flex-col p-7">
-                  <div className="mb-5 flex items-center justify-between">
-                    <span
-                      className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-paper2 text-2xl"
-                      style={{
-                        background: `linear-gradient(145deg, rgba(${demo.glow},0.2), rgba(${demo.glow},0.04))`,
-                        boxShadow: `0 0 20px rgba(${demo.glow},0.3)`,
-                      }}
-                    >
-                      {demo.emoji}
-                    </span>
-                    <span
-                      className="rounded-full border px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider"
-                      style={{
-                        borderColor: `rgba(${demo.glow},0.4)`,
-                        color: `rgb(${demo.glow})`,
-                        background: `rgba(${demo.glow},0.07)`,
-                      }}
-                    >
-                      {demo.field}
-                    </span>
-                  </div>
-                  <h4 className="mb-2 text-lg font-semibold text-navy">{demo.title}</h4>
-                  <p className="flex-1 text-[13.5px] leading-relaxed text-muted">{demo.description}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 font-mono text-xs" style={{ color: `rgb(${demo.glow})` }}>
-                    Enter live site
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+      <div className="grid gap-7 md:grid-cols-2">
+        {STUDIES.map((s, i) => (
+          <Reveal key={s.n} delay={(i % 2) * 0.12}>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block h-full overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/30"
+            >
+              {/* preview block */}
+              <div className={`relative h-44 bg-gradient-to-br ${s.grad}`}>
+                <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
+                  {s.n} · {s.meta.split("·")[1]?.trim()}
+                </span>
+                <span className="serif absolute bottom-4 left-4 text-3xl text-white" style={{ fontStyle: "italic" }}>
+                  {s.title}
+                </span>
+                <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">
+                  {s.badge}
+                </span>
+                <span className="absolute inset-0 hidden items-center justify-center bg-black/35 opacity-0 transition group-hover:flex group-hover:opacity-100">
+                  <span className="rounded-full border border-white/60 px-5 py-2 font-mono text-[11px] uppercase tracking-widest text-white">
+                    Inspect live build ↗
                   </span>
-                </div>
-              </TiltCard>
+                </span>
+              </div>
+              <div className="p-6">
+                <p className="mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.15em] text-muted">{s.meta}</p>
+                <h3 className="serif mb-3 text-2xl text-navy" style={{ fontStyle: "italic" }}>{s.title}</h3>
+                <p className="mb-5 text-[13.5px] leading-relaxed text-muted">{s.desc}</p>
+                <p className="font-mono text-[11px] text-muted">
+                  {s.tech.join("  ·  ")}
+                </p>
+              </div>
             </a>
           </Reveal>
         ))}

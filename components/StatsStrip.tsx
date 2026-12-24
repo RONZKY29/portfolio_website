@@ -1,53 +1,38 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
+import Reveal from "./Reveal";
 
 const stats = [
-  { value: 15, suffix: "+", label: "businesses transformed" },
-  { value: 6, suffix: "", label: "industries modernized" },
-  { value: 10, suffix: "k+", label: "manual hours eliminated" },
-  { value: 1, suffix: "M+", label: "data points processed daily" },
+  { n: "01", value: "15+", label: "Businesses automated", sub: "e-commerce, CRM, ops & reporting" },
+  { n: "02", value: "09", label: "Live deployments", sub: "Brandboard, FlowOps, ReportForge, DataDesk…" },
+  { n: "03", value: "06", label: "Industries served", sub: "from marketplaces to real estate & web3" },
+  { n: "04", value: "24/7", label: "Systems on watch", sub: "pipelines that wake themselves on schedule" },
 ];
 
-function CountUp({ target, suffix, start }: { target: number; suffix: string; start: boolean }) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!start) return;
-    const duration = 1600;
-    const t0 = performance.now();
-    let raf: number;
-    const tick = (t: number) => {
-      const p = Math.min((t - t0) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setValue(Math.round(target * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [start, target]);
-
-  return (
-    <span className="font-mono text-4xl font-bold text-accent md:text-6xl">
-      {value}
-      <span className="text-navy">{suffix}</span>
-    </span>
-  );
-}
-
 export default function StatsStrip() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
-    <section ref={ref} className="border-y border-paper2/60 bg-surface/40">
-      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-16 md:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label} className="text-center">
-            <CountUp target={s.value} suffix={s.suffix} start={inView} />
-            <p className="mt-2 text-xs uppercase tracking-widest text-muted">{s.label}</p>
-          </div>
+    <section id="highlights" className="mx-auto max-w-6xl px-6 py-24">
+      <Reveal>
+        <div className="mb-10 flex items-center gap-4">
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-paper2 to-paper2" />
+          <span className="rounded-full border border-paper2 bg-surface px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
+            04 · Highlights
+          </span>
+        </div>
+      </Reveal>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((s, i) => (
+          <Reveal key={s.n} delay={i * 0.12}>
+            <div className="rounded-2xl border border-paper2 bg-surface p-6 transition hover:-translate-y-1">
+              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
+                {s.n} · Highlight
+              </p>
+              <p className="serif mb-3 text-5xl text-navy" style={{ fontStyle: "italic" }}>{s.value}</p>
+              <p className="text-sm font-semibold text-ink">{s.label}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">{s.sub}</p>
+              <span className="mt-4 block h-px w-8 bg-muted/50" />
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>

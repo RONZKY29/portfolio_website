@@ -1,21 +1,11 @@
-const tech = [
-  "Python", "TypeScript", "JavaScript", "SQL", "Node.js", "Next.js", "React",
-  "GitHub Actions", "REST APIs", "GraphQL", "Amazon SP-API", "MCP",
-  "HubSpot", "Salesforce", "ClickUp", "GoHighLevel", "Zapier", "Make",
-  "Google Apps Script", "PostgreSQL", "Docker",
-];
-
 export default function TechMarquee() {
-  const row = [...tech, ...tech];
+  const row = Array(6).fill("AUTOMATING THE FUTURE");
   return (
-    <section className="overflow-hidden border-y border-paper2/60 py-10">
-      <div className="marquee flex w-max gap-10">
-        {row.map((t, i) => (
-          <span
-            key={i}
-            className="whitespace-nowrap font-mono text-lg text-muted transition hover:text-accent-light"
-          >
-            {t} <span className="mx-3 text-paper2">·</span>
+    <section className="overflow-hidden border-y border-paper2 py-6">
+      <div className="marquee-slow flex w-max items-center gap-10">
+        {[...row, ...row].map((t, i) => (
+          <span key={i} className="serif whitespace-nowrap text-6xl italic text-navy/85 md:text-7xl">
+            {t} <span className="mx-6 align-middle text-3xl text-muted">·</span>
           </span>
         ))}
       </div>

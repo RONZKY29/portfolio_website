@@ -1,90 +1,89 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Typewriter from "./Typewriter";
-import ParticlePortrait from "./ParticlePortrait";
-import DataStreams from "./DataStreams";
+import Image from "next/image";
+import MatrixBg from "./MatrixBg";
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-};
-
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
 const item = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 26 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] } },
 };
 
 export default function Hero() {
   return (
-    <section className="halftone relative flex min-h-screen items-center overflow-hidden px-6 pt-20">
-      <motion.div
-        className="absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-accent/10 blur-[120px]"
-        animate={{ x: [0, 60, 0], y: [0, 40, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <DataStreams />
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24">
+      <MatrixBg />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-5">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="md:col-span-3"
-        >
-          <motion.p
-            variants={item}
-            className="mb-5 font-mono text-xs uppercase tracking-[0.3em] text-muted"
-          >
-            Automation · AI · Emerging Tech
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-5">
+        <motion.div variants={container} initial="hidden" animate="show" className="md:col-span-3">
+          <motion.p variants={item} className="mb-5 font-mono text-[11px] uppercase tracking-[0.35em] text-muted">
+            Collection &apos;26 &nbsp;·&nbsp; @ronzky29
           </motion.p>
           <motion.h1
             variants={item}
-            className="mb-3 font-grotesk text-6xl font-bold tracking-tight text-navy md:text-8xl"
+            className="serif mb-4 text-6xl font-medium leading-[1.02] tracking-tight text-navy md:text-[84px]"
+            style={{ fontStyle: "italic" }}
           >
-            Ronric <span className="serif-accent text-accent-light">Manguiat</span>
+            Ronric Manguiat
           </motion.h1>
-          <motion.h2
-            variants={item}
-            className="mb-6 min-h-[2em] text-2xl font-bold text-navy md:text-4xl"
-          >
-            <Typewriter />
-          </motion.h2>
-          <motion.p variants={item} className="mb-10 max-w-lg text-lg text-muted">
-            I don&apos;t automate tasks — I <span className="serif-accent text-accent">transform businesses</span>.
-            Every workflow mapped, the repetitive made automatic, AI layered where it earns
-            its keep — while the quality your customers feel never drops.
+          <motion.p variants={item} className="mb-5 text-xl text-muted md:text-2xl">
+            An <span className="serif-accent text-navy">Automation Engineer</span> based in the Philippines.
           </motion.p>
-          <motion.div variants={item} className="flex gap-4">
-            <a
-              href="#projects"
-              className="rounded-full bg-accent px-7 py-3 font-semibold text-white transition hover:bg-accent-light hover:shadow-lg hover:shadow-accent/30"
-            >
-              View my work
+          <motion.p variants={item} className="mb-9 max-w-md text-[15px] leading-relaxed text-muted">
+            Building end-to-end business automation, AI-queryable data systems, and
+            executive workflows that run themselves — across e-commerce, CRM and beyond.
+          </motion.p>
+          <motion.div variants={item} className="mb-8 flex flex-wrap gap-3">
+            <a href="#work" className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-bg transition hover:opacity-85">
+              See Works
             </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-paper2 bg-surface px-7 py-3 font-semibold text-muted transition hover:border-accent hover:text-accent"
-            >
-              Get in touch
+            <a href="#stack" className="rounded-full border border-paper2 bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:border-muted">
+              Explore Tech Stack
             </a>
+            <a href="#contact" className="rounded-full border border-paper2 px-6 py-3 text-sm font-semibold text-muted transition hover:border-muted hover:text-ink">
+              Reach out…
+            </a>
+          </motion.div>
+          <motion.div variants={item} className="flex items-center gap-5 font-mono text-[12px] text-muted">
+            <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-navy">GitHub ↗</a>
+            <a href="mailto:ronricmanguiat29@gmail.com" className="hover:text-navy">Email ↗</a>
+            <span className="opacity-60">·</span>
+            <span className="opacity-60">PH · GMT+8</span>
           </motion.div>
         </motion.div>
 
+        {/* portrait card — the first photo, first page */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92, rotate: 2 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 0.9, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
           className="relative mx-auto w-64 md:col-span-2 md:w-full md:max-w-sm"
         >
-          <div className="relative aspect-[3/4] w-full">
-            <ParticlePortrait />
-          </div>
-          <div className="absolute -bottom-4 left-1/2 w-max -translate-x-1/2 rounded-full border border-paper2 bg-surface px-5 py-2 font-mono text-xs text-muted">
-            automation engineer · scroll down
+          <div className="group overflow-hidden rounded-2xl border border-paper2 bg-surface shadow-2xl shadow-black/30">
+            <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              <span>@ronzky29</span>
+              <span>01 · Portrait</span>
+            </div>
+            <Image
+              src="/ron.png"
+              alt="Ronric Manguiat"
+              width={543}
+              height={724}
+              priority
+              className="w-full saturate-[0.92] transition duration-700 group-hover:scale-[1.03] group-hover:saturate-100"
+            />
+            <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              <span>Automation Engineer</span>
+              <span className="opacity-70">PH · 2026</span>
+            </div>
           </div>
         </motion.div>
       </div>
+
+      <p className="absolute bottom-6 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.4em] text-muted">
+        Scroll
+      </p>
     </section>
   );
 }

@@ -4,37 +4,49 @@ import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
+  { href: "#home", label: "Home" },
+  { href: "#work", label: "Work" },
+  { href: "#stack", label: "Stack" },
+  { href: "#highlights", label: "Highlights" },
   { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
+  { href: "#credentials", label: "Credentials" },
 ];
 
 export default function Nav() {
   return (
     <motion.nav
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 z-50 w-full"
-      style={{ background: "linear-gradient(90deg,#0F172A,#16224A 55%,#2447FF)", boxShadow: "0 2px 14px rgba(15,23,42,.18)" }}
+      initial={{ x: "-50%", y: -40, opacity: 0 }}
+      animate={{ x: "-50%", y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+      className="fixed left-1/2 top-4 z-50 w-max"
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#" className="font-grotesk text-lg font-bold text-white">
-          RM<span className="text-lime">.</span>
+      <div className="flex items-center gap-1 rounded-full border border-paper2 bg-surface/85 px-2 py-1.5 shadow-lg shadow-black/25 backdrop-blur-md">
+        <a
+          href="#home"
+          className="mx-1 flex h-7 w-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-bg"
+          aria-label="Home"
+        >
+          ✦
         </a>
-        <div className="flex items-center gap-6 text-sm">
-          {links.map((link) => (
+        <div className="hidden items-center md:flex">
+          {links.map((l) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-[#C9D4FF] transition hover:text-white"
+              key={l.href}
+              href={l.href}
+              className="rounded-full px-3 py-1.5 text-[13px] text-muted transition hover:bg-blue-tint hover:text-navy"
             >
-              {link.label}
+              {l.label}
             </a>
           ))}
-          <ThemeToggle />
         </div>
+        <span className="mx-1 hidden h-4 w-px bg-paper2 md:block" />
+        <ThemeToggle />
+        <a
+          href="#contact"
+          className="ml-1 rounded-full bg-navy px-4 py-1.5 text-[13px] font-semibold text-bg transition hover:opacity-85"
+        >
+          Say hi ↗
+        </a>
       </div>
     </motion.nav>
   );

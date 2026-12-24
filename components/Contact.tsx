@@ -1,40 +1,83 @@
+"use client";
+
+import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+
+const STARS = Array.from({ length: 70 }, (_, i) => ({
+  left: (i * 137.5) % 100,
+  top: (i * 73.3) % 100,
+  delay: (i % 10) * 0.33,
+  size: i % 7 === 0 ? 3 : 2,
+}));
 
 export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden py-32 text-center">
-      {/* Cinematic background video */}
-      <video
-        src="/impact.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute left-0 top-0 h-full w-full origin-top-left scale-[1.24] object-cover opacity-35 saturate-[0.85]"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-bg via-bg/60 to-bg" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-32 w-80 bg-gradient-to-tl from-bg via-bg/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#07070a] via-[#0b0f24] to-[#07070a]" />
+      {STARS.map((s, i) => (
+        <span
+          key={i}
+          className="star"
+          style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.size, height: s.size, animationDelay: `${s.delay}s` }}
+        />
+      ))}
 
       <div className="relative mx-auto max-w-3xl px-6">
         <Reveal>
-          <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-muted">04. Contact</h2>
-          <h3 className="mb-6 text-4xl font-bold text-navy md:text-5xl">
-            Let&apos;s <span className="serif-accent text-accent-light">automate</span> your business
-          </h3>
-          <p className="mb-10 text-muted">
-            A pipeline, an API integration, a CRM that updates itself, reports that write
-            themselves — whatever eats your team&apos;s hours, I can automate it. My inbox
-            is always open.
+          <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.35em] text-white/45">
+            Ready to collaborate?
           </p>
-          <a
-            href="mailto:ronricmanguiat29@gmail.com"
-            className="inline-block rounded-lg bg-accent px-8 py-4 font-semibold text-navy transition hover:bg-accent-light hover:shadow-lg hover:shadow-accent/30"
-          >
-            Say hello
-          </a>
+          <h2 className="mb-10 text-4xl font-bold leading-tight text-[#fafafa] md:text-6xl">
+            Let&apos;s build your next<br />
+            <span className="serif-accent font-medium text-white">automation</span> together.
+          </h2>
+          <p className="mb-8 font-mono text-[10.5px] uppercase tracking-[0.3em] text-white/40">
+            — flip the pass, then send a direct message —
+          </p>
         </Reveal>
-        <footer className="mt-28 border-t border-paper2 pt-8 text-sm text-muted">
-          <p>Designed &amp; built by Ronric Manguiat · {new Date().getFullYear()}</p>
+
+        {/* collaboration ticket */}
+        <Reveal delay={0.15}>
+          <motion.div
+            whileHover={{ rotate: -1.5, scale: 1.02 }}
+            className="mx-auto mb-10 w-72 rounded-2xl border border-white/15 bg-gradient-to-b from-[#181a22] to-[#07080d] p-6 text-left shadow-2xl shadow-black/50"
+          >
+            <div className="flex items-start justify-between font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/45">
+              <span>Collection &apos;26<br />@ronzky29</span>
+              <span className="text-right">Seat 01<br />Row RM</span>
+            </div>
+            <div className="my-6 flex items-center justify-center gap-4 text-4xl text-white/80">
+              <span className="serif italic">⬡</span>
+              <span className="serif italic">✶</span>
+            </div>
+            <p className="serif text-xl italic text-white">Ronric Manguiat</p>
+            <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-white/45">
+              Project collaboration pass · PH
+            </p>
+          </motion.div>
+        </Reveal>
+
+        <Reveal delay={0.25}>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="mailto:ronricmanguiat29@gmail.com"
+              className="rounded-full border border-white/20 bg-white/5 px-6 py-3 font-mono text-[12.5px] text-white transition hover:border-white/50"
+            >
+              ronricmanguiat29@gmail.com ↗
+            </a>
+            <a
+              href="mailto:ronricmanguiat29@gmail.com?subject=Automation%20project"
+              className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#0a0a0a] transition hover:opacity-85"
+            >
+              Send a message →
+            </a>
+          </div>
+        </Reveal>
+
+        <footer className="mt-24 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-8 font-mono text-[11px] text-white/45">
+          <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
+          <span>Available for projects</span>
+          <span>© 2026 Ronric Manguiat</span>
         </footer>
       </div>
     </section>
