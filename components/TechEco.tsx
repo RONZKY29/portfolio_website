@@ -142,16 +142,16 @@ export default function TechEco() {
               onBlur={() => setHov(null)}
               tabIndex={pass ? undefined : -1}
               aria-label={`${t.name} — ${t.cat}, ${t.projects.length} build${t.projects.length > 1 ? "s" : ""}`}
-              className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 rounded-xl transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${dim ? "opacity-25" : "opacity-100"}`}
+              className={`group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 rounded-xl transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${dim ? "opacity-25" : "opacity-100"}`}
               style={{ left: `${x}%`, top: `${y}%` }}
             >
               <span className={`flex h-12 w-12 items-center justify-center rounded-2xl border bg-surface shadow-lg transition duration-300 ${lit ? "scale-110 border-accent shadow-[0_0_24px_rgb(var(--accent)/0.45)]" : "border-paper2 shadow-black/20"}`}>
                 {icoFor(t) ? (
                   <svg viewBox="0 0 24 24" width="22" height="22">
-                    <path d={icoFor(t)!.path} className="tech-ico" style={{ "--brand": icoFor(t)!.hex } as React.CSSProperties} />
+                    <path d={icoFor(t)!.path} className={`tech-ico${lit ? " tech-ico-on" : ""}`} style={{ "--brand": icoFor(t)!.hex } as React.CSSProperties} />
                   </svg>
                 ) : (
-                  <span className="font-mono text-sm font-semibold text-navy">{t.glyph}</span>
+                  <span className={`font-mono text-sm font-semibold transition ${lit ? "text-accent" : "text-navy"}`}>{t.glyph}</span>
                 )}
               </span>
               <span className={`whitespace-nowrap text-[11px] font-semibold ${lit ? "text-navy" : "text-ink/80"}`}>{t.name}</span>

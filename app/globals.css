@@ -125,6 +125,9 @@ body { transition: background-color .35s ease, color .35s ease; }
 .tech-ico { fill: rgb(var(--ink) / 0.82); transition: fill .25s ease, filter .25s ease; }
 .group:hover .tech-ico, .group:focus-visible .tech-ico { fill: color-mix(in srgb, var(--brand) 55%, rgb(var(--ink))); filter: drop-shadow(0 0 7px var(--brand)); }
 .dark .group:hover .tech-ico, .dark .group:focus-visible .tech-ico { fill: var(--brand); }
+/* state-driven variant for the constellation: active node shows its brand color */
+.tech-ico-on { fill: color-mix(in srgb, var(--brand) 55%, rgb(var(--ink))); filter: drop-shadow(0 0 7px var(--brand)); }
+.dark .tech-ico-on { fill: var(--brand); }
 .tech-float { animation: techFloat 7s ease-in-out infinite; }
 @keyframes techFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
