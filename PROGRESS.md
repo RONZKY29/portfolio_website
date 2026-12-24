@@ -2,6 +2,23 @@
 
 Living log per the build spec. Newest first.
 
+## 2026-12-25 — Resend backend + LinkedIn (follow-up release)
+
+- Contact form now submits to `/app/api/contact/route.ts`: validation, honeypot,
+  per-instance rate limit (5/hr/IP), Resend REST delivery with reply-to.
+  States: sending / sent (success panel) / error (+ direct-email fallback).
+  Without `RESEND_API_KEY` the route returns 503 and the client falls back to a
+  pre-filled mailto — no fake success ever. **Pending: Ron adds RESEND_API_KEY
+  in Vercel → Settings → Environment Variables, then redeploy.**
+- Email field added (required, validated); budget pills included in delivery.
+- LinkedIn (linkedin.com/in/ronricmanguiat) added to hero socials, contact
+  footer, and the resume PDF contact line.
+- Resume regenerated: education line removed per Ron (decided: no education
+  background on resume; About header now "Engineering & Career Highlights").
+- Milestones gallery: **dropped per Ron** — projects are the highlight.
+- Certifications: Ron to earn real ones (list provided in chat); nothing
+  fabricated; Credentials stays verified-project-work meanwhile.
+
 ## 2026-12-25 — GPT audit pass (this release)
 
 **Fixed (critical)**

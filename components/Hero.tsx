@@ -73,6 +73,7 @@ export default function Hero() {
           </motion.div>
           <motion.div variants={item} className="flex items-center gap-5 font-mono text-[12px] text-muted">
             <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-navy">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/ronricmanguiat" target="_blank" rel="noopener noreferrer" className="hover:text-navy">LinkedIn ↗</a>
             <a href="mailto:ronricmanguiat29@gmail.com" className="hover:text-navy">Email ↗</a>
             <a href="/Ronric-Manguiat-Resume.pdf" download className="hover:text-navy">Resume ↓</a>
             <span className="opacity-60">·</span>

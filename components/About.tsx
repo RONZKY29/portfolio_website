@@ -124,7 +124,7 @@ export default function About() {
       <Reveal>
         <div className="mb-8 mt-24 flex flex-wrap items-center justify-between gap-4">
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
-            Education, Engineering &amp; Career Highlights
+            Engineering &amp; Career Highlights
           </p>
           <div className="flex items-center gap-2 font-mono text-[11px] text-muted">
             {TIMELINE.map((x, i) => (

@@ -86,6 +86,7 @@ export default function Contact() {
 
         <footer className="mt-24 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-8 font-mono text-[11px] text-white/45">
           <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub</a>
+          <a href="https://www.linkedin.com/in/ronricmanguiat" target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a>
           <span>Available for projects</span>
           <span>© 2026 Ronric Manguiat</span>
         </footer>

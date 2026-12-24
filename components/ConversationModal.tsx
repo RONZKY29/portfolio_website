@@ -36,17 +36,50 @@ function Confetti() {
 export default function ConversationModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   useModalA11y(open, onClose, "inquiry-panel");
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [type, setType] = useState(TYPES[0]);
   const [timeline, setTimeline] = useState(TIMELINES[1]);
   const [budget, setBudget] = useState(BUDGETS[4]);
   const [brief, setBrief] = useState("");
+  const [hp, setHp] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [note, setNote] = useState("");
 
-  const send = () => {
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const valid = name.trim().length > 0 && emailOk && brief.trim().length >= 10;
+
+  const mailtoFallback = () => {
     const body = encodeURIComponent(
-      `Hi Ronric,\n\nName: ${name}\nCompany: ${company}\nProject type: ${type}\nTimeline: ${timeline}\nBudget: ${budget}\n\nBrief:\n${brief}\n`
+      `Hi Ronric,\n\nName: ${name}\nEmail: ${email}\nCompany: ${company}\nProject type: ${type}\nTimeline: ${timeline}\nBudget: ${budget}\n\nBrief:\n${brief}\n`
     );
     window.location.href = `mailto:ronricmanguiat29@gmail.com?subject=${encodeURIComponent(`Inquiry — ${type}`)}&body=${body}`;
+  };
+
+  const send = async () => {
+    if (!valid || status === "sending") return;
+    setStatus("sending");
+    setNote("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, company, type, timeline, budget, brief, website: hp }),
+      });
+      if (res.ok) { setStatus("sent"); return; }
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 503) {
+        setStatus("idle");
+        setNote("Send service not configured yet — opened your email app instead.");
+        mailtoFallback();
+        return;
+      }
+      setStatus("error");
+      setNote(data.error || "Could not send — use the email button below.");
+    } catch {
+      setStatus("error");
+      setNote("Network hiccup — could not send. Use the email button below.");
+    }
   };
 
   return (
@@ -81,8 +114,8 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
                 Start a <span className="serif-accent font-medium">conversation</span>.
               </h3>
               <p className="text-[13px] leading-relaxed text-white/50">
-                Share your project goals or system needs. Every inquiry opens a direct
-                email to <span className="text-white/80">ronricmanguiat29@gmail.com</span> —
+                Share your project goals or system needs. Inquiries deliver straight to
+                <span className="text-white/80"> ronricmanguiat29@gmail.com</span> —
                 replies within 24 hours, UTC+8.
               </p>
               <div className="mt-6 space-y-2 font-mono text-[11px] text-white/45">
@@ -92,13 +125,29 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
               </div>
             </div>
 
+            {status === "sent" ? (
+              <div className="relative flex flex-col items-center justify-center gap-3 py-16 text-center md:col-span-3">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-300/40 bg-emerald-400/10 text-2xl text-emerald-300">✓</span>
+                <h4 className="text-xl font-semibold text-white">Inquiry sent</h4>
+                <p className="max-w-xs text-[13px] leading-relaxed text-white/50">
+                  Delivered to ronricmanguiat29@gmail.com — expect a reply within 24 hours (GMT+8).
+                </p>
+                <button onClick={onClose} className="mt-2 rounded-full border border-white/20 px-6 py-2 text-sm text-white/70 transition hover:text-white">
+                  Close
+                </button>
+              </div>
+            ) : (
             <div className="relative space-y-4 md:col-span-3">
               <div className="grid grid-cols-2 gap-3">
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name *" aria-label="Your name (required)" required
                   className="rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
-                <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company / brand" aria-label="Company or brand"
+                <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email *" type="email" aria-label="Your email (required)" required
                   className="rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
               </div>
+              <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company / brand" aria-label="Company or brand"
+                className="w-full rounded-xl border border-white/12 bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+              <input value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" placeholder="Website"
+                className="absolute -left-[9999px] top-0 h-px w-px opacity-0" />
               <div>
                 <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Project type</p>
                 <div className="flex flex-wrap gap-2">
@@ -141,14 +190,20 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
                   placeholder="Share what you are building, key workflows, or what eats your team's hours…"
                   className="w-full resize-none rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
               </div>
-              <button onClick={send} disabled={!name.trim() || brief.trim().length < 10}
+              <button onClick={send} disabled={!valid || status === "sending"}
                 className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35">
-                ✈ Send Inquiry
+                {status === "sending" ? "⟳ Sending…" : "✈ Send Inquiry"}
               </button>
-              <p className="text-center font-mono text-[10px] text-white/35">
-                Opens your email app with everything pre-filled — nothing is sent silently.
+              <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-white/35"}`}>
+                {note || "Delivers straight to my inbox — or falls back to your email app if the send service is down."}
               </p>
+              {status === "error" && (
+                <button onClick={mailtoFallback} className="w-full rounded-full border border-white/20 py-2.5 text-xs text-white/70 transition hover:text-white">
+                  ✉ Email me directly instead
+                </button>
+              )}
             </div>
+            )}
           </motion.div>
         </motion.div>
       )}
