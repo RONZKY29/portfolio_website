@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
+import TilePortrait from "./TilePortrait";
 import { useEffect, useState } from "react";
 import MatrixBg from "./MatrixBg";
 
@@ -91,17 +91,9 @@ export default function Hero() {
               <span>@ronzky29</span>
               <span>01 · Portrait</span>
             </div>
-            <Image
-              src="/ron.png"
-              alt="Ronric Manguiat"
-              width={543}
-              height={724}
-              priority
-              className="w-full saturate-[0.92] transition duration-700 group-hover:scale-[1.03] group-hover:contrast-[1.25] group-hover:grayscale group-hover:invert-[0.06]"
-            />
+            <TilePortrait />
             <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              <span className="group-hover:hidden">Hover for graphite</span>
-              <span className="hidden group-hover:inline">Sketch reveal active</span>
+              <span>Run your cursor over me</span>
               <span className="opacity-70">PH · 2026</span>
             </div>
           </div>
