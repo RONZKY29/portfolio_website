@@ -4,28 +4,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Editorial monochrome theme (replica) */
+/* Cyan Circuit — cool editorial, electric accent */
 :root {
-  --bg: 244 242 238;
+  --bg: 242 245 247;
   --surface: 255 255 255;
-  --line: 224 221 214;
-  --ink: 24 24 24;
-  --heading: 10 10 10;
-  --muted: 110 108 104;
-  --blue-tint: 234 234 234;
-  --dots: 24 24 24;
+  --line: 221 228 233;
+  --ink: 16 24 32;
+  --heading: 8 16 24;
+  --muted: 100 115 126;
+  --blue-tint: 224 236 241;
+  --accent: 23 102 194;
+  --accent-glow: 46 143 232;
+  --dots: 16 24 32;
   --mission-from: #cfccc4;
   --mission-to: #0a0a0a;
 }
 .dark {
-  --bg: 9 9 9;
-  --surface: 18 18 18;
-  --line: 38 38 38;
-  --ink: 235 235 235;
-  --heading: 250 250 250;
-  --muted: 148 148 148;
-  --blue-tint: 28 28 28;
-  --dots: 235 235 235;
+  --bg: 7 11 18;
+  --surface: 13 20 32;
+  --line: 34 49 70;
+  --ink: 233 241 245;
+  --heading: 242 248 250;
+  --muted: 141 162 176;
+  --blue-tint: 20 31 46;
+  --accent: 77 159 255;
+  --accent-glow: 77 159 255;
+  --dots: 185 215 225;
   --mission-from: #333333;
   --mission-to: #fafafa;
 }
@@ -37,8 +41,8 @@ body { transition: background-color .35s ease, color .35s ease; }
   h1, h2, h3, h4 { font-family: "Space Grotesk", system-ui, sans-serif; }
 }
 
-::selection { background: #0a0a0a; color: #fafafa; }
-.dark ::selection { background: #fafafa; color: #0a0a0a; }
+::selection { background: #1766C2; color: #F2F5F7; }
+.dark ::selection { background: #4D9FFF; color: #06203d; }
 
 /* serif italic accents — the replica's signature */
 .serif-accent {
@@ -98,7 +102,7 @@ body { transition: background-color .35s ease, color .35s ease; }
 
 /* animated data-flow connector (SystemFlow) */
 .flow-dash {
-  background: repeating-linear-gradient(90deg, rgb(var(--heading) / 0.5) 0 10px, transparent 10px 20px);
+  background: repeating-linear-gradient(90deg, rgb(var(--accent) / 0.6) 0 10px, transparent 10px 20px);
   animation: flowDash 1.1s linear infinite;
 }
 @keyframes flowDash { to { background-position: 20px 0; } }
@@ -117,15 +121,15 @@ body { transition: background-color .35s ease, color .35s ease; }
 .badge-sheen { background: linear-gradient(115deg, transparent 32%, rgb(255 255 255 / 0.13) 46%, transparent 60%); background-size: 240% 100%; animation: sheen 6s ease-in-out infinite; }
 @keyframes sheen { 0%, 100% { background-position: 130% 0; } 50% { background-position: -30% 0; } }
 
-.scanlines { background: repeating-linear-gradient(0deg, rgb(var(--heading) / 0.045) 0 1px, transparent 1px 4px); animation: scanDrift 9s linear infinite; opacity: .65; }
+.scanlines { background: repeating-linear-gradient(0deg, rgb(var(--accent) / 0.07) 0 1px, transparent 1px 4px); animation: scanDrift 9s linear infinite; opacity: .65; }
 @keyframes scanDrift { to { background-position: 0 -120px; } }
 
-.holo-glow { background: radial-gradient(55% 90% at 50% 0%, rgb(var(--heading) / 0.3), transparent 72%); filter: blur(2px); }
-.holo-grid { background-image: linear-gradient(rgb(var(--heading) / 0.16) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--heading) / 0.16) 1px, transparent 1px); background-size: 17px 9px; transform: perspective(160px) rotateX(58deg); transform-origin: top; -webkit-mask-image: linear-gradient(to bottom, black 8%, transparent 85%); mask-image: linear-gradient(to bottom, black 8%, transparent 85%); }
+.holo-glow { background: radial-gradient(55% 90% at 50% 0%, rgb(var(--accent-glow) / 0.42), transparent 72%); filter: blur(2px); }
+.holo-grid { background-image: linear-gradient(rgb(var(--accent-glow) / 0.25) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--accent-glow) / 0.25) 1px, transparent 1px); background-size: 17px 9px; transform: perspective(160px) rotateX(58deg); transform-origin: top; -webkit-mask-image: linear-gradient(to bottom, black 8%, transparent 85%); mask-image: linear-gradient(to bottom, black 8%, transparent 85%); }
 
 .hero-depth::before, .hero-depth::after { content: ""; position: absolute; inset: -12%; pointer-events: none; }
-.hero-depth::before { background: radial-gradient(34% 30% at 24% 28%, rgb(var(--heading) / 0.1), transparent 70%); transform: translate3d(calc(var(--hx, 0) * 26px), calc(var(--hy, 0) * 22px), 0); }
-.hero-depth::after { background: radial-gradient(30% 34% at 78% 66%, rgb(var(--heading) / 0.07), transparent 70%); transform: translate3d(calc(var(--hx, 0) * -34px), calc(var(--hy, 0) * -26px), 0); }
+.hero-depth::before { background: radial-gradient(34% 30% at 24% 28%, rgb(var(--accent-glow) / 0.12), transparent 70%); transform: translate3d(calc(var(--hx, 0) * 26px), calc(var(--hy, 0) * 22px), 0); }
+.hero-depth::after { background: radial-gradient(30% 34% at 78% 66%, rgb(var(--accent-glow) / 0.09), transparent 70%); transform: translate3d(calc(var(--hx, 0) * -34px), calc(var(--hy, 0) * -26px), 0); }
 
 @media (prefers-reduced-motion: reduce) {
   .tech-float, .flow-edge, .badge-sheen, .scanlines { animation: none; }

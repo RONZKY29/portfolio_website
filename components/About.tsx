@@ -174,7 +174,7 @@ export default function About() {
                   aria-hidden
                   className={`relative z-10 h-[11px] w-[11px] rounded-full border-2 transition ${
                     i === idx
-                      ? "scale-125 border-navy bg-navy shadow-[0_0_12px_rgb(var(--heading)/0.55)]"
+                      ? "scale-125 border-accent bg-accent shadow-[0_0_12px_rgb(var(--accent)/0.7)]"
                       : "border-muted bg-bg group-hover:border-navy"
                   }`}
                 />

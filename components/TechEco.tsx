@@ -123,7 +123,7 @@ export default function TechEco() {
               transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
               onClick={(e) => e.stopPropagation()}
               id="tool-panel"
-              className="max-h-[88vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#101014] p-8 shadow-2xl shadow-black/60"
+              className="max-h-[88vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#0D1420] p-8 shadow-2xl shadow-black/60"
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4">

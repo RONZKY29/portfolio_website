@@ -31,7 +31,7 @@ function md(s: string) {
 const STATUS_CLS: Record<string, string> = {
   running: "text-amber-300 border-amber-300/40",
   done: "text-emerald-300 border-emerald-300/40",
-  "awaiting-approval": "text-violet-300 border-violet-300/40",
+  "awaiting-approval": "text-blue-300 border-blue-300/40",
   rejected: "text-white/50 border-white/20",
   error: "text-red-300 border-red-300/40",
 };
@@ -129,13 +129,13 @@ export default function OpsPilotClient() {
   const approvals = runs.filter((r) => r.status === "awaiting-approval");
 
   return (
-    <div className="min-h-screen bg-[#07080d] text-white/80" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-[#070B12] text-white/80" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
       {/* header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#07080d]/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B12]/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-5 py-3.5">
           <a href="/" className="font-serif text-lg italic text-white">R.</a>
           <h1 className="text-[17px] font-bold text-white">
-            ⚙ OpsPilot <span className="text-violet-300">AI</span>
+            ⚙ OpsPilot <span className="text-blue-300">AI</span>
             <span className={`${mono} ml-3 text-white/40`}>agent operations · WalkWell sandbox</span>
           </h1>
           <span className="ml-auto flex flex-wrap items-center gap-2">
@@ -158,9 +158,9 @@ export default function OpsPilotClient() {
             {agents.map((a) => (
               <div key={a.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div className="mb-1 flex items-center gap-2.5">
-                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-400/15 text-violet-300">{a.icon}</span>
+                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-400/15 text-blue-300">{a.icon}</span>
                   <b className="text-[14px] text-white">{a.name}</b>
-                  {a.needsApproval && <span className={`${mono} ml-auto text-violet-300`}>gated</span>}
+                  {a.needsApproval && <span className={`${mono} ml-auto text-blue-300`}>gated</span>}
                 </div>
                 <p className="mb-2.5 text-[12px] leading-relaxed text-white/50">{a.mission}</p>
                 <div className="mb-3 flex flex-wrap gap-1.5">
@@ -171,7 +171,7 @@ export default function OpsPilotClient() {
                 <button
                   onClick={() => launch(a)}
                   disabled={!!busy}
-                  className="w-full rounded-full bg-violet-400/90 py-2 text-[13px] font-bold text-[#140a26] transition hover:bg-violet-300 disabled:opacity-40"
+                  className="w-full rounded-full bg-[#4D9FFF] py-2 text-[13px] font-bold text-[#071a33] transition hover:bg-[#7ab4ff] disabled:opacity-40"
                 >
                   {busy === a.id ? "⟳ running…" : "▶ Delegate task"}
                 </button>
@@ -183,7 +183,7 @@ export default function OpsPilotClient() {
             onChange={(e) => setTask(e.target.value)}
             placeholder="Optional: override the task before delegating…"
             aria-label="Custom task"
-            className="mt-3 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-[12.5px] text-white placeholder-white/30 outline-none focus:border-violet-300/50"
+            className="mt-3 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-[12.5px] text-white placeholder-white/30 outline-none focus:border-blue-300/50"
           />
         </section>
 
@@ -210,10 +210,10 @@ export default function OpsPilotClient() {
 
               <div className="mb-4 space-y-2">
                 {(selected.steps || []).map((st: any, i: number) => (
-                  <div key={i} className={`rounded-xl border px-3.5 py-2.5 font-mono text-[11.5px] leading-relaxed ${st.type === "error" ? "border-red-300/30 text-red-200" : st.type === "thought" ? "border-white/10 text-white/55" : st.type === "note" ? "border-amber-300/25 text-amber-200/80" : "border-cyan-300/20 text-cyan-200/90"}`}>
+                  <div key={i} className={`rounded-xl border px-3.5 py-2.5 font-mono text-[11.5px] leading-relaxed ${st.type === "error" ? "border-red-300/30 text-red-200" : st.type === "thought" ? "border-white/10 text-white/55" : st.type === "note" ? "border-amber-300/25 text-amber-200/80" : "border-blue-300/20 text-blue-200/90"}`}>
                     {st.type === "tool" ? (
                       <>
-                        <span className="text-cyan-300">→ {st.tool}</span>({JSON.stringify(st.args)}) <span className="text-white/35">· {st.ms}ms</span>
+                        <span className="text-blue-300">→ {st.tool}</span>({JSON.stringify(st.args)}) <span className="text-white/35">· {st.ms}ms</span>
                         <span className="mt-1 block max-h-20 overflow-hidden text-white/40">{String(st.result).slice(0, 260)}</span>
                       </>
                     ) : (
@@ -225,7 +225,7 @@ export default function OpsPilotClient() {
               </div>
 
               {selected.result && (
-                <div className="rounded-xl border border-white/10 bg-[#0b0d16] p-4 text-[13px] leading-relaxed text-white/75" dangerouslySetInnerHTML={{ __html: md(selected.result) }} />
+                <div className="rounded-xl border border-white/10 bg-[#0D1420] p-4 text-[13px] leading-relaxed text-white/75" dangerouslySetInnerHTML={{ __html: md(selected.result) }} />
               )}
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -259,10 +259,10 @@ export default function OpsPilotClient() {
         <section className="space-y-5">
           {approvals.length > 0 && (
             <div>
-              <h2 className={`${mono} mb-3 text-violet-300`}>Approval queue · {approvals.length}</h2>
+              <h2 className={`${mono} mb-3 text-blue-300`}>Approval queue · {approvals.length}</h2>
               <div className="space-y-2">
                 {approvals.map((r) => (
-                  <button key={r.id} onClick={() => setSel(r.id)} className="block w-full rounded-xl border border-violet-300/30 bg-violet-400/10 px-3.5 py-2.5 text-left text-[12px] text-white/70 hover:border-violet-300/60">
+                  <button key={r.id} onClick={() => setSel(r.id)} className="block w-full rounded-xl border border-blue-300/30 bg-blue-400/10 px-3.5 py-2.5 text-left text-[12px] text-white/70 hover:border-blue-300/60">
                     <b className="text-white">{r.agent}</b> · needs a human decision
                   </button>
                 ))}
@@ -290,7 +290,7 @@ export default function OpsPilotClient() {
               {Object.entries(memory).flatMap(([aid, rows]) =>
                 (rows || []).map((m: any) => (
                   <div key={aid + m.k} className="rounded-lg border border-white/10 px-3 py-2 text-[11px] text-white/55">
-                    <span className="font-mono text-[10px] text-violet-300">{aid}.{m.k}</span>
+                    <span className="font-mono text-[10px] text-blue-300">{aid}.{m.k}</span>
                     <span className="block">{m.v}</span>
                   </div>
                 ))
@@ -307,7 +307,7 @@ export default function OpsPilotClient() {
               {events.length === 0 && <p className="text-[12px] text-white/35">Events from FlowOps, DataDesk, ReportForge, Brandboard and the daily cron land here.</p>}
               {events.map((e: any, i: number) => (
                 <div key={i} className="rounded-lg border border-white/10 px-3 py-2 font-mono text-[10.5px] text-white/55">
-                  <span className="text-cyan-300">{e.app}</span> · {e.type}
+                  <span className="text-blue-300">{e.app}</span> · {e.type}
                   <span className="float-right text-white/30">{new Date(e.created).toLocaleTimeString()}</span>
                 </div>
               ))}

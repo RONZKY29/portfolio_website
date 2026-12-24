@@ -58,8 +58,8 @@ export default function StatsStrip() {
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.1, ease: "easeOut" }}
-              className="absolute inset-0 origin-left bg-gradient-to-r from-transparent via-navy to-navy"
-              style={{ boxShadow: "0 0 12px rgb(var(--heading) / 0.6)" }}
+              className="absolute inset-0 origin-left bg-gradient-to-r from-transparent via-accent to-accent"
+              style={{ boxShadow: "0 0 12px rgb(var(--accent) / 0.8)" }}
             />
           </span>
           <span className="rounded-full border border-paper2 bg-surface px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">

@@ -16,7 +16,7 @@ export default function Contact() {
   const [open, setOpen] = useState(false);
   return (
     <section id="contact" className="relative overflow-hidden py-32 text-center">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#07070a] via-[#0b0f24] to-[#07070a]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#060a10] via-[#0a1626] to-[#060a10]" />
       {STARS.map((s, i) => (
         <span
           key={i}
@@ -50,7 +50,7 @@ export default function Contact() {
             whileHover={{ rotate: -1.5, scale: 1.04 }}
             animate={{ y: [0, -9, 0], rotate: [-1.1, 1.1, -1.1] }}
             transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
-            className="relative mx-auto mb-10 w-72 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#181a22] to-[#07080d] p-6 text-left shadow-2xl shadow-black/50"
+            className="relative mx-auto mb-10 w-72 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#122031] to-[#070b12] p-6 text-left shadow-2xl shadow-black/50"
           >
             <span aria-hidden className="badge-sheen pointer-events-none absolute inset-0 rounded-2xl" />
             <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">

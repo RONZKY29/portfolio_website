@@ -159,18 +159,18 @@ export default function SystemFlow() {
           <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden>
             <defs>
               <linearGradient id="flowEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgb(var(--heading) / 0.12)" />
-                <stop offset="50%" stopColor="rgb(var(--heading) / 0.55)" />
-                <stop offset="100%" stopColor="rgb(var(--heading) / 0.12)" />
+                <stop offset="0%" stopColor="rgb(var(--accent) / 0.12)" />
+                <stop offset="50%" stopColor="rgb(var(--accent) / 0.7)" />
+                <stop offset="100%" stopColor="rgb(var(--accent) / 0.12)" />
               </linearGradient>
             </defs>
             {edges.map((d, i) => (
               <g key={i}>
-                <path d={d} fill="none" stroke="rgb(var(--heading) / 0.14)" strokeWidth="5" style={{ filter: "blur(3px)" }} />
+                <path d={d} fill="none" stroke="rgb(var(--accent) / 0.16)" strokeWidth="5" style={{ filter: "blur(3px)" }} />
                 <path d={d} fill="none" stroke="url(#flowEdge)" strokeWidth="1.5" strokeDasharray="5 6" className={motionOn ? "flow-edge" : ""} />
                 {motionOn &&
                   [0, 1].map((k) => (
-                    <circle key={k} r="3" fill="rgb(var(--heading))" style={{ filter: "drop-shadow(0 0 5px rgb(var(--heading) / 0.9))" }}>
+                    <circle key={k} r="3" fill="rgb(var(--accent))" style={{ filter: "drop-shadow(0 0 6px rgb(var(--accent) / 0.95))" }}>
                       <animateMotion dur="2.3s" begin={`${-(i * 0.32 + k * 1.15)}s`} repeatCount="indefinite" path={d} />
                     </circle>
                   ))}
@@ -197,7 +197,7 @@ export default function SystemFlow() {
                     ? "border-navy bg-navy text-bg shadow-xl"
                     : "border-paper2 bg-surface hover:-translate-y-0.5 hover:border-muted"
                 }`}
-                style={open === i ? { boxShadow: "0 0 26px rgb(var(--heading) / 0.25), 0 18px 34px rgb(0 0 0 / 0.25)" } : undefined}
+                style={open === i ? { boxShadow: "0 0 26px rgb(var(--accent) / 0.35), 0 18px 34px rgb(0 0 0 / 0.25)" } : undefined}
               >
                 {open === i && motionOn && (
                   <span aria-hidden className="absolute inset-0 animate-pulse rounded-2xl border border-current opacity-25" />

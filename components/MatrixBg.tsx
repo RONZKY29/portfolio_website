@@ -35,7 +35,7 @@ export default function MatrixBg() {
     window.addEventListener("resize", resize);
 
     const ink = () =>
-      document.documentElement.classList.contains("dark") ? "235,235,235" : "24,24,24";
+      document.documentElement.classList.contains("dark") ? "170,196,226" : "16,24,32";
 
     let raf = 0;
     const onVis = () => {

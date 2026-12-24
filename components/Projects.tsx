@@ -114,7 +114,7 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
         onClick={(e) => e.stopPropagation()}
         id="case-panel"
-        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#101014] p-8 shadow-2xl shadow-black/60"
+        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#0D1420] p-8 shadow-2xl shadow-black/60"
       >
         <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">{s.n} · {s.meta}</p>
         <h3 className="serif mb-1 mt-2 text-4xl italic text-white">{s.title}</h3>

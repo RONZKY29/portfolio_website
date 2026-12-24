@@ -46,7 +46,7 @@ export default function Loader() {
           exit={{ opacity: 0, transition: { duration: 0.6 } }}
           role="status"
           aria-label="Loading portfolio"
-          className="rm-loader fixed inset-0 z-[200] flex flex-col bg-[#0a0a0a] text-[#fafafa]"
+          className="rm-loader fixed inset-0 z-[200] flex flex-col bg-[#070B12] text-[#fafafa]"
         >
           <div className="flex items-center justify-between px-6 py-4 font-mono text-[11px] uppercase tracking-[0.3em] text-[#8a8a8a]">
             <span>Portfolio&nbsp;&nbsp;·&nbsp;&nbsp;Ronric D. Manguiat</span>
@@ -78,7 +78,7 @@ export default function Loader() {
               </span>
             </div>
             <div className="h-[2px] w-full bg-[#1e1e1e]">
-              <div className="h-full bg-[#7a9bff]" style={{ width: `${n}%` }} />
+              <div className="h-full bg-[#4D9FFF]" style={{ width: `${n}%` }} />
             </div>
           </div>
         </motion.div>

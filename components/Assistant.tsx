@@ -69,9 +69,9 @@ export default function Assistant() {
   return (
     <div className="fixed bottom-5 right-5 z-[140] flex flex-col items-end gap-3">
       {open && (
-        <div id="assistant-panel" className="flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#101014] shadow-2xl shadow-black/60">
+        <div id="assistant-panel" className="flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0D1420] shadow-2xl shadow-black/60">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-            <span aria-hidden className="text-violet-300">✳</span>
+            <span aria-hidden className="text-blue-300">✳</span>
             <b className="text-[13.5px] text-white">Ask about Ronric</b>
             <span className="ml-auto font-mono text-[9.5px] uppercase tracking-wider text-white/40">
               {mode ? (mode.startsWith("live") ? `● ${mode}` : "● curated FAQ") : "grounded answers"}
@@ -83,7 +83,7 @@ export default function Assistant() {
               <div
                 key={i}
                 className={`max-w-[88%] rounded-xl px-3.5 py-2.5 text-[12.5px] leading-relaxed ${
-                  m.role === "user" ? "ml-auto bg-violet-400/90 font-medium text-[#140a26]" : "border border-white/10 bg-white/[0.04] text-white/75"
+                  m.role === "user" ? "ml-auto bg-[#4D9FFF] font-medium text-[#071a33]" : "border border-white/10 bg-white/[0.04] text-white/75"
                 }`}
               >
                 {m.text}
@@ -94,7 +94,7 @@ export default function Assistant() {
           <div className="flex flex-wrap gap-1.5 px-4 pb-2">
             {CHIPS.map((c) => (
               <button key={c} onClick={() => ask(c)} disabled={busy}
-                className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-white/50 transition hover:border-violet-300/50 hover:text-violet-200 disabled:opacity-40">
+                className="rounded-full border border-white/10 px-2.5 py-1 text-[10.5px] text-white/50 transition hover:border-blue-300/50 hover:text-blue-200 disabled:opacity-40">
                 {c}
               </button>
             ))}
@@ -106,10 +106,10 @@ export default function Assistant() {
               onKeyDown={(e) => e.key === "Enter" && ask()}
               placeholder="e.g. what's real in the demos?"
               aria-label="Ask a question about Ronric"
-              className="flex-1 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[12.5px] text-white placeholder-white/30 outline-none focus:border-violet-300/50"
+              className="flex-1 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-[12.5px] text-white placeholder-white/30 outline-none focus:border-blue-300/50"
             />
             <button onClick={() => ask()} disabled={busy || !q.trim()}
-              className="rounded-full bg-violet-400/90 px-4 py-2 text-[12.5px] font-bold text-[#140a26] transition hover:bg-violet-300 disabled:opacity-40">
+              className="rounded-full bg-[#4D9FFF] px-4 py-2 text-[12.5px] font-bold text-[#071a33] transition hover:bg-[#7ab4ff] disabled:opacity-40">
               Ask
             </button>
           </div>
@@ -123,9 +123,9 @@ export default function Assistant() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls="assistant-panel"
-        className="flex items-center gap-2 rounded-full border border-white/15 bg-[#101014]/95 px-4 py-2.5 text-[13px] font-semibold text-white shadow-xl shadow-black/40 backdrop-blur transition hover:border-violet-300/60"
+        className="flex items-center gap-2 rounded-full border border-white/15 bg-[#0D1420]/95 px-4 py-2.5 text-[13px] font-semibold text-white shadow-xl shadow-black/40 backdrop-blur transition hover:border-blue-300/60"
       >
-        <span aria-hidden className="text-violet-300">✳</span> {open ? "Close" : "Ask about Ronric"}
+        <span aria-hidden className="text-blue-300">✳</span> {open ? "Close" : "Ask about Ronric"}
       </button>
     </div>
   );
