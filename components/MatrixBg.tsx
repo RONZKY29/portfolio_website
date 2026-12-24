@@ -35,7 +35,7 @@ export default function MatrixBg() {
     window.addEventListener("resize", resize);
 
     const ink = () =>
-      document.documentElement.classList.contains("dark") ? "170,196,226" : "16,24,32";
+      document.documentElement.classList.contains("dark") ? "170,196,226" : "35,70,110";
 
     let raf = 0;
     const onVis = () => {
@@ -53,7 +53,8 @@ export default function MatrixBg() {
           g.da *= -1;
           if (Math.random() < 0.12) g.ch = CHARS[Math.floor(Math.random() * CHARS.length)];
         }
-        ctx.fillStyle = `rgba(${col},${Math.max(0, g.a) * 0.22})`;
+        const dark = document.documentElement.classList.contains("dark");
+        ctx.fillStyle = `rgba(${col},${Math.max(0, g.a) * (dark ? 0.22 : 0.34)})`;
         ctx.fillText(g.ch, g.x, g.y);
       }
       raf = requestAnimationFrame(tick);

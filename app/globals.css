@@ -6,9 +6,9 @@
 
 /* Cyan Circuit — cool editorial, electric accent */
 :root {
-  --bg: 242 245 247;
+  --bg: 240 244 248;
   --surface: 255 255 255;
-  --line: 221 228 233;
+  --line: 210 221 230;
   --ink: 16 24 32;
   --heading: 8 16 24;
   --muted: 100 115 126;
@@ -135,4 +135,38 @@ body { transition: background-color .35s ease, color .35s ease; }
   .tech-float, .flow-edge, .badge-sheen, .scanlines { animation: none; }
   .star { animation: none; opacity: .4; }
   .hero-depth::before, .hero-depth::after { transform: none; }
+}
+
+/* ---- LIGHT-MODE RICHNESS: paper gets depth, not just hairlines ---- */
+html:not(.dark) .border-paper2.bg-surface,
+html:not(.dark) .bg-surface.border-paper2 {
+  box-shadow: 0 1px 2px rgb(16 24 32 / 0.05), 0 10px 30px -12px rgb(23 102 194 / 0.12);
+}
+html:not(.dark) .serif-accent {
+  background: linear-gradient(transparent 66%, rgb(var(--accent) / 0.2) 66%);
+  padding: 0 0.06em;
+}
+html:not(.dark) .hero-depth::before {
+  background: radial-gradient(38% 34% at 24% 28%, rgb(var(--accent-glow) / 0.22), transparent 70%);
+}
+html:not(.dark) .hero-depth::after {
+  background: radial-gradient(34% 38% at 78% 66%, rgb(var(--accent-glow) / 0.16), transparent 70%);
+}
+html:not(.dark) .holo-glow {
+  background: radial-gradient(55% 90% at 50% 0%, rgb(var(--accent-glow) / 0.55), transparent 72%);
+}
+html:not(.dark) .holo-grid {
+  background-image: linear-gradient(rgb(var(--accent-glow) / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-glow) / 0.4) 1px, transparent 1px);
+}
+html:not(.dark) .scanlines {
+  background: repeating-linear-gradient(0deg, rgb(var(--accent) / 0.05) 0 1px, transparent 1px 4px);
+}
+html:not(.dark) body {
+  background-image: radial-gradient(60% 40% at 70% -5%, rgb(var(--accent-glow) / 0.07), transparent 70%),
+    radial-gradient(45% 35% at 5% 30%, rgb(var(--accent-glow) / 0.05), transparent 70%);
+  background-attachment: fixed;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.dark) body { background-attachment: scroll; }
 }
