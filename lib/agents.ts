@@ -217,7 +217,7 @@ export const AGENTS: AgentDef[] = [
           prospect: "Peak Plumbing Co.",
           subject: "First touch in 40 seconds — before your competitor calls back",
           body:
-            "Hi — most home-services teams answer a new lead in ~47 minutes; 78% of jobs go to whoever answers first. We wire a speed-to-lead system that scores, routes and texts every inbound lead in under a minute, with SLA alarms when a human drops one. Worth a 15-minute look at your current lead flow? (Drafted by an agent; a human approved sending this.)",
+            "Hi — most home-services teams answer a new lead in ~47 minutes; 78% of jobs go to whoever answers first. We wire a speed-to-lead system that scores, routes and texts every inbound lead in under a minute, with SLA alarms when a human drops one. Worth a 15-minute look at your current lead flow? (Drafted by an agent; a human must approve before this is sent.)",
         },
       },
       {
@@ -226,7 +226,7 @@ export const AGENTS: AgentDef[] = [
           prospect: "Bluefin Analytics",
           subject: "Your Monday reports can write themselves",
           body:
-            "Hi — nine clients means nine Monday mornings of copy-paste. Our reporting engine pulls each client's numbers, computes the deltas, writes the narrative and delivers it on schedule — analysts review instead of assemble. Happy to show it running on live data. (Drafted by an agent; a human approved sending this.)",
+            "Hi — nine clients means nine Monday mornings of copy-paste. Our reporting engine pulls each client's numbers, computes the deltas, writes the narrative and delivers it on schedule — analysts review instead of assemble. Happy to show it running on live data. (Drafted by an agent; a human must approve before this is sent.)",
         },
       },
     ],
@@ -353,7 +353,7 @@ async function runSandbox(id: string, def: AgentDef, steps: any[]) {
   await pushStep(id, steps, {
     type: "note",
     detail:
-      "SANDBOX MODE — no ANTHROPIC_API_KEY configured. Tools below really execute against the shared dataset; the plan is scripted, not model-chosen. Add the key in Vercel to run the real model loop.",
+      "DEMO PLAN MODE — the tools below really execute against the shared dataset; the plan is scripted rather than model-chosen. Live-model planning switches on once the hosted key is configured.",
   });
   const results: any[] = [];
   for (const p of def.sandboxPlan) {

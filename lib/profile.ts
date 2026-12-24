@@ -57,13 +57,24 @@ WHAT IS REAL VS SYNTHETIC (honesty contract)
 - The EXECUTIONS are genuine: tools really run, the hub cron really fires, approvals really gate,
   deliverables really download. In live-model mode a real LLM plans and calls tools; without a
   key the hub runs a labeled tool-sandbox (real tools, scripted plan). Modes are never hidden.
-- Site metrics (15+ brands automated, 09 live deployments, 06 platforms integrated, 24/7) are
-  the verified claims published on the Highlights section.
+- Site metrics (15+ brands automated, 09 live deployments, 06 platforms integrated, 07 agents
+  & jobs on schedule) are the verified claims published on the Highlights section.
 
-HIRING / ENGAGEMENT
-- Open to: business automation builds, AI/MCP systems, CRM machines, reporting/dashboard
-  systems, executive support with automation.
-- Start via the inquiry form (project type, timeline, budget) or email directly.
+HIRING / ENGAGEMENT (what working together looks like)
+- Three engagements: (1) Automation Audit — 1 week, fixed fee: a map of where the team's
+  hours go, an ROI-ranked automation list, and a priced build plan for the top item;
+  (2) Pilot Build — 2–3 weeks, fixed fee: one workflow shipped end to end with weekly live
+  demos, docs and runbooks, code in the client's repositories; (3) Automation Partner —
+  monthly build-and-run retainer with monitoring and a standing roadmap.
+- Process: send the brief (60-second form) → scoped fixed-price proposal within two business days →
+  build in the open with weekly live demos of working software.
+- Guarantees that are simply true: fixed-fee first steps (no retainer before something
+  ships), the client owns all code and docs, progress is always shown as running software,
+  and everything is honestly labeled (live vs demo, real vs synthetic).
+- Timezone: Philippines (GMT+8), async by default with scheduled overlap, worldwide.
+- Exact prices are quoted per proposal — not listed publicly. The audit is the lowest-risk
+  way to get a number.
+- Start via the inquiry form (pick "Automation Audit") or email directly.
 
 NOT IN THIS KNOWLEDGE BASE (say so if asked)
 - Rates/salary specifics, private client names or data, FSG internal details beyond the
@@ -93,9 +104,9 @@ export const FAQ: { match: RegExp; answer: string }[] = [
       "Core stack: Python, Amazon SP-API (raw REST), GitHub Actions, MCP servers and Claude/LLM tool loops, PostgreSQL, Google Sheets API, TypeScript/Next.js/Tailwind, and HubSpot/GoHighLevel CRM automation.",
   },
   {
-    match: /hire|work|contact|email|rate|price|cost|avail/i,
+    match: /hire|work|contact|email|rate|price|cost|avail|process|start|engage/i,
     answer:
-      "Ronric is open to business automation, AI/MCP systems, CRM machines, reporting systems and automated executive support. Start with the inquiry form (project type, timeline, budget) or email ronricmanguiat29@gmail.com. Rates aren't in my notes — ask him directly.",
+      "Three ways to start: a 1-week fixed-fee Automation Audit (map of your manual hours + ROI-ranked build list), a 2–3 week Pilot Build (one workflow shipped, weekly live demos, you own the code), or a monthly Automation Partner retainer. Brief in → fixed-price proposal within two business days. Exact prices are quoted per proposal — the audit is the lowest-risk way to get a number. Use the inquiry form or email ronricmanguiat29@gmail.com.",
   },
   {
     match: /experience|career|background|history|role|job/i,
@@ -108,6 +119,19 @@ export const FAQ: { match: RegExp; answer: string }[] = [
       "Five clickable live demos — Brandboard (agency analytics), FlowOps (speed-to-lead CRM), ReportForge (self-writing reports), DataDesk (ask-your-business chat) and OpsPilot AI (real agent command center) — plus the production multi-channel data backbone at Flagship Growth, which stays private because it holds client data.",
   },
 ];
+
+FAQ.unshift(
+  {
+    match: /weekly (client )?report|automate (my|our) report/i,
+    answer:
+      "Yes — that's ReportForge territory: a pipeline pulls the numbers, computes the deltas, writes the narrative and delivers on schedule. Watch it build one in ~15 seconds on the live demo, then run the Report Agent in the Lab — the same file can land in your inbox every Monday 7am.",
+  },
+  {
+    match: /automate first|where (would|do) (you|he) start|e-?com(merce)? (brand|agency)/i,
+    answer:
+      "Usually the weekly reporting hour and the lead-response gap — both bleed money quietly. That's exactly what the fixed-fee Automation Audit maps: a week in, you get an ROI-ranked list and a priced plan for the top item. FlowOps and ReportForge on this site are the live versions of those two fixes.",
+  }
+);
 
 export function faqAnswer(q: string): string {
   const hit = FAQ.find((f) => f.match.test(q));

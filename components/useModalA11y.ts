@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
    ([data-autofocus] preferred), Tab containment, and focus restore on close.
    Overlays must also carry data-lenis-prevent so Lenis (which preventDefaults
    wheel events and scrolls programmatically) ignores events inside them. */
+let locks = 0;
+
 export default function useModalA11y(open: boolean, onClose: () => void, panelId: string) {
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -41,12 +43,16 @@ export default function useModalA11y(open: boolean, onClose: () => void, panelId
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", onKey);
+    locks++;
     document.body.style.overflow = "hidden";
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-      prev?.focus();
+      locks = Math.max(0, locks - 1);
+      if (locks === 0) {
+        document.body.style.overflow = "";
+        prev?.focus(); // only when no other dialog took over
+      }
     };
   }, [open, panelId]);
 }

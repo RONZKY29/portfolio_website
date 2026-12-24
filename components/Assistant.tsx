@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from "react";
 type Msg = { role: "user" | "bot"; text: string; mode?: string };
 
 const CHIPS = [
-  "What did he build at Flagship Growth?",
-  "Which agents run in OpsPilot?",
+  "Can he automate my weekly client reports?",
+  "What would he automate first for an e-commerce brand?",
   "Is the demo data real?",
   "How do I hire him?",
 ];
@@ -113,7 +113,7 @@ export default function Assistant() {
               Ask
             </button>
           </div>
-          <p className="px-4 pb-3 text-[9.5px] leading-snug text-white/30">
+          <p className="px-4 pb-3 text-[11px] leading-snug text-white/60">
             Answers come only from a curated, verified knowledge base — "not in my notes" is an honest answer. Rate-limited public demo.
           </p>
         </div>

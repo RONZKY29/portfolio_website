@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import Portal from "./Portal";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 import useModalA11y from "./useModalA11y";
@@ -20,56 +21,75 @@ type Study = {
   solution: string;
   screens: string[];
   img: string;
+  hook: string;
+  repo?: string;
 };
 
 const STUDIES: Study[] = [
   {
-    n: "01", meta: "Full-Stack & Data Engineer · Agency Analytics · 2026",
+    n: "01", meta: "Data & AI Analyst · Production · Flagship Growth",
+    title: "Multi-channel Data Backbone",
+    hook: "Five channels in. One truth out.",
+    desc: "Direct marketplace & ads API integrations — Amazon, Walmart, TikTok Shop, Shopify, Meta — pulling daily sales, inventory and refunds into dashboards, Sheets and AI tools.",
+    tech: ["Python", "SP-API", "GitHub Actions", "MCP", "Google Sheets"],
+    href: "https://insights.flagshipgrowth.com", img: "backbone",
+    grad: "from-blue-700 to-indigo-900", badge: "In production · client work",
+    challenge: "Multiple brands across five channels, each with its own lagging, throttled, restating API.",
+    solution: "Direct integrations (no wrappers) on scheduled runners with retries, re-pull windows and alerting — clean datasets landing in dashboards, Sheets and AI tools daily.",
+    screens: ["Pipeline map · sources to decisions", "Daily schedule · runs itself", "Delivery · Sheets, reports & MCP chat"],
+  },
+  {
+    n: "02", meta: "Full-Stack & Data Engineer · Agency Analytics · 2026",
     title: "Brandboard",
+    hook: "Every channel. One clear view.", repo: "https://github.com/RONZKY29/brandboard",
     desc: "A complete Amazon brand dashboard with freshness rules, role-based client views, SQP branded-search logic, settlements and agent health — the agency back office, automated.",
     tech: ["SP-API", "Ads API", "Role-based views", "SQP", "Settlements"],
     href: "https://ronzky29.github.io/brandboard/", img: "brandboard",
-    grad: "from-indigo-600 to-violet-800", badge: "Live Production ↗",
+    grad: "from-indigo-600 to-violet-800", badge: "Live replica ↗",
     challenge: "Agencies juggle five dashboards per brand, numbers restate for 48 hours, and clients see internal chaos.",
     solution: "One dashboard with freshness rules (no partial days, not-final flags), role-based client views, SQP branded-search logic and settlement reconciliation.",
     screens: ["Overview · channels, KPIs & December goal", "Products · searchable per-ASIN table", "Agents · status & health"],
   },
   {
-    n: "02", meta: "CRM Automation Engineer · Speed-to-Lead · 2026",
+    n: "03", meta: "CRM Automation Engineer · Speed-to-Lead · 2026",
     title: "FlowOps Command Center",
+    hook: "The robot answers in 40 seconds.", repo: "https://github.com/RONZKY29/flowops",
     desc: "Leads scored, routed and texted in under a minute; SLA breach alarms re-route to the next rep; win-back sequences rescue the 40% that go quiet — with revenue protected counted live.",
     tech: ["Lead scoring", "Round-robin routing", "SLA engine", "Win-back"],
     href: "https://ronzky29.github.io/flowops/", img: "flowops",
-    grad: "from-orange-600 to-red-800", badge: "Live ↗",
+    grad: "from-orange-600 to-red-800", badge: "Live replica ↗",
     challenge: "78% of customers buy from whoever answers first — the average business takes 47 minutes.",
     solution: "Leads scored on arrival, routed round-robin (hot → senior), first SMS in ~40 seconds, SLA breach re-routing and automated win-backs, with revenue protected counted live.",
     screens: ["Speed-to-lead · live inbox & SLA stats", "Routing — who gets it · pipeline", "Automation log · first touch in 53s"],
   },
   {
-    n: "03", meta: "Automation Engineer · Reporting · 2026",
+    n: "04", meta: "Automation Engineer · Reporting · 2026",
     title: "ReportForge",
-    desc: "Watch a Monday-morning brand report write itself in 15 seconds — pulls, WoW deltas, narrative and insights assembled by pipeline, then emailed, Slacked or downloaded.",
+    hook: "Nobody wrote this report. It wrote itself.", repo: "https://github.com/RONZKY29/reportforge",
+    desc: "Watch a Monday-morning brand report write itself in about fifteen seconds — pulls, WoW deltas, narrative and insights assembled by pipeline, then emailed, Slacked or downloaded.",
     tech: ["Self-writing reports", "WoW deltas", "Slack/Email delivery"],
     href: "https://ronzky29.github.io/reportforge/", img: "reportforge",
-    grad: "from-emerald-600 to-teal-800", badge: "Live ↗",
+    grad: "from-emerald-600 to-teal-800", badge: "Live replica ↗",
     challenge: "An analyst loses half a day every week assembling the same report by hand.",
-    solution: "A pipeline pulls the data, computes WoW deltas, writes the narrative and insights, and delivers by email or Slack — 8.4 seconds instead of 3.5 hours.",
+    solution: "A pipeline pulls the data, computes WoW deltas, writes the narrative and insights, and delivers by email or Slack — about fifteen seconds instead of 3.5 hours.",
     screens: ["The engine · pipeline ready", "Generating · steps ticking live", "The report · written & delivered"],
   },
   {
-    n: "04", meta: "MCP / AI Engineer · Chat-queryable Data · 2026",
+    n: "05", meta: "MCP / AI Engineer · Chat-queryable Data · 2026",
     title: "DataDesk",
+    hook: "No dashboard. No SQL. Just ask.", repo: "https://github.com/RONZKY29/datadesk",
     desc: "Ask your business anything in plain English and watch the MCP tool calls answer from live data — with a smart cache that makes repeat questions instant and free.",
     tech: ["MCP server", "AI tool calls", "Smart caching"],
     href: "https://ronzky29.github.io/datadesk/", img: "datadesk",
-    grad: "from-violet-600 to-purple-900", badge: "Live ↗",
+    grad: "from-violet-600 to-purple-900", badge: "Live replica ↗",
     challenge: "Answering 'how did we do last week?' means opening three dashboards and exporting a CSV.",
     solution: "An MCP server exposes live business data as AI-callable tools — ask in plain English, watch the tool calls run, and repeat questions hit a smart cache for free.",
     screens: ["Chat · ask your business anything", "Tool calls · answered from live data", "Compare · smart cache, $0 repeats"],
   },
   {
-    n: "05", meta: "AI Agent Engineer · Real Executions · 2026",
+    n: "06", meta: "AI Agent Engineer · Real Executions · 2026",
     title: "OpsPilot AI",
+    hook: "Real agents. Real approvals. Real deliverables.", repo: "https://github.com/RONZKY29/portfolio_website",
     desc: "An agent operations command center: specialized agents genuinely plan, call tools, persist memory and queue outreach behind human approval gates — every step logged, every deliverable downloadable.",
     tech: ["Claude tool-use loop", "Approval gates", "Agent memory", "Vercel Cron", "Shared data layer"],
     href: "/opspilot", img: "opspilot",
@@ -78,18 +98,16 @@ const STUDIES: Study[] = [
     solution: "A real tool-execution loop (model-planned when a key is present, scripted-plan sandbox otherwise — always labeled), persistent run history and memory, approval checkpoints for outreach, a daily cron doing scheduled work, and a cross-app event bus.",
     screens: ["Command center · roster & live console", "A run · real tool calls landing", "Approval queue · human in the loop"],
   },
-  {
-    n: "06", meta: "Data & AI Analyst · Production · Flagship Growth",
-    title: "Multi-channel Data Backbone",
-    desc: "Direct marketplace & ads API integrations — Amazon, Walmart, TikTok Shop, Shopify, Meta — pulling daily sales, inventory and refunds into dashboards, Sheets and AI tools.",
-    tech: ["Python", "SP-API", "GitHub Actions", "MCP", "Google Sheets"],
-    href: "https://insights.flagshipgrowth.com", img: "backbone",
-    grad: "from-blue-700 to-indigo-900", badge: "In production ↗",
-    challenge: "Multiple brands across five channels, each with its own lagging, throttled, restating API.",
-    solution: "Direct integrations (no wrappers) on scheduled runners with retries, re-pull windows and alerting — clean datasets landing in dashboards, Sheets and AI tools daily.",
-    screens: ["Pipeline map · sources to decisions", "Daily schedule · runs itself", "Delivery · Sheets, reports & MCP chat"],
-  },
 ];
+
+const INQUIRY_TYPE: Record<string, string> = {
+  Brandboard: "Dashboard & Reporting",
+  "FlowOps Command Center": "CRM System",
+  ReportForge: "Business Automation",
+  DataDesk: "AI / MCP Build",
+  "OpsPilot AI": "AI / MCP Build",
+  "Multi-channel Data Backbone": "Business Automation",
+};
 
 function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
   const [slide, setSlide] = useState(0);
@@ -122,8 +140,14 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         <div className="mb-6 flex flex-wrap gap-2">
           <a href={s.href} target="_blank" rel="noopener noreferrer"
             className="rounded-full bg-white px-4 py-1.5 text-[12.5px] font-semibold text-black transition hover:opacity-85">
-            ⧉ Open Live Build ↗
+            {s.repo ? "⧉ Open Live Build ↗" : "⧉ Production site — client login ↗"}
           </a>
+          {s.repo && (
+            <a href={s.repo} target="_blank" rel="noopener noreferrer"
+              className="rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/70 transition hover:border-white/40 hover:text-white">
+              ⌥ View source ↗
+            </a>
+          )}
           <span className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-[11px] text-white/50">{s.badge}</span>
           <button onClick={onClose} data-autofocus aria-label="Close case study" className="ml-auto rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/60 hover:text-white">✕ Close</button>
         </div>
@@ -160,14 +184,6 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
           ))}
         </div>
 
-        {full && (
-          <div id="case-light" className="fixed inset-0 z-[220] flex items-center justify-center bg-black/95 p-4" onClick={() => setFull(false)} role="dialog" aria-modal="true" aria-label={`${s.title} — full screen image`}>
-            <Image src={`/screens/${s.img}-${slide + 1}.jpg`} alt={`${s.title} — ${s.screens[slide]}`} fill sizes="100vw" quality={92} className="object-contain p-6" />
-            <button aria-label="Close full image" data-autofocus onClick={() => setFull(false)}
-              className="absolute right-5 top-4 z-10 rounded-full border border-white/30 bg-black/50 px-3.5 py-1.5 text-sm text-white">✕</button>
-          </div>
-        )}
-
         <div className="mt-7 grid gap-6 md:grid-cols-2">
           <div>
             <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/40">The challenge</p>
@@ -179,7 +195,25 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
           </div>
         </div>
         <p className="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-white/40">{s.tech.join("  ·  ")}</p>
+        <button
+          onClick={() => {
+            onClose();
+            window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type: INQUIRY_TYPE[s.title] ?? "Business Automation" } }));
+            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="mt-5 w-full rounded-full bg-white py-3 text-[13.5px] font-bold text-black transition hover:opacity-85"
+        >
+          Want this running on your business? → Start a project
+        </button>
       </motion.div>
+
+      {full && (
+        <div id="case-light" className="fixed inset-0 z-[220] flex items-center justify-center bg-black/95 p-4" onClick={(e) => { e.stopPropagation(); setFull(false); }} role="dialog" aria-modal="true" aria-label={`${s.title} — full screen image`}>
+          <Image src={`/screens/${s.img}-${slide + 1}.jpg`} alt={`${s.title} — ${s.screens[slide]}`} fill sizes="100vw" quality={92} className="object-contain p-6" />
+          <button aria-label="Close full image" data-autofocus onClick={() => setFull(false)}
+            className="absolute right-5 top-4 z-10 rounded-full border border-white/30 bg-black/50 px-3.5 py-1.5 text-sm text-white">✕</button>
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -194,8 +228,8 @@ export default function Projects() {
           <TextReveal>Selected</TextReveal> <span className="serif-accent">case studies</span>
         </h2>
         <p className="mb-12 max-w-xl text-sm text-muted">
-          Every build below is live — click through and use it. Each one is a working
-          sample of a system I ship for real businesses.
+          Five of these are live demos — click through and use them. The first is the
+          production system I run for a client (login-gated), shown here as a case study.
         </p>
       </Reveal>
 
@@ -226,14 +260,15 @@ export default function Projects() {
                 </span>
                 <span className="absolute inset-0 hidden items-center justify-center bg-black/35 opacity-0 transition group-hover:flex group-hover:opacity-100">
                   <span className="rounded-full border border-white/60 px-5 py-2 font-mono text-[11px] uppercase tracking-widest text-white">
-                    ⌕ Inspect case study &amp; code
+                    ⌕ Inspect case study{s.repo ? " & code" : ""}
                   </span>
                 </span>
               </div>
               <div className="p-6">
-                <p className="mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.15em] text-muted">{s.meta}</p>
-                <h3 className="serif mb-3 text-2xl text-navy" style={{ fontStyle: "italic" }}>{s.title}</h3>
-                <p className="mb-5 text-[13.5px] leading-relaxed text-muted">{s.desc}</p>
+                <h3 className="serif mb-1 text-2xl text-navy" style={{ fontStyle: "italic" }}>{s.title}</h3>
+                <p className="mb-2.5 text-[15px] font-semibold leading-snug text-ink">{s.hook}</p>
+                <p className="mb-4 text-[14px] leading-relaxed text-muted">{s.desc}</p>
+                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.15em] text-muted/80">{s.meta}</p>
                 <p className="font-mono text-[11px] text-muted">
                   {s.tech.join("  ·  ")}
                 </p>
@@ -242,9 +277,11 @@ export default function Projects() {
           </motion.div>
         ))}
       </div>
-      <AnimatePresence>
-        {openStudy && <CaseModal s={openStudy} onClose={() => setOpenStudy(null)} />}
-      </AnimatePresence>
+      <Portal>
+        <AnimatePresence>
+          {openStudy && <CaseModal s={openStudy} onClose={() => setOpenStudy(null)} />}
+        </AnimatePresence>
+      </Portal>
     </section>
   );
 }

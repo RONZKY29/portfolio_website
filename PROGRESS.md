@@ -161,3 +161,29 @@ Living log per the build spec. Newest first.
   accordion, credentials filters, draggable trust notes, starfield contact,
   circular theme wipe (View Transitions), brightness-ramp entrances, beam divider,
   accordion sweep, floating ticket. Dark/light themes, Lenis smooth scroll.
+
+## 2026-12-25 — Commercial layer, scroll choreography, 20-finding hardening
+The "museum, not a store" verdict answered end to end, plus Ron's ask for slide-to-slide motion.
+- **Perf floor**: ron.png (1.8MB) → ron.jpg (71KB); 15MB of unused mp4s cut; three.js, gsap gone
+  (SmoothScroll rewritten on a bare rAF + lenis); Google Fonts @import → next/font self-hosting;
+  Mission/ParticlePortrait/TechMarquee deleted.
+- **Hero sells outcomes**: rotating job titles replaced by three outcome lines; primary CTA
+  "Get a free automation audit" opens the inquiry modal pre-typed via an open-inquiry event;
+  secondary "Watch it run →" jumps to the Lab.
+- **Offer section (10 / Working together)**: Audit (featured) / Pilot / Partner, 3-step process,
+  risk-reversal strip, 6-question FAQ. No invented prices — fixed quotes within two business days.
+- **Proof translation**: every case card leads with a buyer hook; backbone study first and labeled
+  "In production · client work" (login-gated copy made explicit); "View source ↗" on demo modals;
+  closing CTA per modal pre-selects the matching inquiry type.
+- **Honest trust**: Trusted reframed to first-person verifiable facts (Jun–Oct 2026 engagement);
+  stats tiles now link to their evidence; "24/7" slogan replaced by "07 agents & jobs on schedule".
+- **Scroll choreography** (Ron: "every slide lacks transition"): Slide handoff wrapper
+  (sections breathe in/out both directions), SectionThread pipeline connectors drawing between
+  slides, SectionRail chapter indicator (ghost number crossfade + dot track, xl+). All
+  observer-driven, reduced-motion safe.
+- **Verify pass (17 + portal)**: refcounted modal scroll-lock (modal→modal handoff), overlays
+  portaled to body (fixed-inside-transform bug, proven by test before/after), MatrixBg canvas font
+  from next/font var, real ron.jpg dims, Trusted replica wording no longer mislabels OpsPilot/Lab,
+  Offer FAQ retainer consistency, truthful relay caption, CountUp sr-only values, honesty-copy
+  contrast to AA, tool-sandbox → "demo plan" display label, KB metric drift, pre-approval draft
+  tense, JSON-LD Person/WebSite.

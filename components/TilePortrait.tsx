@@ -27,7 +27,7 @@ export default function TilePortrait() {
     let dead = false;
     let cleanup = () => {};
     const img = new Image();
-    img.src = "/ron.png";
+    img.src = "/ron.jpg";
     img.onload = () => {
       if (dead || wrap.childElementCount > 0) return;
       const W = wrap.offsetWidth;
@@ -123,7 +123,7 @@ export default function TilePortrait() {
   if (fallback) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src="/ron.png" alt="Ronric Manguiat" className="w-full" />
+      <img src="/ron.jpg" width="576" height="768" loading="eager" alt="Ronric Manguiat" className="h-auto w-full" />
     );
   }
   return <div ref={wrapRef} role="img" className="w-full" aria-label="Ronric Manguiat" />;

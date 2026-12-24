@@ -2,36 +2,18 @@
 
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import TilePortrait from "./TilePortrait";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import MatrixBg from "./MatrixBg";
 
-const ROLES = ["Business Automation & AI Systems Engineer", "Executive Virtual Assistant", "AI Systems Builder", "Automation Engineer"];
+const OUTCOMES = [
+  "Reports that write themselves.",
+  "Leads answered in 60 seconds.",
+  "Pipelines that never miss a morning.",
+];
 
-function RoleCycler() {
-  const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI(x => (x + 1) % ROLES.length), 2600);
-    return () => clearInterval(t);
-  }, [reduce]);
-  if (reduce) return <span className="serif-accent text-navy">{ROLES[0]}</span>;
-  return (
-    <span className="inline-grid align-bottom">
-      {ROLES.map((r, k) => (
-        <motion.span
-          key={r}
-          initial={false}
-          animate={{ opacity: k === i ? 1 : 0, y: k === i ? 0 : 10, filter: k === i ? "blur(0px)" : "blur(6px)" }}
-          transition={{ duration: 0.5 }}
-          aria-hidden={k !== i}
-          className="serif-accent col-start-1 row-start-1 whitespace-normal text-navy md:whitespace-nowrap"
-        >
-          {r}
-        </motion.span>
-      ))}
-    </span>
-  );
+function openAudit() {
+  window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type: "Automation Audit" } }));
+  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 }
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
@@ -73,42 +55,37 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-5">
         <motion.div variants={container} initial="hidden" animate="show" className="md:col-span-3">
-          <motion.p variants={item} className="mb-5 font-mono text-[11px] uppercase tracking-[0.35em] text-muted">
-            Collection &apos;26 &nbsp;·&nbsp; @ronzky29
+          <motion.p variants={item} className="mb-5 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
+            Ronric Manguiat — Business Automation &amp; AI Systems Engineer
           </motion.p>
           <motion.h1
             variants={item}
-            className="serif mb-4 -mb-[0.1em] overflow-hidden pb-[0.15em] text-6xl font-medium leading-[1.08] tracking-tight text-navy md:text-[84px]"
+            className="serif mb-5 text-[34px] font-medium leading-[1.14] tracking-tight text-navy sm:text-[42px] md:text-[52px]"
             style={{ fontStyle: "italic" }}
           >
-            <motion.span
-              className="block will-change-transform"
-              initial={{ y: "112%", filter: "blur(10px)" }}
-              animate={{ y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 1.05, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
-            >
-              Ronric Manguiat
-            </motion.span>
+            {OUTCOMES.map((line, i) => (
+              <span key={line} className="block overflow-hidden pb-[0.12em] -mb-[0.06em]">
+                <motion.span
+                  className="block will-change-transform"
+                  initial={{ y: "112%", filter: "blur(8px)" }}
+                  animate={{ y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.9, delay: 0.25 + i * 0.16, ease: [0.21, 0.47, 0.32, 0.98] }}
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
           </motion.h1>
-          <motion.p variants={item} className="mb-2 text-xl text-muted md:text-2xl">
-            <RoleCycler />
-          </motion.p>
-          <motion.p variants={item} className="mb-5 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">
-            Based in the Philippines · working worldwide
-          </motion.p>
-          <motion.p variants={item} className="mb-9 max-w-md text-[15px] leading-relaxed text-muted">
-            Building end-to-end business automation, AI-queryable data systems, and
-            executive workflows that run themselves — across e-commerce, CRM and beyond.
+          <motion.p variants={item} className="mb-9 max-w-md text-[16px] leading-relaxed text-ink/80">
+            I design, build and run the automation layer for e-commerce brands and
+            agencies — and this page proves it on live systems, not mockups.
           </motion.p>
           <motion.div variants={item} className="mb-8 flex flex-wrap gap-3">
-            <a href="#work" className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-bg transition hover:opacity-85">
-              See Works
-            </a>
-            <a href="#stack" className="rounded-full border border-paper2 bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:border-muted">
-              Explore Tech Stack
-            </a>
-            <a href="#contact" className="rounded-full border border-paper2 px-6 py-3 text-sm font-semibold text-muted transition hover:border-muted hover:text-ink">
-              Reach out…
+            <button onClick={openAudit} className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-bg transition hover:opacity-85">
+              Get a free automation audit
+            </button>
+            <a href="#lab" className="rounded-full border border-paper2 bg-surface px-6 py-3 text-sm font-semibold text-ink transition hover:border-muted">
+              Watch it run →
             </a>
           </motion.div>
           <motion.div variants={item} className="flex items-center gap-5 font-mono text-[12px] text-muted">
@@ -117,7 +94,7 @@ export default function Hero() {
             <a href="mailto:ronricmanguiat29@gmail.com" className="hover:text-navy">Email ↗</a>
             <a href="/Ronric-Manguiat-Resume.pdf" download className="hover:text-navy">Resume ↓</a>
             <span className="opacity-60">·</span>
-            <span className="opacity-60">PH · GMT+8</span>
+            <span className="opacity-60">PH · GMT+8 · working worldwide</span>
           </motion.div>
         </motion.div>
 

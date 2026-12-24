@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import useModalA11y from "./useModalA11y";
 import { AnimatePresence, motion } from "framer-motion";
+import Portal from "./Portal";
 
-const TYPES = ["Business Automation", "AI / MCP Build", "CRM System", "Dashboard & Reporting", "Executive Support"];
+const TYPES = ["Automation Audit", "Business Automation", "AI / MCP Build", "CRM System", "Dashboard & Reporting", "Executive Support"];
 const TIMELINES = ["ASAP", "1–2 Months", "This Quarter", "Exploring"];
 const BUDGETS = ["< $500", "$500 – 2k", "$2k – 5k", "$5k+", "Flexible"];
 
@@ -33,12 +34,15 @@ function Confetti() {
   );
 }
 
-export default function ConversationModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export default function ConversationModal({ open, onClose, presetType = null }: { open: boolean; onClose: () => void; presetType?: string | null }) {
   useModalA11y(open, onClose, "inquiry-panel");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [type, setType] = useState(TYPES[0]);
+  useEffect(() => {
+    if (open && presetType && TYPES.includes(presetType)) setType(presetType);
+  }, [open, presetType]);
   const [timeline, setTimeline] = useState(TIMELINES[1]);
   const [budget, setBudget] = useState(BUDGETS[4]);
   const [brief, setBrief] = useState("");
@@ -70,7 +74,7 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
       const data = await res.json().catch(() => ({}));
       if (res.status === 503) {
         setStatus("idle");
-        setNote("Send service not configured yet — your inquiry was saved on my end and your email app opened as a backup.");
+        setNote("Email relay is being connected — your email app opened with everything pre-filled.");
         mailtoFallback();
         return;
       }
@@ -83,6 +87,7 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
   };
 
   return (
+    <Portal>
     <AnimatePresence>
       {open && (
         <motion.div
@@ -195,7 +200,7 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
                 {status === "sending" ? "⟳ Sending…" : "✈ Send Inquiry"}
               </button>
               <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-white/35"}`}>
-                {note || "Delivers to my inbox and is kept as an inquiry record so nothing is lost — your email app is the fallback if the send service is down."}
+                {note || "Delivers straight to my inbox — if sending fails, your email app opens pre-filled as the fallback."}
               </p>
               {status === "error" && (
                 <button onClick={mailtoFallback} className="w-full rounded-full border border-white/20 py-2.5 text-xs text-white/70 transition hover:text-white">
@@ -208,5 +213,6 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
         </motion.div>
       )}
     </AnimatePresence>
+    </Portal>
   );
 }

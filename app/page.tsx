@@ -14,9 +14,12 @@ import Assistant from "@/components/Assistant";
 import StatsStrip from "@/components/StatsStrip";
 import About from "@/components/About";
 import Credentials from "@/components/Credentials";
+import Offer from "@/components/Offer";
 import Trusted from "@/components/Trusted";
-import TechMarquee from "@/components/TechMarquee";
 import Contact from "@/components/Contact";
+import Slide from "@/components/Slide";
+import SectionThread from "@/components/SectionThread";
+import SectionRail from "@/components/SectionRail";
 
 export default function Home() {
   return (
@@ -28,18 +31,30 @@ export default function Home() {
         <Grain />
         <Cursor />
         <Nav />
+        <SectionRail />
         <Hero />
-        <Projects />
-        <TechEco />
-        <Skills />
-        <SystemFlow />
-        <Lab />
-        <StatsStrip />
-        <About />
-        <Credentials />
-        <Trusted />
-        <TechMarquee />
-        <Contact />
+        <SectionThread />
+        <Slide><Projects /></Slide>
+        <SectionThread />
+        <Slide><TechEco /></Slide>
+        <SectionThread />
+        <Slide><Skills /></Slide>
+        <SectionThread />
+        <Slide><SystemFlow /></Slide>
+        <SectionThread />
+        <Slide><Lab /></Slide>
+        <SectionThread />
+        <Slide><StatsStrip /></Slide>
+        <SectionThread />
+        <Slide><About /></Slide>
+        <SectionThread />
+        <Slide><Credentials /></Slide>
+        <SectionThread />
+        <Slide><Offer /></Slide>
+        <SectionThread />
+        <Slide><Trusted /></Slide>
+        <SectionThread />
+        <Slide><Contact /></Slide>
         <Assistant />
       </main>
     </SmoothScroll>

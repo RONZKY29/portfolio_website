@@ -18,7 +18,7 @@ export default function Trusted() {
     <section className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
         <h2 className="mb-14 text-4xl font-bold text-navy md:text-5xl">
-          <TextReveal>Trusted by</TextReveal> <span className="serif-accent">clients, teams &amp; operators</span>
+          <TextReveal>How I work —</TextReveal> <span className="serif-accent">verify it yourself</span>
         </h2>
       </Reveal>
       <div className="grid items-center gap-14 md:grid-cols-2">
@@ -41,8 +41,8 @@ export default function Trusted() {
               </motion.span>
             ))}
             <div className="absolute bottom-0 left-1/2 w-56 -translate-x-1/2 rounded-xl border border-paper2 bg-gradient-to-b from-[#1b1b1b] to-[#0a0a0a] p-6 text-center shadow-2xl shadow-black/40">
-              <p className="serif text-lg italic text-white">Trust &amp; Feedback</p>
-              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-white/40">6 Perspectives</p>
+              <p className="serif text-lg italic text-white">Operating principles</p>
+              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-white/40">6 principles · my words</p>
             </div>
             <p className="absolute -bottom-8 left-1/2 w-max -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
               Drag the floating notes
@@ -51,22 +51,22 @@ export default function Trusted() {
         </Reveal>
         <Reveal delay={0.15}>
           <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-            ❝ Production Partner · Automation &amp; Data
+            Production work · stated as fact, not testimonial
           </p>
           <p className="serif text-2xl italic leading-relaxed text-navy md:text-[27px]">
-            From daily API pipelines to AI-queryable reporting, Ronric turns manual
-            operations into systems that simply run. He bridges business intent and
-            engineering execution without friction.
+            Production partner to an e-commerce growth agency, June to October 2026 —
+            daily multi-brand pipelines across Amazon, Walmart, TikTok Shop,
+            Shopify &amp; Meta, delivered as dashboards, Sheets, Slack reports
+            and AI-queryable tools.
           </p>
-          <div className="mt-7 flex items-center gap-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-paper2 bg-surface font-mono text-xs text-muted">
-              FG
-            </span>
+          <div className="mt-7 flex flex-wrap items-center gap-4">
             <div>
-              <p className="text-sm font-semibold text-ink">E-commerce agency engagement</p>
-              <p className="text-xs text-muted">Multi-brand data & automation · 2026</p>
+              <p className="text-sm font-semibold text-ink">Flagship Growth engagement · Jun–Oct 2026</p>
+              <p className="text-xs text-muted">The one real client system here — everything else is labeled: working replicas plus real agent infrastructure, running on synthetic data.</p>
             </div>
-            <span className="ml-auto font-mono text-[10.5px] text-muted">⛉ Verifiable work</span>
+            <a href="#work" className="ml-auto rounded-full border border-paper2 px-4 py-1.5 font-mono text-[10.5px] text-muted transition hover:border-muted hover:text-ink">
+              see the case study →
+            </a>
           </div>
         </Reveal>
       </div>

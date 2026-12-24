@@ -37,6 +37,7 @@ export default function MatrixBg() {
     const ink = () =>
       document.documentElement.classList.contains("dark") ? "170,196,226" : "35,70,110";
 
+    const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-jbm").trim();
     let raf = 0;
     const onVis = () => {
       cancelAnimationFrame(raf);
@@ -45,7 +46,7 @@ export default function MatrixBg() {
     document.addEventListener("visibilitychange", onVis);
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.font = "11px 'JetBrains Mono', monospace";
+      ctx.font = `11px ${fam || "monospace"}`;
       const col = ink();
       for (const g of glyphs) {
         g.a += g.da;

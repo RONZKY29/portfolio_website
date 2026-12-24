@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import ConversationModal from "./ConversationModal";
@@ -14,6 +14,16 @@ const STARS = Array.from({ length: 70 }, (_, i) => ({
 
 export default function Contact() {
   const [open, setOpen] = useState(false);
+  const [preset, setPreset] = useState<string | null>(null);
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const t = (e as CustomEvent).detail?.type;
+      setPreset(typeof t === "string" ? t : null);
+      setOpen(true);
+    };
+    window.addEventListener("open-inquiry", onOpen);
+    return () => window.removeEventListener("open-inquiry", onOpen);
+  }, []);
   return (
     <section id="contact" className="relative overflow-hidden py-32 text-center">
       <div className="absolute inset-0 bg-gradient-to-b from-[#060a10] via-[#0a1626] to-[#060a10]" />
@@ -40,7 +50,7 @@ export default function Contact() {
             <span className="serif-accent font-medium text-white">automation</span> together.
           </motion.h2>
           <p className="mb-8 font-mono text-[10.5px] uppercase tracking-[0.3em] text-white/60">
-            — flip the pass, then send a direct message —
+            — two ways in: the 60-second form, or direct email —
           </p>
         </Reveal>
 
@@ -92,7 +102,7 @@ export default function Contact() {
           <span>© 2026 Ronric Manguiat</span>
         </footer>
       </div>
-      <ConversationModal open={open} onClose={() => setOpen(false)} />
+      <ConversationModal open={open} onClose={() => { setOpen(false); setPreset(null); }} presetType={preset} />
     </section>
   );
 }

@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 const stats = [
-  { n: "01", value: "15+", label: "Brands automated", sub: "e-commerce, CRM, ops & reporting" },
-  { n: "02", value: "09", label: "Live deployments", sub: "public builds on GitHub Pages & Vercel" },
-  { n: "03", value: "06", label: "Platforms integrated", sub: "Amazon · Walmart · TikTok · Shopify · Meta · Sheets" },
-  { n: "04", value: "24/7", label: "Systems on watch", sub: "pipelines that wake themselves on schedule" },
+  { n: "01", value: "15+", label: "Brands automated", sub: "across agency engagements · 2021–2026", href: "#about" },
+  { n: "02", value: "09", label: "Live deployments", sub: "monitored on the Lab health board →", href: "#lab" },
+  { n: "03", value: "06", label: "Platforms integrated", sub: "see stage 01 of the architecture →", href: "#architecture" },
+  { n: "04", value: "07", label: "Agents & jobs on schedule", sub: "daily cron + live event bus →", href: "#lab" },
 ];
 
 function CountUp({ value }: { value: string }) {
@@ -42,7 +42,8 @@ function CountUp({ value }: { value: string }) {
   }, [target]);
   return (
     <p ref={ref} className="serif mb-3 text-5xl text-navy" style={{ fontStyle: "italic" }}>
-      {String(n).padStart(pad, "0")}{suffix}
+      <span aria-hidden="true">{String(n).padStart(pad, "0")}{suffix}</span>
+      <span className="sr-only">{value}</span>
     </p>
   );
 }
@@ -69,14 +70,15 @@ export default function StatsStrip() {
       </Reveal>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <motion.div
+          <motion.a
+            href={s.href}
             key={s.n}
             initial={{ opacity: 0, y: 26, filter: "brightness(0.4)" }}
             whileInView={{ opacity: 1, y: 0, filter: "brightness(1)" }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ delay: 0.5 + i * 0.16, duration: 0.65, ease: [0.21, 0.47, 0.32, 0.98] }}
           >
-            <div className="rounded-2xl border border-paper2 bg-surface p-6 transition hover:-translate-y-1">
+            <div className="block rounded-2xl border border-paper2 bg-surface p-6 transition hover:-translate-y-1 hover:border-muted">
               <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
                 {s.n} · Highlight
               </p>
@@ -85,7 +87,7 @@ export default function StatsStrip() {
               <p className="mt-1 text-xs leading-relaxed text-muted">{s.sub}</p>
               <span className="mt-4 block h-px w-8 bg-muted/50" />
             </div>
-          </motion.div>
+          </motion.a>
         ))}
       </div>
     </section>

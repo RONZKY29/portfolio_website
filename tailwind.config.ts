@@ -21,9 +21,9 @@ const config: Config = {
         bad: "#DC2626",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        grotesk: ["'Space Grotesk'", "system-ui", "sans-serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        grotesk: ["var(--font-grotesk)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jbm)", "monospace"],
       },
     },
   },

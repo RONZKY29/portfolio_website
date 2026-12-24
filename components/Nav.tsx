@@ -71,7 +71,7 @@ export default function Nav() {
           href="#contact"
           className="ml-1 rounded-full bg-navy px-4 py-1.5 text-[13px] font-semibold text-bg transition hover:opacity-85"
         >
-          Say hi ↗
+          Start a project
         </a>
       </div>
       {menu && (

@@ -8,6 +8,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
    durable vs ephemeral storage. */
 
 type Agent = { id: string; name: string; icon: string; mission: string; tools: string[]; needsApproval: boolean };
+
+const OUTCOMES: Record<string, string> = {
+  analyst: "Replaces the Monday-morning dashboard crawl.",
+  reporter: "This exact report can land in an inbox every Monday, 7am.",
+  crm: "Drafts the outreach; a human always approves before anything sends.",
+  exec: "The operator briefing, ready before the coffee.",
+  qa: "A second agent that re-checks the first one's math.",
+};
 type Run = {
   id: string; agent: string; task: string; status: string; mode: string;
   steps: any[]; result: string; tokens_in: number; tokens_out: number;
@@ -28,6 +36,7 @@ function md(s: string) {
   h = h.replace(/^\|(.+)\|$/gm, '<span class="block font-mono text-[11.5px] text-white/70">|$1|</span>');
   return h.replace(/\n/g, "<br/>");
 }
+const modeLabel = (m: string) => (m === "tool-sandbox" ? "demo plan" : m);
 const STATUS_CLS: Record<string, string> = {
   running: "text-amber-300 border-amber-300/40",
   done: "text-emerald-300 border-emerald-300/40",
@@ -129,7 +138,7 @@ export default function OpsPilotClient() {
   const approvals = runs.filter((r) => r.status === "awaiting-approval");
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-white/80" style={{ fontFamily: "Inter, system-ui, sans-serif" }}>
+    <div className="min-h-screen bg-[#070B12] text-white/80">
       {/* header */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B12]/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-5 py-3.5">
@@ -140,10 +149,10 @@ export default function OpsPilotClient() {
           </h1>
           <span className="ml-auto flex flex-wrap items-center gap-2">
             <span className={`${mono} rounded-full border px-3 py-1 ${liveModel ? "border-emerald-300/40 text-emerald-300" : "border-amber-300/40 text-amber-300"}`}>
-              {liveModel ? `● live model loop · ${prov}` : "● tool sandbox — no model key"}
+              {liveModel ? `● live model loop · ${prov}` : "● demo plan mode — real tools, scripted plan"}
             </span>
             <span className={`${mono} rounded-full border px-3 py-1 ${durable ? "border-emerald-300/40 text-emerald-300" : "border-white/20 text-white/50"}`}>
-              {durable ? "db: durable" : "db: ephemeral"}
+              {durable ? "history: durable" : "history: per-deploy"}
             </span>
             <a href="/#work" className={`${mono} rounded-full border border-white/20 px-3 py-1 text-white/60 hover:text-white`}>← portfolio</a>
           </span>
@@ -162,7 +171,8 @@ export default function OpsPilotClient() {
                   <b className="text-[14px] text-white">{a.name}</b>
                   {a.needsApproval && <span className={`${mono} ml-auto text-blue-300`}>gated</span>}
                 </div>
-                <p className="mb-2.5 text-[12px] leading-relaxed text-white/50">{a.mission}</p>
+                <p className="mb-1.5 text-[12px] leading-relaxed text-white/50">{a.mission}</p>
+                <p className="mb-2.5 text-[11.5px] font-medium leading-snug text-blue-200/90">→ {OUTCOMES[a.id]}</p>
                 <div className="mb-3 flex flex-wrap gap-1.5">
                   {a.tools.map((t) => (
                     <span key={t} className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] text-white/45">{t}</span>
@@ -200,7 +210,7 @@ export default function OpsPilotClient() {
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <b className="text-[15px] text-white">{selected.agent}</b>
                 <span className={`${mono} rounded-full border px-2.5 py-0.5 ${STATUS_CLS[selected.status] || "text-white/50 border-white/20"}`}>{selected.status}</span>
-                <span className={`${mono} rounded-full border border-white/15 px-2.5 py-0.5 text-white/50`}>{selected.mode}</span>
+                <span className={`${mono} rounded-full border border-white/15 px-2.5 py-0.5 text-white/50`}>{modeLabel(selected.mode)}</span>
                 <span className={`${mono} ml-auto text-white/35`}>
                   {selected.tokens_in + selected.tokens_out > 0 ? `${selected.tokens_in}+${selected.tokens_out} tok · ` : ""}
                   {new Date(selected.created).toLocaleTimeString()}
@@ -247,11 +257,12 @@ export default function OpsPilotClient() {
             </div>
           )}
 
-          <p className="mt-4 text-[11px] leading-relaxed text-white/35">
+          <p className="mt-4 text-[11.5px] leading-relaxed text-white/60">
             Honesty contract: the business data is synthetic (WalkWell is fictional), but executions are genuine — in
             live-model mode a real Claude model plans and calls these tools; in tool-sandbox mode the tools still really
             execute on a scripted plan and every run says which it was. Outreach drafts are never sent anywhere.
-            Public demo is rate-limited with a daily token budget.
+            Public demo is rate-limited with a daily token budget.{" "}
+            <a href="https://github.com/RONZKY29/portfolio_website/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" className="text-white/55 underline decoration-white/20 underline-offset-2 hover:text-white">Read the full architecture →</a>
           </p>
         </section>
 
@@ -278,7 +289,7 @@ export default function OpsPilotClient() {
                 <button key={r.id} onClick={() => setSel(r.id)} className={`block w-full rounded-lg border px-3 py-2 text-left text-[11.5px] transition ${sel === r.id ? "border-white/40 bg-white/[0.06]" : "border-white/10 hover:border-white/25"}`}>
                   <span className="text-white/80">{r.agent}</span>
                   <span className={`${mono} float-right ${STATUS_CLS[r.status]?.split(" ")[0] || "text-white/40"}`}>{r.status}</span>
-                  <span className="block font-mono text-[10px] text-white/35">{new Date(r.created).toLocaleString()} · {r.mode}</span>
+                  <span className="block font-mono text-[10px] text-white/35">{new Date(r.created).toLocaleString()} · {modeLabel(r.mode)}</span>
                 </button>
               ))}
             </div>

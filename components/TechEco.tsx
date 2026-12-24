@@ -4,6 +4,7 @@ import { useState } from "react";
 import useModalA11y from "./useModalA11y";
 import { TECH_ICONS } from "./techIcons";
 import { AnimatePresence, motion } from "framer-motion";
+import Portal from "./Portal";
 import Reveal from "./Reveal";
 
 /* Technology ecosystem: filterable tool grid; each tool opens a dialog
@@ -103,6 +104,7 @@ export default function TechEco() {
         </AnimatePresence>
       </motion.div>
 
+      <Portal>
       <AnimatePresence>
         {tool && (
           <motion.div
@@ -169,6 +171,7 @@ export default function TechEco() {
           </motion.div>
         )}
       </AnimatePresence>
+      </Portal>
     </section>
   );
 }

@@ -10,11 +10,12 @@ import Reveal from "./Reveal";
 
 type Run = { id: string; agent: string; status: string; mode: string; steps: any[]; result: string; created: string };
 const mono = "font-mono text-[10px] uppercase tracking-[0.2em]";
+const modeLabel = (m: string) => (m === "tool-sandbox" ? "demo plan" : m);
 
 const RUNNABLE = [
-  { id: "analyst", label: "Data Analyst — 14-day business read" },
-  { id: "reporter", label: "Report Agent — write this week's report" },
-  { id: "qa", label: "QA Reviewer — adversarially recheck the numbers" },
+  { id: "analyst", label: "Data Analyst — 14-day business read", outcome: "Your Monday-morning numbers read, risks flagged, actions ranked — before you've opened a dashboard." },
+  { id: "reporter", label: "Report Agent — write this week's report", outcome: "The weekly client report, written and filed automatically — this exact file can land in your inbox every Monday, 7am." },
+  { id: "qa", label: "QA Reviewer — adversarially recheck the numbers", outcome: "A second agent re-derives every figure from raw data — the error-catcher that never gets tired." },
 ];
 
 export default function Lab() {
@@ -110,10 +111,10 @@ export default function Lab() {
         </p>
         <div className="mb-10 flex flex-wrap gap-2">
           <span className={`${mono} rounded-full border px-3 py-1.5 ${status ? (status.live ? "border-navy text-navy" : "border-paper2 text-muted") : "border-paper2 text-muted"}`}>
-            {status ? (status.live ? `● live model · ${status.provider}` : "● tool sandbox — no model key yet") : "● hub unreachable"}
+            {status ? (status.live ? `● live model · ${status.provider}` : "● demo plan mode — real tools, scripted plan") : "● hub unreachable"}
           </span>
           <span className={`${mono} rounded-full border border-paper2 px-3 py-1.5 text-muted`}>
-            {status?.durable ? "storage: durable" : "storage: ephemeral"}
+            {status?.durable ? "history: durable" : "history: resets between deploys"}
           </span>
           <a href="/opspilot" className={`${mono} rounded-full border border-paper2 px-3 py-1.5 text-muted transition hover:border-muted hover:text-ink`}>
             full console → /opspilot
@@ -136,11 +137,14 @@ export default function Lab() {
                 {busy ? "⟳ executing…" : "▶ Run"}
               </button>
             </div>
+            <p className="mb-3 text-[12.5px] leading-relaxed text-ink/70">
+              {RUNNABLE.find((r) => r.id === agent)?.outcome}
+            </p>
             {err && <p role="alert" className="mb-3 rounded-xl border border-bad/30 bg-bad/10 px-3.5 py-2 text-[12px] text-bad">{err}</p>}
             <div role="log" aria-live="polite" className="max-h-64 space-y-1.5 overflow-y-auto">
               {!run && !busy && (
                 <p className="py-8 text-center text-[12.5px] text-muted">
-                  Pick an agent and hit Run — each tool call appears here as it executes.
+                  Run one now — takes about ten seconds, and every tool call lands here as it executes.
                 </p>
               )}
               {busy && !run && <p className="animate-pulse motion-reduce:animate-none py-4 text-center font-mono text-[11px] text-muted">delegating…</p>}
@@ -156,7 +160,7 @@ export default function Lab() {
             </div>
             {run?.result && (
               <div className="mt-3 flex items-center gap-2">
-                <span className={`${mono} rounded-full border border-paper2 px-2.5 py-1 text-muted`}>{run.mode}</span>
+                <span className={`${mono} rounded-full border border-paper2 px-2.5 py-1 text-muted`}>{modeLabel(run.mode)}</span>
                 <span className={`${mono} text-muted`}>{run.status}</span>
                 <button onClick={download} className="ml-auto rounded-full border border-paper2 px-4 py-1.5 text-[12px] text-ink transition hover:border-muted">
                   ⬇ deliverable (.md)
@@ -194,7 +198,7 @@ export default function Lab() {
             <div className="max-h-56 space-y-1.5 overflow-y-auto">
               {pipe.length === 0 && (
                 <p className="py-6 text-center text-[12.5px] text-muted">
-                  No runs recorded yet — the cron writes one every day at 07:00 UTC once armed (CRON_SECRET).
+                  The scheduled job writes its first record soon — meanwhile, run an agent above and watch the bus fill.
                 </p>
               )}
               {pipe.slice(0, 6).map((p: any, i: number) => (
@@ -229,9 +233,10 @@ export default function Lab() {
           </div>
         </Reveal>
       </div>
-      <p className="mt-6 text-[11px] leading-relaxed text-muted/80">
+      <p className="mt-6 text-[12px] leading-relaxed text-muted">
         Honesty contract: the demo businesses are synthetic and labeled; the executions, events, cron
-        records and health checks on this board are genuine. Public demo is rate-limited.
+        records and health checks on this board are genuine. Public demo is rate-limited.{" "}
+        <a href="https://github.com/RONZKY29/portfolio_website/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" className="text-ink/70 underline decoration-paper2 underline-offset-2 hover:text-ink">Read the full architecture →</a>
       </p>
     </section>
   );

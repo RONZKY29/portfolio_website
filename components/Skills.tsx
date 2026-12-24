@@ -49,7 +49,7 @@ export default function Skills() {
             </h2>
           </div>
           <a href="#contact" className="rounded-full border border-paper2 bg-surface px-5 py-2.5 text-sm text-ink transition hover:border-muted">
-            Discuss a project ↗
+            Get a free audit ↗
           </a>
         </div>
       </Reveal>
