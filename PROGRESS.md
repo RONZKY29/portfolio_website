@@ -22,8 +22,13 @@ Living log per the build spec. Newest first.
 - Brandboard fixes: month-goal NaN guard (empty month-to-date), date-aware
   recommendation peaks (no more Black Friday in December).
 - See AGENTS.md for architecture + the honesty contract.
-- Owner setup pending: ANTHROPIC_API_KEY (live mode) and optional Neon
-  DATABASE_URL (durable storage) in Vercel, then redeploy.
+- Multi-provider adapter (lib/llm.ts): live mode now runs on ANY of
+  ANTHROPIC_API_KEY (paid) / GROQ_API_KEY (free) / GEMINI_API_KEY (free) /
+  LLM_API_KEY+LLM_BASE_URL — provider named on every run; OpenAI-compatible
+  path proven end-to-end against a mock server (tool calls parsed, tools
+  executed, results fed back, final grounded).
+- Owner setup pending: ONE model key (Groq free tier is enough), CRON_SECRET,
+  and optional Neon DATABASE_URL in Vercel, then redeploy.
 
 ## 2026-12-25 — Phase 3 premium pass + fully-functional demos
 

@@ -42,6 +42,7 @@ export default function OpsPilotClient() {
   const [memory, setMemory] = useState<Record<string, any[]>>({});
   const [events, setEvents] = useState<any[]>([]);
   const [liveModel, setLiveModel] = useState(false);
+  const [prov, setProv] = useState<string | null>(null);
   const [durable, setDurable] = useState(false);
   const [sel, setSel] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -66,6 +67,7 @@ export default function OpsPilotClient() {
         });
       if (r1.memory) setMemory(r1.memory);
       setLiveModel(!!r1.liveModel);
+      setProv(r1.provider ?? null);
       setDurable(!!r1.durable);
       if (r2.events) setEvents(r2.events);
     } catch {}
@@ -138,7 +140,7 @@ export default function OpsPilotClient() {
           </h1>
           <span className="ml-auto flex flex-wrap items-center gap-2">
             <span className={`${mono} rounded-full border px-3 py-1 ${liveModel ? "border-emerald-300/40 text-emerald-300" : "border-amber-300/40 text-amber-300"}`}>
-              {liveModel ? "● live model loop" : "● tool sandbox — no model key"}
+              {liveModel ? `● live model loop · ${prov}` : "● tool sandbox — no model key"}
             </span>
             <span className={`${mono} rounded-full border px-3 py-1 ${durable ? "border-emerald-300/40 text-emerald-300" : "border-white/20 text-white/50"}`}>
               {durable ? "db: durable" : "db: ephemeral"}

@@ -1,6 +1,7 @@
 import { db } from "@/lib/db";
 import { AGENTS } from "@/lib/agents";
 import { ok, preflight } from "@/lib/api";
+import { provider } from "@/lib/llm";
 
 export const runtime = "nodejs";
 
@@ -27,6 +28,7 @@ export async function GET(req: Request) {
     runs,
     memory,
     agents: AGENTS.map((a) => ({ id: a.id, name: a.name, icon: a.icon, mission: a.mission, tools: a.tools, needsApproval: !!a.needsApproval })),
-    liveModel: !!process.env.ANTHROPIC_API_KEY,
+    liveModel: !!provider(),
+    provider: provider()?.name ?? null,
   });
 }

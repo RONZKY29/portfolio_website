@@ -8,6 +8,7 @@ import { AGENTS, executeRun, startRun } from "@/lib/agents";
 import { db, logEvent } from "@/lib/db";
 import { span, inventory, world } from "@/lib/world";
 import { ok, sharedTokenGate } from "@/lib/api";
+import { provider } from "@/lib/llm";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -55,7 +56,7 @@ export async function GET(req: Request) {
 
   let weekly: string | null = null;
   const isMonday = new Date().getUTCDay() === 1;
-  const gate = process.env.ANTHROPIC_API_KEY ? await sharedTokenGate(6000) : null;
+  const gate = provider() ? await sharedTokenGate(6000) : null;
   if (isMonday && !gate) {
     const def = AGENTS.find((a) => a.id === "reporter")!;
     const { id } = await startRun(def.id, def.mission + " (scheduled Monday run)");

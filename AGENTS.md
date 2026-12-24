@@ -63,16 +63,25 @@ GitHub Pages fronts                     Vercel (this repo)
 
 ## Owner setup (one time)
 
-1. Vercel → project → Settings → Environment Variables →
-   `ANTHROPIC_API_KEY` (enables live-model mode; Haiku by default via
-   `HUB_MODEL`, override if wanted).
-2. Optional but recommended: Vercel → Storage → create a Neon Postgres and
+1. ONE model key, any of these (priority order), in Vercel → Settings →
+   Environment Variables:
+   - `ANTHROPIC_API_KEY` — paid, best quality (default model `claude-haiku-5-5`)
+   - `GROQ_API_KEY` — FREE tier (console.groq.com), default `llama-3.3-70b-versatile`
+   - `GEMINI_API_KEY` — FREE tier (aistudio.google.com), default `gemini-2.0-flash`
+   - `LLM_API_KEY` + `LLM_BASE_URL` — any other OpenAI-compatible host
+   `HUB_MODEL` overrides the model id. The active provider's name is shown
+   on every run (`live-groq`, `live-anthropic`, …) — modes are never anonymous.
+2. `CRON_SECRET` (any random string) — arms the daily scheduled pipeline
+   (it fails closed without one).
+3. Optional but recommended: Vercel → Storage → create a Neon Postgres and
    connect it to the project (injects `DATABASE_URL`) → durable runs,
    memory, reports, events, pipeline history.
-3. Redeploy. Both OpsPilot badges flip green.
+4. Redeploy. The OpsPilot badges flip green.
 
 ## Dependencies
 
-- `pg` (Postgres client). No AI SDK — the Messages API is called with fetch.
+- `pg` (Postgres client). No AI SDK — providers are called with fetch through
+  `lib/llm.ts` (Anthropic native tool_use + an OpenAI-compatible adapter for
+  Groq/Gemini/custom, proven against a mock server end-to-end).
 - Next.js 14 app router; API routes are `runtime="nodejs"`,
   `maxDuration` 30–60s.

@@ -1,4 +1,5 @@
 import { AGENTS, executeRun, startRun } from "@/lib/agents";
+import { provider } from "@/lib/llm";
 import { db } from "@/lib/db";
 import { clean, ok, preflight, sharedLimit, sharedTokenGate } from "@/lib/api";
 
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
   } catch {}
   const def = AGENTS.find((a) => a.id === body.agent);
   if (!def) return ok(req, { error: "unknown agent" }, 400);
-  if (process.env.ANTHROPIC_API_KEY) {
+  if (provider()) {
     const gate = await sharedTokenGate(6000);
     if (gate) return ok(req, { error: gate + " (sandbox mode still works once the budget resets)" }, 429);
   }
