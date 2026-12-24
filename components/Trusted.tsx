@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 
 const NOTES = [
   { t: "Smooth motion & craft", r: -8, x: "8%", y: "4%" },
@@ -17,7 +18,7 @@ export default function Trusted() {
     <section className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
         <h2 className="mb-14 text-4xl font-bold text-navy md:text-5xl">
-          Trusted by <span className="serif-accent">clients, teams &amp; operators</span>
+          <TextReveal>Trusted by</TextReveal> <span className="serif-accent">clients, teams &amp; operators</span>
         </h2>
       </Reveal>
       <div className="grid items-center gap-14 md:grid-cols-2">

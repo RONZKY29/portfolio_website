@@ -2,7 +2,33 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import MatrixBg from "./MatrixBg";
+
+const ROLES = ["Automation Engineer", "Executive Virtual Assistant", "AI Systems Builder", "Business Transformer"];
+
+function RoleCycler() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI(x => (x + 1) % ROLES.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <span className="relative inline-block min-w-[280px] align-bottom">
+      {ROLES.map((r, k) => (
+        <motion.span
+          key={r}
+          initial={false}
+          animate={{ opacity: k === i ? 1 : 0, y: k === i ? 0 : 10, filter: k === i ? "blur(0px)" : "blur(6px)" }}
+          transition={{ duration: 0.5 }}
+          className={"serif-accent text-navy " + (k === i ? "relative" : "absolute left-0 top-0")}
+        >
+          {r}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
 const item = {
@@ -28,7 +54,7 @@ export default function Hero() {
             Ronric Manguiat
           </motion.h1>
           <motion.p variants={item} className="mb-5 text-xl text-muted md:text-2xl">
-            An <span className="serif-accent text-navy">Automation Engineer</span> based in the Philippines.
+            An <RoleCycler /> based in the Philippines.
           </motion.p>
           <motion.p variants={item} className="mb-9 max-w-md text-[15px] leading-relaxed text-muted">
             Building end-to-end business automation, AI-queryable data systems, and
@@ -71,10 +97,11 @@ export default function Hero() {
               width={543}
               height={724}
               priority
-              className="w-full saturate-[0.92] transition duration-700 group-hover:scale-[1.03] group-hover:saturate-100"
+              className="w-full saturate-[0.92] transition duration-700 group-hover:scale-[1.03] group-hover:contrast-[1.25] group-hover:grayscale group-hover:invert-[0.06]"
             />
             <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              <span>Automation Engineer</span>
+              <span className="group-hover:hidden">Hover for graphite</span>
+              <span className="hidden group-hover:inline">Sketch reveal active</span>
               <span className="opacity-70">PH · 2026</span>
             </div>
           </div>

@@ -3,6 +3,7 @@ import Loader from "@/components/Loader";
 import ScrollProgress from "@/components/ScrollProgress";
 import SmoothScroll from "@/components/SmoothScroll";
 import Grain from "@/components/Grain";
+import Cursor from "@/components/Cursor";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
@@ -20,6 +21,7 @@ export default function Home() {
         <Loader />
         <ScrollProgress />
         <Grain />
+        <Cursor />
         <Nav />
         <Hero />
         <Projects />

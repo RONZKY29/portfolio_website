@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import ConversationModal from "./ConversationModal";
 
 const STARS = Array.from({ length: 70 }, (_, i) => ({
   left: (i * 137.5) % 100,
@@ -11,6 +13,7 @@ const STARS = Array.from({ length: 70 }, (_, i) => ({
 }));
 
 export default function Contact() {
+  const [open, setOpen] = useState(false);
   return (
     <section id="contact" className="relative overflow-hidden py-32 text-center">
       <div className="absolute inset-0 bg-gradient-to-b from-[#07070a] via-[#0b0f24] to-[#07070a]" />
@@ -65,12 +68,12 @@ export default function Contact() {
             >
               ronricmanguiat29@gmail.com ↗
             </a>
-            <a
-              href="mailto:ronricmanguiat29@gmail.com?subject=Automation%20project"
+            <button
+              onClick={() => setOpen(true)}
               className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-[#0a0a0a] transition hover:opacity-85"
             >
-              Send a message →
-            </a>
+              ⚡ Open Message Form →
+            </button>
           </div>
         </Reveal>
 
@@ -80,6 +83,7 @@ export default function Contact() {
           <span>© 2026 Ronric Manguiat</span>
         </footer>
       </div>
+      <ConversationModal open={open} onClose={() => setOpen(false)} />
     </section>
   );
 }

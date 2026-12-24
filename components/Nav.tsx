@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 
@@ -13,6 +14,17 @@ const links = [
 ];
 
 export default function Nav() {
+  const [active, setActive] = useState("home");
+  useEffect(() => {
+    const ids = ["home", "work", "stack", "highlights", "about", "credentials", "contact"];
+    const obs = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <motion.nav
       initial={{ x: "-50%", y: -40, opacity: 0 }}
@@ -33,7 +45,7 @@ export default function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-full px-3 py-1.5 text-[13px] text-muted transition hover:bg-blue-tint hover:text-navy"
+              className={`rounded-full px-3 py-1.5 text-[13px] transition hover:text-navy ${active === l.href.slice(1) ? "bg-blue-tint font-semibold text-navy" : "text-muted"}`}
             >
               {l.label}
             </a>

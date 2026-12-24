@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import TextReveal from "./TextReveal";
 
 const TIMELINE = [
   {
@@ -94,7 +95,7 @@ export default function About() {
         <Reveal className="md:col-span-3">
           <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">05 / About & Career Highlights</p>
           <h2 className="mb-6 text-4xl font-bold leading-tight text-navy md:text-5xl">
-            Crafting systems<br />with <span className="serif-accent">clarity &amp; motion</span>
+            <TextReveal>Crafting systems with</TextReveal> <span className="serif-accent">clarity &amp; motion</span>
           </h2>
           <p className="mb-7 max-w-lg text-[15px] leading-relaxed text-muted">
             I&apos;m Ronric Manguiat (@ronzky29), a Computer Engineer turned business
