@@ -3,6 +3,17 @@
 @tailwind utilities;
 
 /* Cyan Circuit — cool editorial, electric accent */
+.constellation-lit {
+  stroke-dasharray: 6 5;
+  animation: edge-drift 1.1s linear infinite;
+}
+@keyframes edge-drift {
+  to { stroke-dashoffset: -11; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation-lit { animation: none; stroke-dasharray: none; }
+}
+
 @media print {
   .slide-wrap { opacity: 1 !important; transform: none !important; }
 }

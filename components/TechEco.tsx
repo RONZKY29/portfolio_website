@@ -38,10 +38,47 @@ const TOOLS: Tool[] = [
 
 const CATS = ["All", "Automation", "AI", "Frontend", "Data", "Ops"];
 
+/* constellation layout — hand-placed, clustered by category */
+const NODE_POS: Record<string, [number, number]> = {
+  "Python": [12, 22],
+  "Amazon SP-API": [11, 58],
+  "GitHub Actions": [22, 84],
+  "MCP": [36, 36],
+  "Claude / LLM apps": [50, 12],
+  "TypeScript": [66, 10],
+  "Next.js / React": [80, 22],
+  "Tailwind CSS": [91, 44],
+  "PostgreSQL": [40, 66],
+  "Google Sheets API": [56, 88],
+  "HubSpot / GHL": [74, 68],
+  "Zapier / Make": [88, 84],
+};
+/* edges = tools that ship together in the same live build */
+const EDGES: [string, string][] = (() => {
+  const seen = new Set<string>();
+  const out: [string, string][] = [];
+  const keys = Object.keys(PROJECTS) as (keyof typeof PROJECTS)[];
+  for (const p of keys) {
+    const members = TOOLS.filter((t) => t.projects.includes(p)).map((t) => t.name);
+    for (let i = 0; i < members.length; i++)
+      for (let j = i + 1; j < members.length; j++) {
+        const k = [members[i], members[j]].sort().join("|");
+        if (!seen.has(k)) { seen.add(k); out.push([members[i], members[j]]); }
+      }
+  }
+  return out;
+})();
+const NEIGH: Record<string, Set<string>> = {};
+EDGES.forEach(([a, b]) => {
+  (NEIGH[a] ??= new Set()).add(b);
+  (NEIGH[b] ??= new Set()).add(a);
+});
+
 export default function TechEco() {
   const [cat, setCat] = useState("All");
   const icoFor = (t: Tool) => (t.icon ? TECH_ICONS[t.icon] : undefined);
   const [tool, setTool] = useState<Tool | null>(null);
+  const [hov, setHov] = useState<string | null>(null);
   const shown = TOOLS.filter((t) => cat === "All" || t.cat === cat);
 
   useModalA11y(!!tool, () => setTool(null), "tool-panel");
@@ -65,12 +102,72 @@ export default function TechEco() {
             </button>
           ))}
           <span className="ml-auto font-mono text-[11px] text-muted">
-            {String(shown.length).padStart(2, "0")} / {TOOLS.length} tools
+            <span className="lg:hidden">{String(shown.length).padStart(2, "0")} / {TOOLS.length} tools</span>
+            <span className="hidden lg:inline">{cat === "All" ? `${TOOLS.length} tools` : `${String(shown.length).padStart(2, "0")} of ${TOOLS.length} highlighted`}</span>
           </span>
         </div>
       </Reveal>
 
-      <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      {/* constellation — the ecosystem as a live network (lg+) */}
+      <div className="relative mb-2 hidden h-[480px] select-none lg:block" onMouseLeave={() => setHov(null)}>
+        <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {EDGES.map(([a, b]) => {
+            const [ax, ay] = NODE_POS[a];
+            const [bx, by] = NODE_POS[b];
+            const lit = hov === a || hov === b;
+            return (
+              <line
+                key={a + b}
+                x1={ax} y1={ay} x2={bx} y2={by}
+                vectorEffect="non-scaling-stroke"
+                stroke={lit ? "rgb(var(--accent) / 0.85)" : "rgb(var(--accent) / 0.16)"}
+                strokeWidth={lit ? 1.6 : 1}
+                className={`transition-all duration-300 ${hov && !lit ? "opacity-30" : ""} ${lit ? "constellation-lit" : ""}`}
+              />
+            );
+          })}
+        </svg>
+        {TOOLS.map((t) => {
+          const [x, y] = NODE_POS[t.name];
+          const pass = cat === "All" || t.cat === cat;
+          const lit = hov === t.name;
+          const linked = hov ? NEIGH[hov]?.has(t.name) : false;
+          const dim = (hov && !lit && !linked) || !pass;
+          return (
+            <button
+              key={t.name}
+              onClick={() => setTool(t)}
+              onMouseEnter={() => setHov(t.name)}
+              onFocus={() => setHov(t.name)}
+              onBlur={() => setHov(null)}
+              tabIndex={pass ? undefined : -1}
+              aria-label={`${t.name} — ${t.cat}, ${t.projects.length} build${t.projects.length > 1 ? "s" : ""}`}
+              className={`absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 rounded-xl transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${dim ? "opacity-25" : "opacity-100"}`}
+              style={{ left: `${x}%`, top: `${y}%` }}
+            >
+              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl border bg-surface shadow-lg transition duration-300 ${lit ? "scale-110 border-accent shadow-[0_0_24px_rgb(var(--accent)/0.45)]" : "border-paper2 shadow-black/20"}`}>
+                {icoFor(t) ? (
+                  <svg viewBox="0 0 24 24" width="22" height="22">
+                    <path d={icoFor(t)!.path} className="tech-ico" style={{ "--brand": icoFor(t)!.hex } as React.CSSProperties} />
+                  </svg>
+                ) : (
+                  <span className="font-mono text-sm font-semibold text-navy">{t.glyph}</span>
+                )}
+              </span>
+              <span className={`whitespace-nowrap text-[11px] font-semibold ${lit ? "text-navy" : "text-ink/80"}`}>{t.name}</span>
+              <span className="-mt-1 whitespace-nowrap font-mono text-[8.5px] uppercase tracking-wider text-muted">
+                {t.projects.length} build{t.projects.length > 1 ? "s" : ""}
+              </span>
+            </button>
+          );
+        })}
+        <span className="pointer-events-none absolute bottom-1 right-2 font-mono text-[9px] uppercase tracking-[0.3em] text-muted/70">
+          <span className="hidden [@media(hover:hover)]:inline">hover to trace · click for builds</span>
+          <span className="[@media(hover:hover)]:hidden">tap a tool for its builds</span>
+        </span>
+      </div>
+
+      <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:hidden">
         <AnimatePresence mode="popLayout">
           {shown.map((t, idx) => (
             <motion.button

@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
+import Magnetic from "./Magnetic";
+import useLoaderReady from "./useLoaderReady";
 
 const links = [
   { href: "#home", label: "Home" },
@@ -19,6 +21,7 @@ const links = [
 export default function Nav() {
   const [active, setActive] = useState("home");
   const [menu, setMenu] = useState(false);
+  const ready = useLoaderReady();
   useEffect(() => {
     const ids = ["home", "work", "stack", "expertise", "architecture", "lab", "highlights", "about", "credentials", "contact"];
     const obs = new IntersectionObserver(
@@ -32,7 +35,7 @@ export default function Nav() {
   return (
     <motion.nav
       initial={{ x: "-50%", y: -40, opacity: 0 }}
-      animate={{ x: "-50%", y: 0, opacity: 1 }}
+      animate={ready ? { x: "-50%", y: 0, opacity: 1 } : { x: "-50%", y: -40, opacity: 0 }}
       transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
       className="fixed left-1/2 top-4 z-50 w-max"
     >
@@ -50,9 +53,20 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               aria-current={active === l.href.slice(1) ? "true" : undefined}
-              className={`rounded-full px-2.5 py-1.5 text-[12.5px] transition hover:text-navy ${active === l.href.slice(1) ? "bg-blue-tint font-semibold text-navy" : "text-muted"}`}
+              className={`relative rounded-full px-2.5 py-1.5 text-[12.5px] transition hover:text-navy ${active === l.href.slice(1) ? "font-semibold text-navy" : "text-muted"}`}
             >
-              {l.label}
+              {active === l.href.slice(1) && (
+                <motion.span
+                  layoutId="nav-active"
+                  aria-hidden
+                  className="absolute inset-0 rounded-full bg-blue-tint"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+              <span className="relative z-10 inline-grid">
+                <span aria-hidden className="invisible font-semibold [grid-area:1/1]">{l.label}</span>
+                <span className="[grid-area:1/1]">{l.label}</span>
+              </span>
             </a>
           ))}
         </div>
@@ -67,12 +81,14 @@ export default function Nav() {
         </button>
         <span className="mx-1 hidden h-4 w-px bg-paper2 lg:block" />
         <ThemeToggle />
-        <a
-          href="#contact"
-          className="ml-1 rounded-full bg-navy px-4 py-1.5 text-[13px] font-semibold text-bg transition hover:opacity-85"
-        >
-          Start a project
-        </a>
+        <Magnetic className="ml-1" strength={0.25}>
+          <a
+            href="#contact"
+            className="block rounded-full bg-navy px-4 py-1.5 text-[13px] font-semibold text-bg transition hover:opacity-85"
+          >
+            Start a project
+          </a>
+        </Magnetic>
       </div>
       {menu && (
         <div id="nav-menu" className="mt-2 flex flex-col rounded-2xl border border-paper2 bg-surface/95 p-2 shadow-xl shadow-black/25 backdrop-blur-md lg:hidden">

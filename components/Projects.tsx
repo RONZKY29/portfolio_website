@@ -249,7 +249,7 @@ export default function Projects() {
               {/* preview block */}
               <div className="relative h-44 overflow-hidden">
                 <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
-                  className="object-cover object-top transition duration-500 group-hover:scale-[1.05]" />
+                  className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]" />
                 <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-20`} />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25" />
                 <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">

@@ -90,7 +90,7 @@ export default function Offer() {
       <div className="mb-14 grid gap-5 md:grid-cols-3">
         {PLANS.map((p, i) => (
           <Reveal key={p.name} delay={i * 0.08}>
-            <div className={`flex h-full flex-col rounded-2xl border bg-surface p-6 ${p.featured ? "border-accent shadow-[0_0_30px_rgb(var(--accent)/0.15)]" : "border-paper2"}`}>
+            <div className={`flex h-full flex-col rounded-2xl border bg-surface p-6 transition duration-300 hover:-translate-y-1 ${p.featured ? "border-accent shadow-[0_0_30px_rgb(var(--accent)/0.15)] hover:shadow-[0_0_46px_rgb(var(--accent)/0.24)]" : "border-paper2 hover:border-muted hover:shadow-xl hover:shadow-black/20"}`}>
               <div className="mb-1 flex items-center justify-between">
                 <span className={`font-mono text-[10px] uppercase tracking-[0.25em] ${p.featured ? "text-accent" : "text-muted"}`}>{p.tag}</span>
                 <span className="font-mono text-[10.5px] text-muted">{p.duration}</span>

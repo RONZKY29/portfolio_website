@@ -187,3 +187,21 @@ The "museum, not a store" verdict answered end to end, plus Ron's ask for slide-
   Offer FAQ retainer consistency, truthful relay caption, CountUp sr-only values, honesty-copy
   contrast to AA, tool-sandbox → "demo plan" display label, KB metric drift, pre-approval draft
   tense, JSON-LD Person/WebSite.
+
+## 2026-12-25 — premium interaction wave (Ron's GPT brief, curated) + 17-finding fix pass
+- **Tech constellation** (lg+): the stack grid becomes a live network — 12 nodes clustered by
+  category, 34 edges computed from which tools actually ship together per build; hover/focus
+  traces connections with animated dashes, category filters dim instead of remove (counter
+  wording adapts), grid remains below lg. Keyboard: filtered nodes leave tab order.
+- **Nav**: active pill slides between sections (layoutId spring), bold-width reserved so links
+  never jitter; "Start a project" is magnetic. **Hero**: controlled scroll parallax (copy -44px,
+  portrait +64px), tilt now respects reduced motion. **Lab**: run button ping + live step accent
+  while executing; log keyboard-scrollable. **Offer/Projects**: hover lift hierarchy, slow
+  ken-burns previews. hoverOnlyWhenSupported kills sticky tap-hover site-wide.
+- **Loader rework** (Ron: 4s minimum, words were unreadable): true 4s gated on elapsed time
+  (was ending at 3.57s via rounding), ease-in-out count, one word per second with fast fades
+  (readable), scroll locked under the curtain, SR gets one static announcement instead of
+  4s of churn. Fixed a **permanent Tab trap** (listener survived the overlay; now guarded +
+  removed on finish). Entrance choreography (nav drop, headline reveals, portrait rise) now
+  gates on a loader-done signal so first-time visitors actually SEE it — it used to finish
+  behind the curtain. Already-live from earlier: SystemFlow data particles, circular theme wipe.

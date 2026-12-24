@@ -133,7 +133,8 @@ export default function Lab() {
                 {RUNNABLE.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
               </select>
               <button onClick={launch} disabled={busy}
-                className="rounded-full bg-navy px-6 py-2.5 text-[13.5px] font-semibold text-bg transition hover:opacity-85 disabled:opacity-40">
+                className="relative rounded-full bg-navy px-6 py-2.5 text-[13.5px] font-semibold text-bg transition hover:opacity-85 disabled:opacity-40">
+                {busy && <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 animate-ping rounded-full bg-accent motion-reduce:animate-none" />}
                 {busy ? "⟳ executing…" : "▶ Run"}
               </button>
             </div>
@@ -141,7 +142,7 @@ export default function Lab() {
               {RUNNABLE.find((r) => r.id === agent)?.outcome}
             </p>
             {err && <p role="alert" className="mb-3 rounded-xl border border-bad/30 bg-bad/10 px-3.5 py-2 text-[12px] text-bad">{err}</p>}
-            <div role="log" aria-live="polite" className="max-h-64 space-y-1.5 overflow-y-auto">
+            <div role="log" aria-live="polite" aria-label="Agent run log" tabIndex={0} className="max-h-64 space-y-1.5 overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               {!run && !busy && (
                 <p className="py-8 text-center text-[12.5px] text-muted">
                   Run one now — takes about ten seconds, and every tool call lands here as it executes.
@@ -149,7 +150,7 @@ export default function Lab() {
               )}
               {busy && !run && <p className="animate-pulse motion-reduce:animate-none py-4 text-center font-mono text-[11px] text-muted">delegating…</p>}
               {run?.steps?.map((st: any, i: number) => (
-                <div key={i} className="rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] leading-relaxed text-muted">
+                <div key={i} className={`rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] leading-relaxed text-muted ${busy && i === (run?.steps?.length ?? 0) - 1 ? "border-l-2 border-l-accent" : ""}`}>
                   {st.type === "tool" ? (
                     <><span className="text-navy">→ {st.tool}</span>({JSON.stringify(st.args)}) · {st.ms}ms</>
                   ) : (
@@ -157,6 +158,9 @@ export default function Lab() {
                   )}
                 </div>
               ))}
+              {busy && run && (
+                <p className="animate-pulse px-3 py-1.5 font-mono text-[10.5px] text-accent motion-reduce:animate-none">▍ next step executing…</p>
+              )}
             </div>
             {run?.result && (
               <div className="mt-3 flex items-center gap-2">

@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import TilePortrait from "./TilePortrait";
 import { useRef } from "react";
 import MatrixBg from "./MatrixBg";
+import useLoaderReady from "./useLoaderReady";
 
 const OUTCOMES = [
   "Reports that write themselves.",
@@ -33,9 +34,15 @@ export default function Hero() {
   const gy = useTransform(sy, (v) => v * 100);
   const glare = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgb(255 255 255 / 0.11), transparent 55%)`;
   const reduce = useReducedMotion();
+  const ready = useLoaderReady();
   const depthRaf = useRef(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -44]);
+  const portY = useTransform(scrollYProgress, [0, 1], [0, 64]);
   return (
     <section
+      ref={heroRef}
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24"
       onMouseMove={(e) => {
@@ -54,7 +61,7 @@ export default function Hero() {
       <div aria-hidden className="hero-depth absolute inset-0" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-5">
-        <motion.div variants={container} initial="hidden" animate="show" className="md:col-span-3">
+        <motion.div variants={container} initial="hidden" animate={ready ? "show" : "hidden"} className="md:col-span-3" style={reduce ? undefined : { y: copyY }}>
           <motion.p variants={item} className="mb-5 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
             Ronric Manguiat — Business Automation &amp; AI Systems Engineer
           </motion.p>
@@ -68,7 +75,7 @@ export default function Hero() {
                 <motion.span
                   className="block will-change-transform"
                   initial={{ y: "112%", filter: "blur(8px)" }}
-                  animate={{ y: 0, filter: "blur(0px)" }}
+                  animate={ready ? { y: 0, filter: "blur(0px)" } : { y: "112%", filter: "blur(8px)" }}
                   transition={{ duration: 0.9, delay: 0.25 + i * 0.16, ease: [0.21, 0.47, 0.32, 0.98] }}
                 >
                   {line}
@@ -99,14 +106,15 @@ export default function Hero() {
         </motion.div>
 
         {/* portrait card — the first photo, first page */}
+        <motion.div className="relative mx-auto w-64 md:col-span-2 md:w-full md:max-w-sm" style={reduce ? undefined : { y: portY }}>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.9, delay: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="relative mx-auto w-64 md:col-span-2 md:w-full md:max-w-sm"
         >
           <motion.div
             onMouseMove={(e) => {
+              if (reduce) return;
               const r = e.currentTarget.getBoundingClientRect();
               px.set((e.clientX - r.left) / r.width);
               py.set((e.clientY - r.top) / r.height);
@@ -133,6 +141,7 @@ export default function Hero() {
             <span className="holo-glow absolute inset-x-0 top-0 h-full" />
             <span className="holo-grid absolute inset-x-4 top-1 h-full" />
           </div>
+        </motion.div>
         </motion.div>
       </div>
 
