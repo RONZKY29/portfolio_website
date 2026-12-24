@@ -2,6 +2,29 @@
 
 Living log per the build spec. Newest first.
 
+## 2026-12-25 — Automation Lab, AI assistant, health monitoring, full career
+
+- Automation Lab section (#lab): run a REAL agent automation inline with
+  streaming execution events + downloadable deliverable; cross-app event bus;
+  scheduled-pipeline history (kind-aware rendering); live project health board.
+- AI portfolio assistant: floating widget grounded ONLY on lib/profile.ts
+  (curated verified facts); live-provider mode with honest badge, deterministic
+  FAQ fallback, "not in my notes" refusals; visitor questions are NEVER logged.
+- Health monitoring: lib/health.ts checks all 7 deployments + GitHub metadata;
+  /api/health (10-min cache) + daily cron snapshot; failures = broken-link
+  detection, surfaced as events.
+- Inquiries now persist with rules-based auto-categorization on every path,
+  rate-limited BEFORE any write; modal copy discloses storage.
+- Full verified career on the timeline, resume PDF (still one page) and
+  assistant KB: 7 roles, 2021–2026 (adds Helios Consulting, Northwind Group,
+  TTEC Digital).
+- 16 adversarial-review fixes: assistant/DataDesk event privacy, Lab foreign-run
+  guard, honest cron checks (no hardcoded passes), ingest-before-Monday-agent,
+  env-derived health origin, live regions + Escape + reduced-motion in new UI,
+  KB internal consistency, kind-aware pipeline rows.
+- Loader 1.8s, theme wipe 0.5s. Screenshot auto-refresh stays a local pipeline
+  (not feasible on serverless) — documented limitation.
+
 ## 2026-12-25 — Automation hub + OpsPilot AI (real agents)
 
 - Central hub inside this Vercel app: shared deterministic world

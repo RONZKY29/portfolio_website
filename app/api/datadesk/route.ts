@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   const cacheKey = "dd:" + q.toLowerCase().replace(/\s+/g, " ");
   const hit = db.cacheGet(cacheKey, 6 * 3600e3);
   if (hit) {
-    await logEvent("datadesk", "question_cached", { q });
+    await logEvent("datadesk", "question_cached", {});
     return ok(req, { ...hit, cached: true });
   }
 
@@ -85,6 +85,6 @@ export async function POST(req: Request) {
   }
   const payload = { mode: `live-${prov.name}`, answer, trace, ms: Date.now() - t0, cached: false };
   db.cacheSet(cacheKey, payload);
-  await logEvent("datadesk", "question_answered", { q, tools: trace.map((t) => t.tool) });
+  await logEvent("datadesk", "question_answered", { tools: trace.map((t) => t.tool) });
   return ok(req, payload);
 }

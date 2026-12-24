@@ -76,7 +76,7 @@ body { transition: background-color .35s ease, color .35s ease; }
 }
 ::view-transition-new(root) {
   clip-path: circle(0px at var(--vt-x, 90%) var(--vt-y, 2rem));
-  animation: vtWipe 0.65s ease-in-out forwards;
+  animation: vtWipe 0.5s ease-in-out forwards;
 }
 @keyframes vtWipe {
   to { clip-path: circle(150% at var(--vt-x, 90%) var(--vt-y, 2rem)); }

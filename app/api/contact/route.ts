@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { db, logEvent } from "@/lib/db";
 
 export const runtime = "nodejs";
 
@@ -36,11 +37,6 @@ export async function POST(req: Request) {
     );
   }
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    return NextResponse.json({ configured: false, error: "Email service not configured yet." }, { status: 503 });
-  }
-
   const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
   const now = Date.now();
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
@@ -52,6 +48,27 @@ export async function POST(req: Request) {
   }
   recent.push(now);
   hits.set(ip, recent);
+
+  // persistent record + rules-based categorization (always, even before email is configured)
+  const txt = `${type} ${brief}`.toLowerCase();
+  const category = /mcp|\bai\b|agent|llm|claude|gpt/.test(txt) ? "ai-systems"
+    : /crm|lead|outreach|sales|hubspot|gohighlevel/.test(txt) ? "crm-automation"
+    : /report|dashboard|analytic|kpi|sheet/.test(txt) ? "reporting"
+    : /assistant|executive|calendar|inbox|sop/.test(txt) ? "executive-support"
+    : "business-automation";
+  try {
+    await db.insert("inquiries", {
+      id: "inq_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      data: { name: String(name).slice(0, 60), email: String(email).slice(0, 120), company: String(company ?? "").slice(0, 80), type, timeline, budget, brief: String(brief).slice(0, 1200) },
+      category,
+    });
+    await logEvent("contact", "inquiry_received", { category, type });
+  } catch {}
+
+  const key = process.env.RESEND_API_KEY;
+  if (!key) {
+    return NextResponse.json({ configured: false, stored: true, category, error: "Email service not configured yet." }, { status: 503 });
+  }
 
   const row = (k: string, v: unknown) =>
     `<tr><td style="padding:6px 14px 6px 0;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:.08em;vertical-align:top">${k}</td><td style="padding:6px 0;color:#171717;font-size:14px">${esc(v)}</td></tr>`;
@@ -87,5 +104,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Could not send right now — email me directly." }, { status: 502 });
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, category });
 }

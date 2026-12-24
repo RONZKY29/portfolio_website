@@ -9,6 +9,8 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import TechEco from "@/components/TechEco";
 import SystemFlow from "@/components/SystemFlow";
+import Lab from "@/components/Lab";
+import Assistant from "@/components/Assistant";
 import StatsStrip from "@/components/StatsStrip";
 import About from "@/components/About";
 import Credentials from "@/components/Credentials";
@@ -31,12 +33,14 @@ export default function Home() {
         <TechEco />
         <Skills />
         <SystemFlow />
+        <Lab />
         <StatsStrip />
         <About />
         <Credentials />
         <Trusted />
         <TechMarquee />
         <Contact />
+        <Assistant />
       </main>
     </SmoothScroll>
   );

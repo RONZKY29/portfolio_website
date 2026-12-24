@@ -21,7 +21,7 @@ export default function Credentials() {
   return (
     <section id="credentials" className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">08 / Credentials & Proof</p>
+        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">09 / Credentials & Proof</p>
         <h2 className="mb-6 text-4xl font-bold text-navy md:text-5xl">
           Verified <span className="serif-accent">work</span> &amp; trust
         </h2>

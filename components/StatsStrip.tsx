@@ -63,7 +63,7 @@ export default function StatsStrip() {
             />
           </span>
           <span className="rounded-full border border-paper2 bg-surface px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
-            06 · Highlights
+            07 · Highlights
           </span>
         </div>
       </Reveal>

@@ -7,36 +7,61 @@ import TextReveal from "./TextReveal";
 
 const TIMELINE = [
   {
-    n: "01", tag: "Data & AI · Flagship Growth", years: "2026",
-    title: "Data & AI Analyst",
-    points: [
-      "Built the multi-channel data backbone: Amazon, Walmart, TikTok Shop, Shopify & Meta pipelines on daily schedules.",
-      "Shipped MCP servers so live business data answers plain-English questions in chat.",
-      "Automated weekly brand reports with WoW deltas, per-product breakdowns and stockout cross-references.",
-    ],
-  },
-  {
-    n: "02", tag: "Web3 · JSIV Investments", years: "2025 — 2026",
-    title: "Web3 Developer",
-    points: [
-      "Integrated RPC nodes and price oracles for live portfolio and market data.",
-      "Built on-chain monitoring and alerting with automated treasury reporting.",
-    ],
-  },
-  {
-    n: "03", tag: "Executive Support · IamGaeyelle", years: "2026",
+    n: "01", tag: "Executive Support · IamGaeyelle Care & Consulting", years: "Oct–Nov 2026",
     title: "Executive Assistant",
     points: [
-      "High-level executive support — while automating the back office out of the job.",
-      "Self-updating trackers, templated workflows, SOPs that survive handover.",
+      "High-level executive support — calendar, inbox, client communications — while quietly automating the back office.",
+      "Self-updating trackers and templated workflows that cut routine admin time; systems the team runs without me.",
+      "The goal of a great assistant is making the role smaller.",
     ],
   },
   {
-    n: "04", tag: "Sales · Global Miranda Miner Group", years: "2021 — 2026",
+    n: "02", tag: "Data & AI · Flagship Growth", years: "Jun–Oct 2026",
+    title: "Data & AI Analyst",
+    points: [
+      "Built the data & automation backbone for an e-commerce growth agency: Amazon, Walmart, TikTok Shop, Shopify & Meta.",
+      "Direct API integrations (no wrapper libraries) pulling daily sales, traffic, ads, inventory and refunds on cloud schedulers.",
+      "Delivered as live dashboards, Google Sheets, Slack reports and AI-queryable (MCP) tools the whole team could use.",
+    ],
+  },
+  {
+    n: "03", tag: "Web3 · JSIV Investments", years: "Jun 2025–Jun 2026",
+    title: "Web3 Developer",
+    points: [
+      "Built and maintained web3 tooling for an investment firm: on-chain data feeds across chains.",
+      "Wallet and transaction monitoring with automated cross-chain reporting.",
+    ],
+  },
+  {
+    n: "04", tag: "Sales · Global Miranda Miner Group", years: "Aug 2021–Jun 2026",
     title: "Executive Sales Specialist",
     points: [
-      "Five years of executive pipelines, follow-up cadences and closing support.",
-      "Learned which parts of a business deserve a human — and which deserve a system.",
+      "Nearly five years owning executive sales pipelines end to end — prospecting, follow-up sequences, closing support.",
+      "Learned which parts of sales deserve a human and which deserve a system — that insight became the career: I build the automations I wished I'd had.",
+    ],
+  },
+  {
+    n: "05", tag: "CRM & Data · Helios Consulting", years: "Jun 2023–Apr 2024",
+    title: "CRM Specialist",
+    points: [
+      "SQL and data analysis over healthcare claims — surfacing trends and discrepancies for accurate processing (US, remote).",
+      "AI-assisted tools and programmatic automation to streamline reporting, data validation and operational efficiency.",
+    ],
+  },
+  {
+    n: "06", tag: "Automation · Northwind Group", years: "Jan 2022–May 2023",
+    title: "Automation Engineer",
+    points: [
+      "Designed full-stack web applications and AI-powered workflow automations with ML and data analytics (US, remote).",
+      "Developed blockchain-based applications and smart contracts for secure, transparent data management.",
+    ],
+  },
+  {
+    n: "07", tag: "CX & Sales · TTEC Digital", years: "Jan 2021–Aug 2022",
+    title: "Automation Specialist",
+    points: [
+      "Supported sales and customer engagement — product information, order processing, service solutions.",
+      "Drove satisfaction and retention through needs-based selling and proactive support.",
     ],
   },
 ];
@@ -91,13 +116,13 @@ function FlipBadge() {
 }
 
 export default function About() {
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(1); // spotlight the Data & AI role by default
   const t = TIMELINE[idx];
   return (
     <section id="about" className="mx-auto max-w-6xl px-6 py-28">
       <div className="grid items-center gap-14 md:grid-cols-5">
         <Reveal className="md:col-span-3">
-          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">07 / About & Career Highlights</p>
+          <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">08 / About & Career Highlights</p>
           <h2 className="mb-6 text-4xl font-bold leading-tight text-navy md:text-5xl">
             <TextReveal>Crafting systems with</TextReveal> <span className="serif-accent">clarity &amp; motion</span>
           </h2>
@@ -130,11 +155,11 @@ export default function About() {
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
             Engineering &amp; Career Highlights
           </p>
-          <span className="font-mono text-[11px] text-muted opacity-60">2021 — 2026</span>
+          <span className="font-mono text-[11px] text-muted opacity-60">7 roles · 2021 — 2026</span>
         </div>
         <div className="relative mb-2">
-          <span aria-hidden className="absolute left-[12%] right-[12%] top-[5px] hidden h-px bg-paper2 sm:block" />
-          <div role="tablist" aria-label="Career timeline" className="relative grid grid-cols-2 gap-y-6 sm:grid-cols-4">
+          <span aria-hidden className="absolute left-[7%] right-[7%] top-[5px] hidden h-px bg-paper2 lg:block" />
+          <div role="tablist" aria-label="Career timeline" className="relative grid grid-cols-2 gap-y-6 sm:grid-cols-4 lg:grid-cols-7">
             {TIMELINE.map((x, i) => (
               <button
                 key={x.n}

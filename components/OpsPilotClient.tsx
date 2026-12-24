@@ -221,7 +221,7 @@ export default function OpsPilotClient() {
                     )}
                   </div>
                 ))}
-                {selected.status === "running" && <div className="animate-pulse rounded-xl border border-white/10 px-3.5 py-2.5 font-mono text-[11.5px] text-white/40">⟳ executing…</div>}
+                {selected.status === "running" && <div className="animate-pulse motion-reduce:animate-none rounded-xl border border-white/10 px-3.5 py-2.5 font-mono text-[11.5px] text-white/40">⟳ executing…</div>}
               </div>
 
               {selected.result && (

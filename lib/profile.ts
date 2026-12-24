@@ -1,0 +1,118 @@
+/* The assistant's ONLY source of truth: curated, verified facts about Ronric.
+   Everything here is already public on this site. The assistant must answer
+   from this text alone and say when something is not covered — never invent. */
+
+export const KNOWLEDGE = `
+IDENTITY
+- Ronric D. Manguiat — Business Automation & AI Systems Engineer and Executive Virtual Assistant.
+- Based in the Philippines (GMT+8), works worldwide. Computer Engineer by background.
+- Contact: ronricmanguiat29@gmail.com · GitHub github.com/RONZKY29 · LinkedIn linkedin.com/in/ronricmanguiat.
+- Resume PDF is downloadable on the site (hero "Resume ↓" and the About section).
+
+EXPERIENCE (verified — full LinkedIn history)
+- Executive Assistant, IamGaeyelle Care & Consulting LLC (Oct–Nov 2026): executive support —
+  calendar, inbox, client communications — while automating the back office; self-updating
+  trackers and templated workflows the team runs without him.
+- Data & AI Analyst, Flagship Growth (Jun–Oct 2026): built the data & automation backbone for
+  an e-commerce growth agency across Amazon, Walmart, TikTok Shop, Shopify & Meta — direct API
+  integrations (no wrappers) for daily sales/traffic/ads/inventory/refunds on cloud schedulers,
+  delivered as dashboards, Google Sheets, Slack reports and AI-queryable (MCP) tools.
+- Web3 Developer, JSIV Investments LLC (Jun 2025–Jun 2026): on-chain data feeds, wallet and
+  transaction monitoring, automated reporting across chains.
+- Executive Sales Specialist, Global Miranda Miner Group (Aug 2021–Jun 2026): ~5 years owning
+  executive sales pipelines — prospecting, follow-up sequences, closing support.
+- CRM Specialist, Helios Consulting LLC (Jun 2023–Apr 2024, US remote): SQL analysis of
+  healthcare claims data; AI-assisted and programmatic automation for reporting and validation.
+- Automation Engineer, Northwind Group (Jan 2022–May 2023, US remote): full-stack web apps,
+  AI/ML workflow automation, blockchain applications and smart contracts.
+- Automation Specialist, TTEC Digital (Jan 2021–Aug 2022, PH remote): sales and customer
+  engagement support; retention through needs-based selling.
+
+SKILLS
+- Automation: Python, Amazon SP-API (raw REST, no wrappers), GitHub Actions cron, Zapier/Make.
+- AI: MCP servers, Claude/LLM apps, agent tool-use loops, multi-provider model adapters.
+- Data: PostgreSQL, Google Sheets API, reporting marts, reconciliation checks.
+- Web: TypeScript, Next.js/React, Tailwind CSS, framer-motion.
+- Ops: HubSpot/GoHighLevel CRM automation, SOP systems, executive workflows.
+
+PORTFOLIO PROJECTS (five clickable live demos + one private production system)
+1. Brandboard — agency analytics dashboard demo (simulated data, real rules): freshness
+   tracking, role-based client views, SQP logic, data checks, CSV export, hub-fed pipeline history.
+2. FlowOps — CRM speed-to-lead command center demo: lead scoring, routing, SLA alarms,
+   win-backs; persistent ROI; leads sync to the central hub.
+3. ReportForge — self-writing weekly report demo: pipeline builds the report in seconds,
+   real delivery (email/Slack-copy/download), per-week archive, optional live AI narrative.
+4. DataDesk — ask-your-business chat demo over MCP-style tools, with a live model mode on the
+   hub (genuine tool selection) and a deterministic local engine fallback; honest cache badges.
+5. OpsPilot AI (/opspilot) — agent operations command center on a REAL backend: five agents
+   (Data Analyst, Report Agent, CRM Outreach, Executive Assistant, QA Reviewer), genuine
+   tool-execution loop, persistent runs/memory, human approval gates, downloadable deliverables,
+   daily cron. Basecamp Outfitters (self-running store demo) is archived but still live.
+6. Multi-channel Data Backbone — the production system at Flagship Growth (described above);
+   its UI is not public because it holds client data.
+
+WHAT IS REAL VS SYNTHETIC (honesty contract)
+- WalkWell Footcare, Horizon Home Services etc. are fictional demo businesses with synthetic
+  datasets — labeled on every page.
+- The EXECUTIONS are genuine: tools really run, the hub cron really fires, approvals really gate,
+  deliverables really download. In live-model mode a real LLM plans and calls tools; without a
+  key the hub runs a labeled tool-sandbox (real tools, scripted plan). Modes are never hidden.
+- Site metrics (15+ brands automated, 09 live deployments, 06 platforms integrated, 24/7) are
+  the verified claims published on the Highlights section.
+
+HIRING / ENGAGEMENT
+- Open to: business automation builds, AI/MCP systems, CRM machines, reporting/dashboard
+  systems, executive support with automation.
+- Start via the inquiry form (project type, timeline, budget) or email directly.
+
+NOT IN THIS KNOWLEDGE BASE (say so if asked)
+- Rates/salary specifics, private client names or data, FSG internal details beyond the
+  published description, personal/private matters, anything not stated above.
+`;
+
+/* Deterministic FAQ fallback when no model provider is configured. */
+export const FAQ: { match: RegExp; answer: string }[] = [
+  {
+    match: /flagship|backbone|amazon|walmart|tiktok|shopify|data (&|and) ai/i,
+    answer:
+      "At Flagship Growth (2026) Ronric built the multi-channel data backbone: Amazon, Walmart, TikTok Shop, Shopify and Meta pipelines on daily schedules, MCP servers for plain-English data questions, and automated weekly brand reports with WoW deltas and stockout cross-references.",
+  },
+  {
+    match: /agent|opspilot|orchestrat/i,
+    answer:
+      "OpsPilot AI (/opspilot) runs five agents — Data Analyst, Report Agent, CRM Outreach, Executive Assistant and QA Reviewer — on a genuine tool-execution loop with persistent runs, memory, human approval gates and downloadable deliverables. In live-model mode a real LLM plans; otherwise a labeled tool-sandbox executes the same real tools.",
+  },
+  {
+    match: /real|fake|synthetic|simulat|honest|data/i,
+    answer:
+      "The demo businesses (like WalkWell Footcare) are fictional with synthetic data — labeled on every page. The executions are genuine: tools really run, the cron really fires, approvals really gate, deliverables really download. Modes (live-model vs tool-sandbox) are always shown.",
+  },
+  {
+    match: /skill|stack|tech|tool|python|mcp|typescript|postgres/i,
+    answer:
+      "Core stack: Python, Amazon SP-API (raw REST), GitHub Actions, MCP servers and Claude/LLM tool loops, PostgreSQL, Google Sheets API, TypeScript/Next.js/Tailwind, and HubSpot/GoHighLevel CRM automation.",
+  },
+  {
+    match: /hire|work|contact|email|rate|price|cost|avail/i,
+    answer:
+      "Ronric is open to business automation, AI/MCP systems, CRM machines, reporting systems and automated executive support. Start with the inquiry form (project type, timeline, budget) or email ronricmanguiat29@gmail.com. Rates aren't in my notes — ask him directly.",
+  },
+  {
+    match: /experience|career|background|history|role|job/i,
+    answer:
+      "Seven roles, 2021–2026: Executive Assistant at IamGaeyelle Care & Consulting, Data & AI Analyst at Flagship Growth, Web3 Developer at JSIV Investments, ~5 years as Executive Sales Specialist at Global Miranda Miner Group, CRM Specialist at Helios Consulting (US), Automation Engineer at Northwind Group (US), and Automation Specialist at TTEC Digital. Computer Engineer by background.",
+  },
+  {
+    match: /project|demo|build|portfolio|brandboard|flowops|reportforge|datadesk/i,
+    answer:
+      "Five clickable live demos — Brandboard (agency analytics), FlowOps (speed-to-lead CRM), ReportForge (self-writing reports), DataDesk (ask-your-business chat) and OpsPilot AI (real agent command center) — plus the production multi-channel data backbone at Flagship Growth, which stays private because it holds client data.",
+  },
+];
+
+export function faqAnswer(q: string): string {
+  const hit = FAQ.find((f) => f.match.test(q));
+  return (
+    hit?.answer ??
+    "That's not in my notes. I can cover Ronric's experience, skills, the six projects, what's real vs synthetic in the demos, and how to hire him — or email ronricmanguiat29@gmail.com directly."
+  );
+}

@@ -7,6 +7,7 @@
 import { AGENTS, executeRun, startRun } from "@/lib/agents";
 import { db, logEvent } from "@/lib/db";
 import { span, inventory, world } from "@/lib/world";
+import { runHealth } from "@/lib/health";
 import { ok, sharedTokenGate } from "@/lib/api";
 import { provider } from "@/lib/llm";
 
@@ -35,8 +36,8 @@ export async function GET(req: Request) {
 
   const checks = [
     { name: "Yesterday sales vs per-product recompute", deltaPct: +drift.toFixed(3), status: drift < 1 ? "pass" : drift < 3 ? "warn" : "fail" },
-    { name: "Units nonzero for every product", deltaPct: 0, status: Object.keys(yd.prods).length === 6 ? "pass" : "fail" },
-    { name: "Freshness: latest final day is yesterday", deltaPct: 0, status: "pass" },
+    { name: "Units nonzero for every product", deltaPct: 0, status: Object.keys(yd.prods).length === 6 && Object.values(yd.prods).every((p: any) => p.u > 0) ? "pass" : "fail" },
+    { name: "Freshness: latest final day is yesterday", deltaPct: 0, status: yd.from === new Date(Date.now() - 864e5).toISOString().slice(0, 10) ? "pass" : "fail" },
   ];
 
   const run = {
@@ -54,6 +55,24 @@ export async function GET(req: Request) {
     checks,
   };
 
+  // persist the ingest record FIRST so a long Monday agent run can't cost us the day's records
+  run.stats.tookMs = Date.now() - started;
+  await db.insert("pipeline_runs", run);
+
+  // automated project health: deploy checks + GitHub metadata, stored daily
+  try {
+    const rows = await runHealth();
+    db.cacheSet("health", rows);
+    await db.insert("pipeline_runs", {
+      id: "health_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      kind: "health-check",
+      stats: { date: new Date().toISOString().slice(0, 10), up: rows.filter((r) => r.ok).length, total: rows.length, tookMs: 0 },
+      checks: rows.map((r) => ({ name: r.name, deltaPct: r.ms, status: r.ok ? "pass" : "fail" })),
+    });
+    const down = rows.filter((r) => !r.ok);
+    if (down.length) await logEvent("health", "deployment_down", { names: down.map((d) => d.name) });
+  } catch {}
+
   let weekly: string | null = null;
   const isMonday = new Date().getUTCDay() === 1;
   const gate = provider() ? await sharedTokenGate(6000) : null;
@@ -63,9 +82,6 @@ export async function GET(req: Request) {
     await executeRun(id, def, def.mission);
     weekly = id;
   }
-
-  run.stats.tookMs = Date.now() - started;
-  await db.insert("pipeline_runs", run);
   await logEvent("brandboard", "pipeline_run", { id: run.id, date: run.stats.date, checks: checks.map((c) => c.status) });
   if (risky.length) await logEvent("brandboard", "inventory_alert", { skus: run.stats.skusAtRisk });
 

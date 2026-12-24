@@ -19,13 +19,13 @@ export default function Loader() {
     ) { setDone(true); return; }
     const t0 = performance.now();
     const tick = (t: number) => {
-      const p = Math.min(100, Math.round(((t - t0) / 2600) * 100));
+      const p = Math.min(100, Math.round(((t - t0) / 1800) * 100));
       setN(p);
       if (p < 100) timers.current.raf = requestAnimationFrame(tick);
       else finish();
     };
     timers.current.raf = requestAnimationFrame(tick);
-    timers.current.word = setInterval(() => setWord((x) => (x + 1) % WORDS.length), 700);
+    timers.current.word = setInterval(() => setWord((x) => (x + 1) % WORDS.length), 550);
     skipRef.current?.focus();
     const trap = (e: KeyboardEvent) => { if (e.key === "Tab") { e.preventDefault(); skipRef.current?.focus(); } };
     document.addEventListener("keydown", trap);

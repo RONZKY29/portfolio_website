@@ -70,7 +70,7 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
       const data = await res.json().catch(() => ({}));
       if (res.status === 503) {
         setStatus("idle");
-        setNote("Send service not configured yet — opened your email app instead.");
+        setNote("Send service not configured yet — your inquiry was saved on my end and your email app opened as a backup.");
         mailtoFallback();
         return;
       }
@@ -195,7 +195,7 @@ export default function ConversationModal({ open, onClose }: { open: boolean; on
                 {status === "sending" ? "⟳ Sending…" : "✈ Send Inquiry"}
               </button>
               <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-white/35"}`}>
-                {note || "Delivers straight to my inbox — or falls back to your email app if the send service is down."}
+                {note || "Delivers to my inbox and is kept as an inquiry record so nothing is lost — your email app is the fallback if the send service is down."}
               </p>
               {status === "error" && (
                 <button onClick={mailtoFallback} className="w-full rounded-full border border-white/20 py-2.5 text-xs text-white/70 transition hover:text-white">

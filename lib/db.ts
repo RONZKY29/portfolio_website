@@ -39,7 +39,7 @@ function pool(): Pool | null {
   return g.__hubPool as Pool;
 }
 
-const TABLES = new Set(["runs", "events", "leads", "reports", "memory", "pipeline_runs", "usage"]);
+const TABLES = new Set(["runs", "events", "leads", "reports", "memory", "pipeline_runs", "usage", "inquiries"]);
 const keyOk = (k: string) => /^[a-z_]+$/.test(k);
 function checkTable(t: string) {
   if (!TABLES.has(t)) throw new Error("bad table: " + t);
@@ -70,6 +70,9 @@ async function ensure(p: Pool) {
         CREATE TABLE IF NOT EXISTS memory (
           agent TEXT, k TEXT, v TEXT, updated TIMESTAMPTZ DEFAULT now(),
           PRIMARY KEY (agent, k));
+        CREATE TABLE IF NOT EXISTS inquiries (
+          id TEXT PRIMARY KEY, data JSONB, category TEXT,
+          created TIMESTAMPTZ DEFAULT now());
         CREATE TABLE IF NOT EXISTS pipeline_runs (
           id TEXT PRIMARY KEY, kind TEXT, stats JSONB, checks JSONB,
           created TIMESTAMPTZ DEFAULT now());
