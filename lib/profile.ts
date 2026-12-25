@@ -61,12 +61,13 @@ WHAT IS REAL VS SYNTHETIC (honesty contract)
   & jobs on schedule) are the verified claims published as the proof band under the Automation Lab.
 
 HIRING / ENGAGEMENT (what working together looks like)
-- Three engagements: (1) Automation Audit — 1 week, fixed fee: a map of where the team's
-  hours go, an ROI-ranked automation list, and a priced build plan for the top item;
+- Three engagements: (1) Automation Audit — free, written, delivered within 2 business days:
+  an ROI-ranked read of the 3 biggest automation opportunities and what I'd build first
+  (60-second brief, no call required);
   (2) Pilot Build — 2–3 weeks, fixed fee: one workflow shipped end to end with weekly live
   demos, docs and runbooks, code in the client's repositories; (3) Automation Partner —
   monthly build-and-run retainer with monitoring and a standing roadmap.
-- Process: send the brief (60-second form) → scoped fixed-price proposal within two business days →
+- Process: send the brief (60-second form) → free written automation audit within two business days, then a scoped fixed-price proposal →
   build in the open with weekly live demos of working software.
 - Guarantees that are simply true: fixed-fee first steps (no retainer before something
   ships), the client owns all code and docs, progress is always shown as running software,
@@ -106,7 +107,12 @@ export const FAQ: { match: RegExp; answer: string }[] = [
   {
     match: /hire|work|contact|email|rate|price|cost|avail|process|start|engage/i,
     answer:
-      "Three ways to start: a 1-week fixed-fee Automation Audit (map of your manual hours + ROI-ranked build list), a 2–3 week Pilot Build (one workflow shipped, weekly live demos, you own the code), or a monthly Automation Partner retainer. Brief in → fixed-price proposal within two business days. Exact prices are quoted per proposal — the audit is the lowest-risk way to get a number. Use the inquiry form or email ronricmanguiat29@gmail.com.",
+      "Three ways to start: a FREE Automation Audit (send the 60-second brief; a written, ROI-ranked read of your biggest automation opportunities within two business days), a 2–3 week fixed-price Pilot Build (one workflow shipped, weekly live demos, you own the code), or a monthly Automation Partner retainer. Build prices are quoted per proposal. Use the inquiry form or email ronricmanguiat29@gmail.com.",
+  },
+  {
+    match: /logo|testimonial|review|reference|social proof|client list|past client/i,
+    answer:
+      "Honest answer: one production engagement to date (Flagship Growth, Jun–Oct 2026, stated plainly on the site), with the rest of the track record built inside agencies and employers. In place of borrowed quotes, everything here is verifiable — public code on GitHub, live systems you can run yourself, and a reference available on request.",
   },
   {
     match: /experience|career|background|history|role|job/i,
@@ -124,12 +130,12 @@ FAQ.unshift(
   {
     match: /weekly (client )?report|automate (my|our) report/i,
     answer:
-      "Yes — that's ReportForge territory: a pipeline pulls the numbers, computes the deltas, writes the narrative and delivers on schedule. Watch it build one in ~15 seconds on the live demo, then run the Report Agent in the Lab — the same file can land in your inbox every Monday 7am.",
+      "Yes — that's ReportForge territory: a pipeline pulls the numbers, computes the deltas, writes the narrative and delivers on schedule. Watch it build one in about eight seconds on the live demo, then run the Report Agent in the Lab — the same file can land in your inbox every Monday 7am.",
   },
   {
     match: /automate first|where (would|do) (you|he) start|e-?com(merce)? (brand|agency)/i,
     answer:
-      "Usually the weekly reporting hour and the lead-response gap — both bleed money quietly. That's exactly what the fixed-fee Automation Audit maps: a week in, you get an ROI-ranked list and a priced plan for the top item. FlowOps and ReportForge on this site are the live versions of those two fixes.",
+      "Usually the weekly reporting hour and the lead-response gap — both bleed money quietly. That's exactly what the free Automation Audit maps: within two business days you get a written, ROI-ranked read and what I'd build first — the scoped proposal that follows puts a fixed price on it. FlowOps and ReportForge on this site are the live versions of those two fixes.",
   }
 );
 

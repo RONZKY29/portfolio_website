@@ -67,7 +67,7 @@ export default function Hero() {
           </motion.p>
           <motion.h1
             variants={item}
-            className="serif mb-5 text-[34px] font-medium leading-[1.14] tracking-tight text-navy sm:text-[42px] md:text-[52px]"
+            className="serif mb-5 text-[38px] font-medium leading-[1.12] tracking-tight text-navy sm:text-[48px] md:text-[58px] lg:text-[66px]"
             style={{ fontStyle: "italic" }}
           >
             {OUTCOMES.map((line, i) => (
@@ -87,7 +87,7 @@ export default function Hero() {
             I design, build and run the automation layer for e-commerce brands and
             agencies — and this page proves it on live systems, not mockups.
           </motion.p>
-          <motion.div variants={item} className="mb-8 flex flex-wrap gap-3">
+          <motion.div variants={item} className="mb-4 flex flex-wrap gap-3">
             <button onClick={openAudit} className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-bg transition hover:opacity-85">
               Get a free automation audit
             </button>
@@ -95,6 +95,13 @@ export default function Hero() {
               Watch it run →
             </a>
           </motion.div>
+          <motion.p variants={item} className="mb-8 font-mono text-[11px] leading-relaxed tracking-[0.08em] text-muted">
+            Written, free, in 2 business days — replies within one.
+            <span className="mx-2 opacity-50">·</span>
+            <a href="#lab" className="underline decoration-paper2 underline-offset-2 transition hover:text-ink">
+              15+ brands automated · 09 live deployments · 06 platforms · agents on schedule ↓
+            </a>
+          </motion.p>
           <motion.div variants={item} className="flex items-center gap-5 font-mono text-[12px] text-muted">
             <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-navy">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/ronricmanguiat" target="_blank" rel="noopener noreferrer" className="hover:text-navy">LinkedIn ↗</a>

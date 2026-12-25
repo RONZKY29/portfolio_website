@@ -70,6 +70,23 @@ export default function Trusted() {
           </div>
         </Reveal>
       </div>
+
+      <div className="mt-16">
+        <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">Field notes — lessons the systems taught me</p>
+        <div className="grid gap-4 md:grid-cols-3">
+          {[
+            ["Lagging data must say so", "Marketplace sales data arrives ~48 hours late. A report that shows zero for a lag day instead of \u201cnot final\u201d erodes trust in every other number it prints.", "from the production backbone"],
+            ["APIs have bad days", "Report endpoints throttle under repeat requests. Unattended pipelines retry after a cool-down and treat a FATAL response as weather, not a crash.", "from the daily pull schedulers"],
+            ["Deliver where ops live", "Teams run on spreadsheets. Upserts, never overwrites \u2014 the report that clobbers a teammate\u2019s notes gets switched off by Friday.", "from the Sheets delivery layer"],
+          ].map(([t, body, src]) => (
+            <div key={t} className="rounded-2xl border border-paper2 bg-surface p-5">
+              <p className="mb-2 text-[13.5px] font-semibold text-ink">{t}</p>
+              <p className="text-[12.5px] leading-relaxed text-muted">{body}</p>
+              <a href="#work" className="mt-3 block font-mono text-[10px] uppercase tracking-wider text-muted underline decoration-paper2 underline-offset-2 transition hover:text-ink">{src} \u2192</a>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

@@ -134,7 +134,8 @@ export default function SystemFlow() {
   }, []);
 
   return (
-    <section id="architecture" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="architecture" className="engine-room py-24">
+      <div className="mx-auto max-w-6xl px-6">
       <Reveal>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">04 / System Architecture</p>
         <h2 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
@@ -149,10 +150,10 @@ export default function SystemFlow() {
 
       {/* flow canvas */}
       <div className="relative mb-4 rounded-3xl border border-paper2 bg-surface/60 p-5 md:p-7">
-        <span className="pointer-events-none absolute left-5 top-2.5 font-mono text-[9px] uppercase tracking-[0.3em] text-muted/70 md:top-3">
+        <span className="pointer-events-none absolute left-5 top-2.5 font-mono text-[9px] uppercase tracking-[0.3em] text-muted md:top-3">
           ⇣ data in
         </span>
-        <span className="pointer-events-none absolute bottom-2.5 right-5 font-mono text-[9px] uppercase tracking-[0.3em] text-muted/70 md:bottom-3">
+        <span className="pointer-events-none absolute bottom-2.5 right-5 font-mono text-[9px] uppercase tracking-[0.3em] text-muted md:bottom-3">
           decisions out ⇢
         </span>
         <div ref={wrapRef} className="relative">
@@ -271,6 +272,7 @@ export default function SystemFlow() {
           </div>
         </motion.div>
       </AnimatePresence>
+      </div>
     </section>
   );
 }

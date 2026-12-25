@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
+import Icon from "./Icon";
 
 function FlipBadge() {
   const [flip, setFlip] = useState(false);
@@ -74,10 +75,10 @@ export default function About() {
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a href="/Ronric-Manguiat-Resume.pdf" download className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-bg transition hover:opacity-85">
-              📄 Download Resume (PDF)
+              <Icon name="doc" size={14} /> Download Resume (PDF)
             </a>
             <span className="rounded-full border border-paper2 bg-surface px-5 py-2.5 font-mono text-xs text-muted">
-              ✉ ronricmanguiat29@gmail.com
+              <Icon name="mail" size={13} /> ronricmanguiat29@gmail.com
             </span>
             <a href="#contact" className="rounded-full border border-paper2 px-5 py-2.5 text-sm text-muted transition hover:text-ink">
               Inquire ↗

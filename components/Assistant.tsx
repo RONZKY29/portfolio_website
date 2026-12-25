@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Icon from "./Icon";
 
 /* Floating portfolio assistant. Grounded on the curated knowledge base via
    /api/assistant; the mode badge tells the truth (live-<provider> or
@@ -71,9 +72,9 @@ export default function Assistant() {
       {open && (
         <div id="assistant-panel" className="flex max-h-[70vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-white/[0.12] bg-[#0D1420] shadow-2xl shadow-black/60">
           <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-            <span aria-hidden className="text-blue-300">✳</span>
+            <span aria-hidden className="text-blue-300"><Icon name="spark" size={12} /></span>
             <b className="text-[13.5px] text-white">Ask about Ronric</b>
-            <span className="ml-auto font-mono text-[9.5px] uppercase tracking-wider text-white/40">
+            <span className="ml-auto font-mono text-[9.5px] uppercase tracking-wider text-white/60">
               {mode ? (mode.startsWith("live") ? `● ${mode}` : "● curated FAQ") : "grounded answers"}
             </span>
             <button onClick={() => setOpen(false)} aria-label="Close assistant" className="ml-1 text-white/40 hover:text-white">✕</button>
@@ -89,7 +90,7 @@ export default function Assistant() {
                 {m.text}
               </div>
             ))}
-            {busy && <div className="animate-pulse motion-reduce:animate-none text-[12px] text-white/40">thinking…</div>}
+            {busy && <div className="animate-pulse motion-reduce:animate-none text-[12px] text-white/60">thinking…</div>}
           </div>
           <div className="flex flex-wrap gap-1.5 px-4 pb-2">
             {CHIPS.map((c) => (
@@ -125,7 +126,7 @@ export default function Assistant() {
         aria-controls="assistant-panel"
         className="flex items-center gap-2 rounded-full border border-white/15 bg-[#0D1420]/95 px-4 py-2.5 text-[13px] font-semibold text-white shadow-xl shadow-black/40 backdrop-blur transition hover:border-blue-300/60"
       >
-        <span aria-hidden className="text-blue-300">✳</span> {open ? "Close" : "Ask about Ronric"}
+        <span aria-hidden className="text-blue-300"><Icon name="spark" size={12} /></span> {open ? "Close" : "Ask about Ronric"}
       </button>
     </div>
   );

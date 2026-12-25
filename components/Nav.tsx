@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
 import Magnetic from "./Magnetic";
 import useLoaderReady from "./useLoaderReady";
+import Icon from "./Icon";
 
 const links = [
   { href: "#home", label: "Home" },
@@ -74,17 +75,17 @@ export default function Nav() {
           aria-label={menu ? "Close section menu" : "Open section menu"}
           className="flex h-7 w-8 items-center justify-center rounded-full text-sm text-muted transition hover:text-navy lg:hidden"
         >
-          {menu ? "✕" : "☰"}
+          <Icon name={menu ? "close" : "menu"} size={15} />
         </button>
         <span className="mx-1 hidden h-4 w-px bg-paper2 lg:block" />
         <ThemeToggle />
         <Magnetic className="ml-1" strength={0.25}>
-          <a
-            href="#contact"
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type: "Automation Audit" } }))}
             className="block rounded-full bg-navy px-4 py-1.5 text-[13px] font-semibold text-bg transition hover:opacity-85"
           >
             Start a project
-          </a>
+          </button>
         </Magnetic>
       </div>
       {menu && (

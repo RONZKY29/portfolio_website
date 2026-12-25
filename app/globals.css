@@ -14,6 +14,28 @@
   .constellation-lit { animation: none; stroke-dasharray: none; }
 }
 
+/* Engine room: live sections render as dark consoles in BOTH themes by
+   re-declaring the dark token set locally — all token-based children follow. */
+html:not(.dark) .engine-room .serif-accent,
+html:not(.dark) #inquiry-panel .serif-accent {
+  background: none;
+  padding: 0;
+}
+
+.engine-room {
+  --bg: 7 11 18;
+  --surface: 13 20 32;
+  --line: 34 49 70;
+  --ink: 233 241 245;
+  --heading: 242 248 250;
+  --muted: 141 162 176;
+  --blue-tint: 20 31 46;
+  --accent: 77 159 255;
+  --accent-glow: 77 159 255;
+  --dots: 185 215 225;
+  background: rgb(var(--bg));
+}
+
 @media print {
   .slide-wrap { opacity: 1 !important; transform: none !important; }
 }

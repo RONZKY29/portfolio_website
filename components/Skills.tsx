@@ -48,9 +48,12 @@ export default function Skills() {
               <TextReveal>How I bring systems to</TextReveal> <span className="serif-accent">life</span>
             </h2>
           </div>
-          <a href="#contact" className="rounded-full border border-paper2 bg-surface px-5 py-2.5 text-sm text-ink transition hover:border-muted">
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type: "Automation Audit" } }))}
+            className="rounded-full border border-paper2 bg-surface px-5 py-2.5 text-sm text-ink transition hover:border-muted"
+          >
             Get a free audit ↗
-          </a>
+          </button>
         </div>
       </Reveal>
 

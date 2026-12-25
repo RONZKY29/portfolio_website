@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icon from "./Icon";
 
 export default function ThemeToggle() {
   const [dark, setDark] = useState(true);
@@ -33,7 +34,7 @@ export default function ThemeToggle() {
       aria-label="Toggle light/dark mode"
       className="flex items-center gap-1.5 rounded-full border border-paper2 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-muted transition hover:text-navy"
     >
-      {dark ? "☾ dark" : "☀ light"}
+      <Icon name={dark ? "moon" : "sun"} size={12} /> {dark ? "dark" : "light"}
     </button>
   );
 }

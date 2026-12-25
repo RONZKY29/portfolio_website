@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
+import SEED from "@/lib/seed.json";
+import Icon from "./Icon";
 
 /* The Automation Lab: the portfolio section where the shared backend is
    VISIBLE — run a real automation and watch its execution events stream,
@@ -27,6 +29,8 @@ export default function Lab() {
   const [run, setRun] = useState<Run | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [seeded, setSeeded] = useState(false);
+  const [healthSeeded, setHealthSeeded] = useState(false);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const refresh = useCallback(async () => {
@@ -46,7 +50,14 @@ export default function Lab() {
 
   useEffect(() => {
     refresh();
-    fetch("/api/health").then((x) => x.json()).then((d) => setHealth(d.rows || [])).catch(() => {});
+    // never show a dead console: if the store has no runs yet, replay the last recorded one
+    fetch("/api/ops/runs").then((x) => x.json()).then((d) => {
+      if (!(d.runs || []).length) { setRun(SEED.runs[0] as unknown as Run); setSeeded(true); }
+    }).catch(() => { setRun(SEED.runs[0] as unknown as Run); setSeeded(true); });
+    fetch("/api/health").then((x) => x.json()).then((d) => {
+      if ((d.rows || []).length) setHealth(d.rows);
+      else { setHealth(SEED.health.rows as any[]); setHealthSeeded(true); }
+    }).catch(() => { setHealth(SEED.health.rows as any[]); setHealthSeeded(true); });
     const t = setInterval(refresh, 15000);
     return () => { clearInterval(t); if (pollRef.current) clearInterval(pollRef.current); };
   }, [refresh]);
@@ -55,6 +66,7 @@ export default function Lab() {
     setBusy(true);
     setErr("");
     setRun(null);
+    setSeeded(false);
     if (pollRef.current) clearInterval(pollRef.current);
     // never adopt a stranger's run: snapshot what was already running, match the agent, stop once settled
     let settled = false;
@@ -98,7 +110,8 @@ export default function Lab() {
   };
 
   return (
-    <section id="lab" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="lab" className="engine-room py-24">
+      <div className="mx-auto max-w-6xl px-6">
       <Reveal>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">05 / Automation Lab</p>
         <h2 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
@@ -111,7 +124,7 @@ export default function Lab() {
         </p>
         <div className="mb-10 flex flex-wrap gap-2">
           <span className={`${mono} rounded-full border px-3 py-1.5 ${status ? (status.live ? "border-navy text-navy" : "border-paper2 text-muted") : "border-paper2 text-muted"}`}>
-            {status ? (status.live ? `● live model · ${status.provider}` : "● demo plan mode — real tools, scripted plan") : "● hub unreachable"}
+            {status ? (status.live ? `● live model · ${status.provider}` : "● demo plan mode — real tools, scripted plan") : "● hub waking — showing last recorded state"}
           </span>
           <span className={`${mono} rounded-full border border-paper2 px-3 py-1.5 text-muted`}>
             {status?.durable ? "history: durable" : "history: resets between deploys"}
@@ -126,7 +139,7 @@ export default function Lab() {
         {/* run an automation */}
         <Reveal>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
-            <p className={`${mono} mb-4 text-muted`}>▶ Run an automation — genuine execution</p>
+            <p className={`${mono} mb-4 text-muted`}><Icon name="play" size={11} /> Run an automation — genuine execution</p>
             <div className="mb-4 flex flex-wrap gap-2">
               <select value={agent} onChange={(e) => setAgent(e.target.value)} aria-label="Pick an agent"
                 className="flex-1 rounded-xl border border-paper2 bg-bg px-3.5 py-2.5 text-[13px] text-ink outline-none">
@@ -135,13 +148,18 @@ export default function Lab() {
               <button onClick={launch} disabled={busy}
                 className="relative rounded-full bg-navy px-6 py-2.5 text-[13.5px] font-semibold text-bg transition hover:opacity-85 disabled:opacity-40">
                 {busy && <span aria-hidden className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 animate-ping rounded-full bg-accent motion-reduce:animate-none" />}
-                {busy ? "⟳ executing…" : "▶ Run"}
+                {busy ? <><Icon name="refresh" size={12} className="animate-spin motion-reduce:animate-none" /> executing…</> : <><Icon name="play" size={12} /> Run</>}
               </button>
             </div>
             <p className="mb-3 text-[12.5px] leading-relaxed text-ink/70">
               {RUNNABLE.find((r) => r.id === agent)?.outcome}
             </p>
             {err && <p role="alert" className="mb-3 rounded-xl border border-bad/30 bg-bad/10 px-3.5 py-2 text-[12px] text-bad">{err}</p>}
+            {seeded && run && (
+              <p className="mb-2 rounded-lg border border-paper2 bg-bg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+                <Icon name="refresh" size={10} /> recorded earlier on this hub · {new Date(run.created).toLocaleString()} — press Run for a live one
+              </p>
+            )}
             <div role="log" aria-live="polite" aria-label="Agent run log" tabIndex={0} className="max-h-64 space-y-1.5 overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               {!run && !busy && (
                 <p className="py-8 text-center text-[12.5px] text-muted">
@@ -167,7 +185,20 @@ export default function Lab() {
                 <span className={`${mono} rounded-full border border-paper2 px-2.5 py-1 text-muted`}>{modeLabel(run.mode)}</span>
                 <span className={`${mono} text-muted`}>{run.status}</span>
                 <button onClick={download} className="ml-auto rounded-full border border-paper2 px-4 py-1.5 text-[12px] text-ink transition hover:border-muted">
-                  ⬇ deliverable (.md)
+                  <Icon name="download" size={12} /> deliverable (.md)
+                </button>
+              </div>
+            )}
+            {run?.result && !busy && !seeded && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-accent/40 bg-accent/5 px-4 py-3">
+                <p className="text-[12.5px] leading-snug text-ink/85">
+                  That ran in seconds on synthetic data. The free audit maps what it would run on in your business.
+                </p>
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type: "Automation Audit" } }))}
+                  className="rounded-full bg-navy px-4 py-1.5 text-[12.5px] font-semibold text-bg transition hover:opacity-85"
+                >
+                  Get the free audit →
                 </button>
               </div>
             )}
@@ -177,12 +208,12 @@ export default function Lab() {
         {/* event bus */}
         <Reveal delay={0.1}>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
-            <p className={`${mono} mb-4 text-muted`}>⇄ Cross-app event bus — live records</p>
+            <p className={`${mono} mb-4 text-muted`}><Icon name="zap" size={11} /> Cross-app event bus — live records</p>
             <div className="max-h-72 space-y-1.5 overflow-y-auto">
               {events.length === 0 && (
                 <p className="py-8 text-center text-[12.5px] text-muted">
                   Events from FlowOps, DataDesk, ReportForge, Brandboard and the cron land here
-                  {status?.durable ? "." : " (ephemeral store — fills as the apps are used)."}
+                  {status?.durable ? "." : ` — last verified ${new Date(SEED.capturedAt).toLocaleDateString()}; the ephemeral store fills as the apps are used.`}
                 </p>
               )}
               {events.slice(0, 10).map((e: any, i: number) => (
@@ -198,7 +229,7 @@ export default function Lab() {
         {/* scheduled pipeline */}
         <Reveal>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
-            <p className={`${mono} mb-4 text-muted`}>⏰ Scheduled pipeline — daily cron, real runs · synthetic demo data</p>
+            <p className={`${mono} mb-4 text-muted`}><Icon name="clock" size={11} /> Scheduled pipeline — daily cron, real runs · synthetic demo data</p>
             <div className="max-h-56 space-y-1.5 overflow-y-auto">
               {pipe.length === 0 && (
                 <p className="py-6 text-center text-[12.5px] text-muted">
@@ -221,9 +252,14 @@ export default function Lab() {
         {/* project health */}
         <Reveal delay={0.1}>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
-            <p className={`${mono} mb-4 text-muted`}>⛉ Project health — deploys, repos, broken-link watch</p>
+            <p className={`${mono} mb-4 text-muted`}><Icon name="shield" size={11} /> Project health — deploys, repos, broken-link watch</p>
             <div className="max-h-56 space-y-1.5 overflow-y-auto">
-              {health.length === 0 && <p className="py-6 text-center text-[12.5px] text-muted">checking deployments…</p>}
+              {healthSeeded && health.length > 0 && (
+                <p className="mb-2 rounded-lg border border-paper2 bg-bg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+                  <Icon name="refresh" size={10} /> last full pass {new Date(SEED.health.ts).toLocaleString()} — live checks resume when the hub wakes
+                </p>
+              )}
+              {health.length === 0 && <p className="py-6 text-center text-[12.5px] text-muted">waking the checker — last full pass {new Date(SEED.capturedAt).toLocaleDateString()}</p>}
               {health.map((h: any) => (
                 <a key={h.name} href={h.url} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2.5 rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] text-muted transition hover:border-muted">
@@ -242,6 +278,7 @@ export default function Lab() {
         records and health checks on this board are genuine. Public demo is rate-limited.{" "}
         <a href="https://github.com/RONZKY29/portfolio_website/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" className="text-ink/70 underline decoration-paper2 underline-offset-2 hover:text-ink">Read the full architecture →</a>
       </p>
+      </div>
     </section>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import useModalA11y from "./useModalA11y";
 import { AnimatePresence, motion } from "framer-motion";
 import Portal from "./Portal";
+import Icon from "./Icon";
 
 const TYPES = ["Automation Audit", "Business Automation", "AI / MCP Build", "CRM System", "Dashboard & Reporting", "Executive Support"];
 const TIMELINES = ["ASAP", "1–2 Months", "This Quarter", "Exploring"];
@@ -17,7 +18,7 @@ function Confetti() {
     dur: 1.1 + ((i * 13) % 7) / 10,
   })), []);
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden" aria-hidden>
       <style>{`@keyframes confettiFall { 0% { transform: translateY(-10%) rotate(0); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(620%) rotate(260deg); opacity: 0; } }`}</style>
       {bits.map((b, i) => (
         <span
@@ -41,7 +42,10 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
   const [company, setCompany] = useState("");
   const [type, setType] = useState(TYPES[0]);
   useEffect(() => {
-    if (open && presetType && TYPES.includes(presetType)) setType(presetType);
+    if (open) {
+      setStatus((st) => (st === "sent" ? "idle" : st)); // a fresh open gets a fresh form
+      if (presetType && TYPES.includes(presetType)) setType(presetType);
+    }
   }, [open, presetType]);
   const [timeline, setTimeline] = useState(TIMELINES[1]);
   const [budget, setBudget] = useState(BUDGETS[4]);
@@ -110,23 +114,23 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
             id="inquiry-panel"
             className="relative grid max-h-[88vh] w-full max-w-3xl gap-8 overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#0D1420] p-8 shadow-2xl shadow-black/60 md:grid-cols-5"
           >
-            <Confetti />
-            <button onClick={onClose} data-autofocus aria-label="Close inquiry form" className="absolute right-4 top-3 font-mono text-sm text-white/40 hover:text-white">✕</button>
+            {status === "sent" && <Confetti />}
+            <button onClick={onClose} data-autofocus aria-label="Close inquiry form" className="absolute right-4 top-3 font-mono text-sm text-white/40 hover:text-white"><Icon name="close" size={13} /></button>
 
             <div className="relative md:col-span-2">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">Direct inquiry</p>
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.3em] text-white/60">Direct inquiry</p>
               <h3 className="mb-4 text-3xl font-bold text-white">
                 Start a <span className="serif-accent font-medium">conversation</span>.
               </h3>
               <p className="text-[13px] leading-relaxed text-white/50">
                 Share your project goals or system needs. Inquiries deliver straight to
                 <span className="text-white/80"> ronricmanguiat29@gmail.com</span> —
-                replies within 24 hours, UTC+8.
+                replies within one business day, GMT+8.
               </p>
               <div className="mt-6 space-y-2 font-mono text-[11px] text-white/45">
                 <p>✉ ronricmanguiat29@gmail.com</p>
                 <p>📍 Philippines · GMT+8</p>
-                <p>⏱ Replies within 24 hours</p>
+                <p>⏱ Replies within one business day</p>
               </div>
             </div>
 
@@ -135,7 +139,7 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                 <span className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-300/40 bg-emerald-400/10 text-2xl text-emerald-300">✓</span>
                 <h4 className="text-xl font-semibold text-white">Inquiry sent</h4>
                 <p className="max-w-xs text-[13px] leading-relaxed text-white/50">
-                  Delivered to ronricmanguiat29@gmail.com — expect a reply within 24 hours (GMT+8).
+                  Delivered to ronricmanguiat29@gmail.com — expect a reply within one business day (GMT+8).
                 </p>
                 <button onClick={onClose} className="mt-2 rounded-full border border-white/20 px-6 py-2 text-sm text-white/70 transition hover:text-white">
                   Close
@@ -189,7 +193,7 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
               <div>
                 <div className="mb-2 flex items-center justify-between">
                   <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Project brief / message *</p>
-                  <span className="font-mono text-[10px] text-white/30">{brief.length} / 1000</span>
+                  <span className="font-mono text-[10px] text-white/50">{brief.length} / 1000</span>
                 </div>
                 <textarea value={brief} onChange={(e) => setBrief(e.target.value.slice(0, 1000))} rows={4} aria-label="Project brief or message (required)" required
                   placeholder="Share what you are building, key workflows, or what eats your team's hours…"
@@ -199,8 +203,8 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                 className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35">
                 {status === "sending" ? "⟳ Sending…" : "✈ Send Inquiry"}
               </button>
-              <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-white/35"}`}>
-                {note || "Delivers straight to my inbox — if sending fails, your email app opens pre-filled as the fallback."}
+              <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-white/55"}`}>
+                {note || "Delivers straight to my inbox — replies within one business day. If sending fails, your email app opens pre-filled as the fallback."}
               </p>
               {status === "error" && (
                 <button onClick={mailtoFallback} className="w-full rounded-full border border-white/20 py-2.5 text-xs text-white/70 transition hover:text-white">

@@ -14,14 +14,14 @@ const openInquiry = (type: string) => {
 const PLANS = [
   {
     name: "Automation Audit",
-    tag: "Start here",
-    duration: "1 week · fixed fee",
+    tag: "Start here · Free",
+    duration: "Free · written, 2 business days",
     type: "Automation Audit",
     featured: true,
     points: [
-      "A map of where your team's hours actually go — tools, handoffs, copy-paste",
-      "An ROI-ranked list of what to automate first, second, third",
-      "A concrete build plan for the top item, priced and scoped",
+      "Send the 60-second brief below — no call required",
+      "A written read of your 3 biggest automation opportunities, ROI-ranked",
+      "What I'd build first, why, and what it would take",
     ],
   },
   {
@@ -31,9 +31,9 @@ const PLANS = [
     type: "Business Automation",
     featured: false,
     points: [
+      "Starts with a deep-dive: your systems mapped, the build scoped and priced",
       "One workflow shipped end to end — like the live builds on this page",
-      "Weekly live demos: you watch it run, like the Lab above",
-      "Docs + runbook, code delivered in your repositories",
+      "Weekly live demos, docs + runbook, code delivered in your repositories",
     ],
   },
   {
@@ -64,12 +64,13 @@ const SAFE = [
 ];
 
 const FAQ = [
-  ["How do we start?", "With the fixed-fee Automation Audit: one week, a map of your manual hours, and an ROI-ranked build list. If nothing's worth automating, the audit says so."],
-  ["What does it cost?", "Audits and pilots are a fixed price quoted in your proposal within two business days of the brief; the Partner engagement is a flat monthly retainer — no hourly meters, no surprises. The audit is the lowest-risk way to get a number."],
+  ["How do we start?", "With the free Automation Audit: send the 60-second brief, and within two business days you get a written read of your biggest automation opportunities, ROI-ranked. If nothing's worth automating, the audit says so."],
+  ["What does it cost?", "The audit is free. Pilots are a fixed price quoted in your proposal within two business days; the Partner engagement is a flat monthly retainer — no hourly meters, no surprises."],
   ["Who owns the code?", "You do. Everything ships to your repositories with documentation and runbooks — no lock-in, no black boxes."],
   ["How does remote + timezone work?", "I'm in the Philippines (GMT+8) and work worldwide — async by default, with scheduled overlap for demos and decisions. Everything important lands in writing."],
   ["What happens after handover?", "Docs and runbooks mean your team can run it. If you'd rather not, the Partner engagement keeps me building and maintaining it."],
   ["How small can we start?", "One workflow. The Pilot exists precisely so you can risk two weeks, not a quarter."],
+  ["Why no client logos or testimonials?", "Straight answer: one production engagement to date (stated plainly below), with the rest of the track record built inside agencies and employers. In place of borrowed quotes, everything here is verifiable — public code on GitHub, live systems you can run yourself, and a reference available on request."],
 ];
 
 export default function Offer() {
@@ -81,8 +82,8 @@ export default function Offer() {
           Three ways to <span className="serif-accent">start</span>
         </h2>
         <p className="mb-12 max-w-2xl text-[15.5px] leading-relaxed text-ink/80">
-          Everything above runs live — here&apos;s how it becomes yours. Fixed prices, quoted
-          in your proposal within two business days; the audit is the lowest-risk first step.
+          Everything above runs live — here&apos;s how it becomes yours. The audit is free
+          and written; builds are fixed prices quoted in your proposal within two business days.
         </p>
       </Reveal>
 
@@ -107,7 +108,7 @@ export default function Offer() {
                 onClick={() => openInquiry(p.type)}
                 className={`mt-auto rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition ${p.featured ? "bg-navy text-bg hover:opacity-85" : "border border-paper2 text-ink hover:border-muted"}`}
               >
-                {p.featured ? "Get the audit →" : "Start here →"}
+                {p.featured ? "Get the free audit →" : "Start the conversation →"}
               </button>
             </div>
           </Reveal>

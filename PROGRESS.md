@@ -205,3 +205,26 @@ The "museum, not a store" verdict answered end to end, plus Ron's ask for slide-
   removed on finish). Entrance choreography (nav drop, headline reveals, portrait rise) now
   gates on a loader-done signal so first-time visitors actually SEE it — it used to finish
   behind the curtain. Already-live from earlier: SystemFlow data particles, circular theme wipe.
+
+## 2026-12-25 — Beat-Flagship wave: conversion core, engine rooms, verifiability (15 verify findings fixed)
+Three-lens panel (CEO buyer, designer, CRO) compared the live site against flagshipgrowth.com.
+Verdict: they win on borrowed trust; we win on verifiable execution — if the proof lands fast
+and never looks dead. Built:
+- **Offer ladder, coherent**: the Automation Audit is FREE (written, 2 business days, no call);
+  Pilot starts with the paid deep-dive; Partner monthly. Same words in hero, cards, FAQ, modal
+  and assistant KB. Reply promise: one business day, everywhere.
+- **Never-dead proof**: lib/seed.json holds four GENUINE runs recorded on the live hub + the
+  health snapshot; the Lab replays them labeled "recorded earlier on this hub" when the store
+  is cold (it always is without Neon — per-instance memory), swaps to live on action. Seeded
+  health rows get a "last full pass" label.
+- **Conversion mechanics**: hero proof strip + reply promise, post-run CTA bridge in the Lab,
+  nav/Skills CTAs open the inquiry modal from anywhere (portaled), stat-led case cards
+  (5→1, <50s, ~8s, 0 SQL, 05) — every number demo-measured; FlowOps sim tightened to 20–50s
+  and ReportForge copy aligned to ~8s IN THE DEMOS so claims and demos agree.
+- **Design authority**: engine-room token override — Lab + SystemFlow render as full-bleed dark
+  consoles in BOTH themes; Icon.tsx (15 stroke icons) replaces every OS emoji; bigger hero type.
+- **Verifiability rail**: RepoProof pulls live last-push dates from the GitHub API; field notes
+  (3 real operational lessons) in Trusted; "Why no client logos?" owned in FAQ + assistant.
+- Verify pass: 12 honesty/a11y + 3 runtime findings fixed (KB sold the retired paid audit;
+  24h vs business-day promise clash; fabricated brandboard roles; confetti fired on open;
+  stuck success modal; highlighter leak into dark bands; 6 contrast failures to AA).

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Portal from "./Portal";
+import Icon from "./Icon";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 import useModalA11y from "./useModalA11y";
@@ -21,6 +22,8 @@ type Study = {
   solution: string;
   screens: string[];
   img: string;
+  stat?: string;
+  statLabel?: string;
   hook: string;
   repo?: string;
 };
@@ -32,7 +35,7 @@ const STUDIES: Study[] = [
     hook: "Five channels in. One truth out.",
     desc: "Direct marketplace & ads API integrations — Amazon, Walmart, TikTok Shop, Shopify, Meta — pulling daily sales, inventory and refunds into dashboards, Sheets and AI tools.",
     tech: ["Python", "SP-API", "GitHub Actions", "MCP", "Google Sheets"],
-    href: "https://insights.flagshipgrowth.com", img: "backbone",
+    href: "https://insights.flagshipgrowth.com", img: "backbone", stat: "5→1", statLabel: "channels into one truth",
     grad: "from-blue-700 to-indigo-900", badge: "In production · client work",
     challenge: "Multiple brands across five channels, each with its own lagging, throttled, restating API.",
     solution: "Direct integrations (no wrappers) on scheduled runners with retries, re-pull windows and alerting — clean datasets landing in dashboards, Sheets and AI tools daily.",
@@ -44,7 +47,7 @@ const STUDIES: Study[] = [
     hook: "Every channel. One clear view.", repo: "https://github.com/RONZKY29/brandboard",
     desc: "A complete Amazon brand dashboard with freshness rules, role-based client views, SQP branded-search logic, settlements and agent health — the agency back office, automated.",
     tech: ["SP-API", "Ads API", "Role-based views", "SQP", "Settlements"],
-    href: "https://ronzky29.github.io/brandboard/", img: "brandboard",
+    href: "https://ronzky29.github.io/brandboard/", img: "brandboard", stat: "03", statLabel: "views: owner · manager · client",
     grad: "from-indigo-600 to-violet-800", badge: "Live replica ↗",
     challenge: "Agencies juggle five dashboards per brand, numbers restate for 48 hours, and clients see internal chaos.",
     solution: "One dashboard with freshness rules (no partial days, not-final flags), role-based client views, SQP branded-search logic and settlement reconciliation.",
@@ -56,22 +59,22 @@ const STUDIES: Study[] = [
     hook: "The robot answers in 40 seconds.", repo: "https://github.com/RONZKY29/flowops",
     desc: "Leads scored, routed and texted in under a minute; SLA breach alarms re-route to the next rep; win-back sequences rescue the 40% that go quiet — with revenue protected counted live.",
     tech: ["Lead scoring", "Round-robin routing", "SLA engine", "Win-back"],
-    href: "https://ronzky29.github.io/flowops/", img: "flowops",
+    href: "https://ronzky29.github.io/flowops/", img: "flowops", stat: "<50s", statLabel: "first SMS on a new lead · simulated live",
     grad: "from-orange-600 to-red-800", badge: "Live replica ↗",
     challenge: "78% of customers buy from whoever answers first — the average business takes 47 minutes.",
-    solution: "Leads scored on arrival, routed round-robin (hot → senior), first SMS in ~40 seconds, SLA breach re-routing and automated win-backs, with revenue protected counted live.",
-    screens: ["Speed-to-lead · live inbox & SLA stats", "Routing — who gets it · pipeline", "Automation log · first touch in 53s"],
+    solution: "Leads scored on arrival, routed round-robin (hot → senior), first SMS in 20–50 seconds, SLA breach re-routing and automated win-backs, with revenue protected counted live.",
+    screens: ["Speed-to-lead · live inbox & SLA stats", "Routing — who gets it · pipeline", "Automation log · every first touch inside a minute"],
   },
   {
     n: "04", meta: "Automation Engineer · Reporting · 2026",
     title: "ReportForge",
     hook: "Nobody wrote this report. It wrote itself.", repo: "https://github.com/RONZKY29/reportforge",
-    desc: "Watch a Monday-morning brand report write itself in about fifteen seconds — pulls, WoW deltas, narrative and insights assembled by pipeline, then emailed, Slacked or downloaded.",
+    desc: "Watch a Monday-morning brand report write itself in about eight seconds — pulls, WoW deltas, narrative and insights assembled by pipeline, then emailed, Slacked or downloaded.",
     tech: ["Self-writing reports", "WoW deltas", "Slack/Email delivery"],
-    href: "https://ronzky29.github.io/reportforge/", img: "reportforge",
+    href: "https://ronzky29.github.io/reportforge/", img: "reportforge", stat: "~8s", statLabel: "Monday report, written · measured",
     grad: "from-emerald-600 to-teal-800", badge: "Live replica ↗",
     challenge: "An analyst loses half a day every week assembling the same report by hand.",
-    solution: "A pipeline pulls the data, computes WoW deltas, writes the narrative and insights, and delivers by email or Slack — about fifteen seconds instead of 3.5 hours.",
+    solution: "A pipeline pulls the data, computes WoW deltas, writes the narrative and insights, and delivers by email or Slack — about eight seconds instead of 3.5 hours.",
     screens: ["The engine · pipeline ready", "Generating · steps ticking live", "The report · written & delivered"],
   },
   {
@@ -80,7 +83,7 @@ const STUDIES: Study[] = [
     hook: "No dashboard. No SQL. Just ask.", repo: "https://github.com/RONZKY29/datadesk",
     desc: "Ask your business anything in plain English and watch the MCP tool calls answer from live data — with a smart cache that makes repeat questions instant and free.",
     tech: ["MCP server", "AI tool calls", "Smart caching"],
-    href: "https://ronzky29.github.io/datadesk/", img: "datadesk",
+    href: "https://ronzky29.github.io/datadesk/", img: "datadesk", stat: "0 SQL", statLabel: "plain-English answers, tools visible",
     grad: "from-violet-600 to-purple-900", badge: "Live replica ↗",
     challenge: "Answering 'how did we do last week?' means opening three dashboards and exporting a CSV.",
     solution: "An MCP server exposes live business data as AI-callable tools — ask in plain English, watch the tool calls run, and repeat questions hit a smart cache for free.",
@@ -92,7 +95,7 @@ const STUDIES: Study[] = [
     hook: "Real agents. Real approvals. Real deliverables.", repo: "https://github.com/RONZKY29/portfolio_website",
     desc: "An agent operations command center: specialized agents genuinely plan, call tools, persist memory and queue outreach behind human approval gates — every step logged, every deliverable downloadable.",
     tech: ["Claude tool-use loop", "Approval gates", "Agent memory", "Vercel Cron", "Shared data layer"],
-    href: "/opspilot", img: "opspilot",
+    href: "/opspilot", img: "opspilot", stat: "05", statLabel: "real agents on one console",
     grad: "from-violet-700 to-fuchsia-900", badge: "Live · real agents ↗",
     challenge: "AI demos usually fake the interesting part — the plan, the tool calls, the state. Operators need agents whose every execution is real, inspectable and gated.",
     solution: "A real tool-execution loop (model-planned when a key is present, scripted-plan sandbox otherwise — always labeled), persistent run history and memory, approval checkpoints for outreach, a daily cron doing scheduled work, and a cross-app event bus.",
@@ -134,22 +137,22 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         id="case-panel"
         className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#0D1420] p-8 shadow-2xl shadow-black/60"
       >
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/40">{s.n} · {s.meta}</p>
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/60">{s.n} · {s.meta}</p>
         <h3 className="serif mb-1 mt-2 text-4xl italic text-white">{s.title}</h3>
         <p className="mb-5 text-[13px] text-white/50">{s.desc}</p>
         <div className="mb-6 flex flex-wrap gap-2">
           <a href={s.href} target="_blank" rel="noopener noreferrer"
             className="rounded-full bg-white px-4 py-1.5 text-[12.5px] font-semibold text-black transition hover:opacity-85">
-            {s.repo ? "⧉ Open Live Build ↗" : "⧉ Production site — client login ↗"}
+            <Icon name="external" size={12} /> {s.repo ? "Open Live Build" : "Production site — client login"}
           </a>
           {s.repo && (
             <a href={s.repo} target="_blank" rel="noopener noreferrer"
               className="rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/70 transition hover:border-white/40 hover:text-white">
-              ⌥ View source ↗
+              <Icon name="external" size={11} /> View source
             </a>
           )}
           <span className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-[11px] text-white/50">{s.badge}</span>
-          <button onClick={onClose} data-autofocus aria-label="Close case study" className="ml-auto rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/60 hover:text-white">✕ Close</button>
+          <button onClick={onClose} data-autofocus aria-label="Close case study" className="ml-auto rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/60 hover:text-white"><Icon name="close" size={11} /> Close</button>
         </div>
 
         {/* screens carousel — real captures */}
@@ -186,11 +189,11 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
 
         <div className="mt-7 grid gap-6 md:grid-cols-2">
           <div>
-            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/40">The challenge</p>
+            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/60">The challenge</p>
             <p className="text-[13.5px] leading-relaxed text-white/70">{s.challenge}</p>
           </div>
           <div>
-            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/40">The solution</p>
+            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/60">The solution</p>
             <p className="text-[13.5px] leading-relaxed text-white/70">{s.solution}</p>
           </div>
         </div>
@@ -211,7 +214,7 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         <div id="case-light" className="fixed inset-0 z-[220] flex items-center justify-center bg-black/95 p-4" onClick={(e) => { e.stopPropagation(); setFull(false); }} role="dialog" aria-modal="true" aria-label={`${s.title} — full screen image`}>
           <Image src={`/screens/${s.img}-${slide + 1}.jpg`} alt={`${s.title} — ${s.screens[slide]}`} fill sizes="100vw" quality={92} className="object-contain p-6" />
           <button aria-label="Close full image" data-autofocus onClick={() => setFull(false)}
-            className="absolute right-5 top-4 z-10 rounded-full border border-white/30 bg-black/50 px-3.5 py-1.5 text-sm text-white">✕</button>
+            className="absolute right-5 top-4 z-10 rounded-full border border-white/30 bg-black/50 px-3.5 py-1.5 text-sm text-white"><Icon name="close" size={13} /></button>
         </div>
       )}
     </motion.div>
@@ -255,12 +258,18 @@ export default function Projects() {
                 <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
                   {s.n} · {s.meta.split("·")[1]?.trim()}
                 </span>
+                {s.stat && (
+                  <span className="absolute bottom-3 left-4">
+                    <span className="block font-mono text-[30px] font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">{s.stat}</span>
+                    <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.15em] text-white/80">{s.statLabel}</span>
+                  </span>
+                )}
                 <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">
                   {s.badge}
                 </span>
                 <span className="absolute inset-0 hidden items-center justify-center bg-black/35 opacity-0 transition group-hover:flex group-hover:opacity-100">
                   <span className="rounded-full border border-white/60 px-5 py-2 font-mono text-[11px] uppercase tracking-widest text-white">
-                    ⌕ Inspect case study{s.repo ? " & code" : ""}
+                    <Icon name="search" size={11} /> Inspect case study{s.repo ? " & code" : ""}
                   </span>
                 </span>
               </div>
@@ -268,7 +277,7 @@ export default function Projects() {
                 <h3 className="serif mb-1 text-2xl text-navy" style={{ fontStyle: "italic" }}>{s.title}</h3>
                 <p className="mb-2.5 text-[15px] font-semibold leading-snug text-ink">{s.hook}</p>
                 <p className="mb-4 text-[14px] leading-relaxed text-muted">{s.desc}</p>
-                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.15em] text-muted/80">{s.meta}</p>
+                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.15em] text-muted">{s.meta}</p>
                 <p className="font-mono text-[11px] text-muted">
                   {s.tech.join("  ·  ")}
                 </p>

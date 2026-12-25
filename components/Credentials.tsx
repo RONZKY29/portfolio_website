@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
+import RepoProof from "./RepoProof";
 
 const CATS = ["All", "Data & Pipelines", "AI & MCP", "CRM & Ops"] as const;
 
@@ -62,6 +63,7 @@ export default function Credentials() {
           </motion.div>
         ))}
       </div>
+      <RepoProof />
     </section>
   );
 }
