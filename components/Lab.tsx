@@ -140,7 +140,8 @@ export default function Lab() {
         </p>
       </Reveal>
 
-      <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="grid items-start gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+        <div className="flex min-w-0 flex-col gap-6">
         {/* run an automation */}
         <Reveal>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
@@ -209,28 +210,6 @@ export default function Lab() {
             )}
           </div>
         </Reveal>
-
-        {/* event bus */}
-        <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-paper2 bg-surface p-6">
-            <p className={`${mono} mb-4 text-muted`}><Icon name="zap" size={11} /> Cross-app event bus — live records</p>
-            <div className="max-h-72 space-y-1.5 overflow-y-auto">
-              {events.length === 0 && (
-                <p className="py-8 text-center text-[12.5px] text-muted">
-                  Events from FlowOps, DataDesk, ReportForge, Brandboard and the cron land here
-                  {status?.durable ? "." : ` — last verified ${new Date(SEED.capturedAt).toLocaleDateString()}; the ephemeral store fills as the apps are used.`}
-                </p>
-              )}
-              {events.slice(0, 10).map((e: any, i: number) => (
-                <div key={i} className="flex items-center gap-2 rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] text-muted">
-                  <span className="text-navy">{e.app}</span> · {e.type}
-                  <span className="ml-auto opacity-60">{new Date(e.created).toLocaleTimeString()}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
         {/* scheduled pipeline */}
         <Reveal>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
@@ -253,7 +232,27 @@ export default function Lab() {
             </div>
           </div>
         </Reveal>
-
+        </div>
+        <div className="flex min-w-0 flex-col gap-6">{/* event bus */}
+        <Reveal delay={0.1}>
+          <div className="rounded-2xl border border-paper2 bg-surface p-6">
+            <p className={`${mono} mb-4 text-muted`}><Icon name="zap" size={11} /> Cross-app event bus — live records</p>
+            <div className="max-h-72 space-y-1.5 overflow-y-auto">
+              {events.length === 0 && (
+                <p className="py-8 text-center text-[12.5px] text-muted">
+                  Events from FlowOps, DataDesk, ReportForge, Brandboard and the cron land here
+                  {status?.durable ? "." : ` — last verified ${new Date(SEED.capturedAt).toLocaleDateString()}; the ephemeral store fills as the apps are used.`}
+                </p>
+              )}
+              {events.slice(0, 10).map((e: any, i: number) => (
+                <div key={i} className="flex items-center gap-2 rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] text-muted">
+                  <span className="text-navy">{e.app}</span> · {e.type}
+                  <span className="ml-auto opacity-60">{new Date(e.created).toLocaleTimeString()}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
         {/* project health */}
         <Reveal delay={0.1}>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
@@ -277,6 +276,7 @@ export default function Lab() {
             </div>
           </div>
         </Reveal>
+        </div>
       </div>
       <p className="mt-6 text-[12px] leading-relaxed text-muted">
         Honesty contract: the demo businesses are synthetic and labeled; the executions, events, cron
