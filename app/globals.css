@@ -35,6 +35,7 @@ html:not(.dark) .engine-room .serif-accent {
   --accent-glow: 77 159 255;
   --dots: 185 215 225;
   background: rgb(var(--bg));
+  color: rgb(var(--ink)); /* inherited text follows the band, not the page theme */
 }
 
 @media print {
