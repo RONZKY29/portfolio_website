@@ -171,7 +171,7 @@ export default function OpsPilotClient() {
                   <b className="text-[14px] text-white">{a.name}</b>
                   {a.needsApproval && <span className={`${mono} ml-auto text-blue-300`}>gated</span>}
                 </div>
-                <p className="mb-1.5 text-[12px] leading-relaxed text-white/50">{a.mission}</p>
+                <p className="mb-1.5 text-[12px] leading-relaxed text-white/50 line-clamp-2">{a.mission}</p>
                 <p className="mb-2.5 text-[11.5px] font-medium leading-snug text-blue-200/90">→ {OUTCOMES[a.id]}</p>
                 <div className="mb-3 flex flex-wrap gap-1.5">
                   {a.tools.map((t) => (
@@ -202,8 +202,16 @@ export default function OpsPilotClient() {
           <h2 className={`${mono} mb-3 text-white/40`}>Run console</h2>
           {err && <p className="mb-3 rounded-xl border border-red-300/30 bg-red-400/10 px-4 py-2.5 text-[12.5px] text-red-200">{err}</p>}
           {!selected ? (
-            <div className="rounded-2xl border border-dashed border-white/15 p-10 text-center text-[13px] text-white/40">
-              Delegate a task to an agent — every tool call it makes lands here, live.
+            <div className="rounded-2xl border border-dashed border-white/15 p-8 text-center">
+              <p aria-hidden className="mb-2 text-2xl text-blue-300/70">◈</p>
+              <p className="mb-1 text-[14px] font-semibold text-white/80">Console idle</p>
+              <p className="mx-auto mb-4 max-w-xs text-[12px] leading-relaxed text-white/50">
+                Delegate a task to any agent on the left — its plan, every real tool call,
+                timings and the deliverable land here as they happen.
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                pick an agent → delegate → inspect the trace
+              </p>
             </div>
           ) : (
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
@@ -284,7 +292,11 @@ export default function OpsPilotClient() {
           <div>
             <h2 className={`${mono} mb-3 text-white/40`}>Task history</h2>
             <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
-              {runs.length === 0 && <p className="text-[12px] text-white/35">No runs yet{durable ? "" : " (ephemeral store — resets on redeploy)"}.</p>}
+              {runs.length === 0 && (
+                <div className="rounded-xl border border-dashed border-white/10 px-3.5 py-3 text-[11.5px] leading-relaxed text-white/50">
+                  No runs this session — delegate a task and it lands here{durable ? "" : " (resets on redeploy)"}.
+                </div>
+              )}
               {runs.map((r) => (
                 <button key={r.id} onClick={() => setSel(r.id)} className={`block w-full rounded-lg border px-3 py-2 text-left text-[11.5px] transition ${sel === r.id ? "border-white/40 bg-white/[0.06]" : "border-white/10 hover:border-white/25"}`}>
                   <span className="text-white/80">{r.agent}</span>

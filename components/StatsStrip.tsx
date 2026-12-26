@@ -55,18 +55,19 @@ export default function StatsStrip() {
           <motion.a
             href={s.href}
             key={s.n}
+            className="flex min-w-0"
             initial={{ opacity: 0, y: 26, filter: "brightness(0.4)" }}
             whileInView={{ opacity: 1, y: 0, filter: "brightness(1)" }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ delay: 0.5 + i * 0.16, duration: 0.65, ease: [0.21, 0.47, 0.32, 0.98] }}
           >
-            <div className="block rounded-2xl border border-paper2 bg-surface p-6 transition hover:-translate-y-1 hover:border-muted">
+            <div className="flex h-full w-full flex-col rounded-2xl border border-paper2 bg-surface p-6 transition hover:-translate-y-1 hover:border-muted">
               <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
                 {s.n} · Highlight
               </p>
               <CountUp value={s.value} />
               <p className="text-sm font-semibold text-ink">{s.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-muted">{s.sub}</p>
+              <p className="mt-1 flex-1 text-xs leading-relaxed text-muted">{s.sub}</p>
               <span className="mt-4 block h-px w-8 bg-muted/50" />
             </div>
           </motion.a>

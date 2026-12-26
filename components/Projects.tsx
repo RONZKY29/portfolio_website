@@ -250,7 +250,7 @@ export default function Projects() {
         {STUDIES.map((s, i) => (
           <motion.div
             key={s.n}
-            className={i === 0 ? "md:col-span-2" : undefined}
+            className={i === 0 || i === STUDIES.length - 1 ? "md:col-span-2" : undefined}
             initial={{ opacity: 0, y: 30, filter: "brightness(0.45)" }}
             whileInView={{ opacity: 1, y: 0, filter: "brightness(1)" }}
             viewport={{ once: true, margin: "-70px" }}
@@ -261,7 +261,7 @@ export default function Projects() {
               className="group block h-full w-full overflow-hidden rounded-2xl border border-paper2 bg-surface text-left transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/30"
             >
               {/* preview block */}
-              <div className={`relative overflow-hidden ${i === 0 ? "h-56 md:h-80" : "h-44"}`}>
+              <div className={`relative overflow-hidden ${i === 0 || i === STUDIES.length - 1 ? "h-56 md:h-80" : "h-44"}`}>
                 <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
                   className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]" />
                 <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-20`} />

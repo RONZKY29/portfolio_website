@@ -240,8 +240,8 @@ export default function Lab() {
             <div className="max-h-72 space-y-1.5 overflow-y-auto">
               {events.length === 0 && (
                 <p className="py-8 text-center text-[12.5px] text-muted">
-                  Events from FlowOps, DataDesk, ReportForge, Brandboard and the cron land here
-                  {status?.durable ? "." : ` — last verified ${new Date(SEED.capturedAt).toLocaleDateString()}; the ephemeral store fills as the apps are used.`}
+                  Cross-app events land here as the demos run
+                  {status?.durable ? "." : ` · last verified ${new Date(SEED.capturedAt).toLocaleDateString()}.`}
                 </p>
               )}
               {events.slice(0, 10).map((e: any, i: number) => (
