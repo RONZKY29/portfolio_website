@@ -41,6 +41,14 @@ html:not(.dark) .engine-room .serif-accent {
   .slide-wrap { opacity: 1 !important; transform: none !important; }
 }
 
+/* Long-form body copy reads justified (Ron's call); hyphens soften the gaps.
+   Centered text and single-line captions are untouched. */
+p.leading-relaxed:not([class*="text-center"]) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
 section[id] {
   scroll-margin-top: 92px;
 }
