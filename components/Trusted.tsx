@@ -4,13 +4,15 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 
-const NOTES = [
-  { t: "Smooth motion & craft", r: -8, x: "3%", y: "2%" },
-  { t: "Pipelines that never sleep", r: 5, x: "52%", y: "7%" },
-  { t: "Security-first architecture", r: -4, x: "0%", y: "27%" },
-  { t: "Detail-oriented delivery", r: 7, x: "58%", y: "33%" },
-  { t: "Clean & intuitive systems", r: -6, x: "2%", y: "52%" },
-  { t: "Reports that write themselves", r: 4, x: "40%", y: "58%" },
+/* One note per row, alternating sides: no two pills can ever share a row,
+   so no column width can make them collide. The card owns the bottom zone. */
+const NOTES: { t: string; r: number; side: "l" | "r"; off: string; y: string }[] = [
+  { t: "Smooth motion & craft", r: -8, side: "l", off: "2%", y: "0%" },
+  { t: "Pipelines that never sleep", r: 5, side: "r", off: "2%", y: "10%" },
+  { t: "Security-first architecture", r: -4, side: "l", off: "0%", y: "21%" },
+  { t: "Detail-oriented delivery", r: 7, side: "r", off: "0%", y: "31%" },
+  { t: "Clean & intuitive systems", r: -6, side: "l", off: "3%", y: "42%" },
+  { t: "Reports that write themselves", r: 4, side: "r", off: "1%", y: "52%" },
 ];
 
 export default function Trusted() {
@@ -21,9 +23,9 @@ export default function Trusted() {
           <TextReveal>How I work —</TextReveal> <span className="serif-accent">verify it yourself</span>
         </h2>
       </Reveal>
-      <div className="grid items-center gap-14 md:grid-cols-2">
+      <div className="grid items-center gap-14 lg:grid-cols-2">
         <Reveal>
-          <div className="relative h-80 md:h-96">
+          <div className="relative h-96 max-sm:flex max-sm:h-auto max-sm:flex-wrap max-sm:justify-center max-sm:gap-2">
             {NOTES.map((n, i) => (
               <motion.span
                 key={n.t}
@@ -34,17 +36,17 @@ export default function Trusted() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="absolute cursor-grab whitespace-nowrap rounded-full border border-paper2 bg-surface px-3.5 py-1.5 text-[12px] text-ink shadow-md shadow-black/20 active:cursor-grabbing"
-                style={{ left: n.x, top: n.y, rotate: `${n.r}deg` }}
+                className="absolute cursor-grab whitespace-nowrap rounded-full border border-paper2 bg-surface px-3.5 py-1.5 text-[12px] text-ink shadow-md shadow-black/20 active:cursor-grabbing max-sm:!static max-sm:!transform-none"
+                style={n.side === "l" ? { left: n.off, top: n.y, rotate: `${n.r}deg` } : { right: n.off, top: n.y, rotate: `${n.r}deg` }}
               >
                 {n.t}
               </motion.span>
             ))}
-            <div className="absolute bottom-0 left-1/2 w-56 -translate-x-1/2 rounded-xl border border-paper2 bg-gradient-to-b from-[#1b1b1b] to-[#0a0a0a] p-6 text-center shadow-2xl shadow-black/40">
+            <div className="absolute bottom-0 left-1/2 w-56 -translate-x-1/2 rounded-xl max-sm:static max-sm:order-last max-sm:mt-4 max-sm:translate-x-0 border border-paper2 bg-gradient-to-b from-[#1b1b1b] to-[#0a0a0a] p-6 text-center shadow-2xl shadow-black/40">
               <p className="serif text-lg italic text-white">Operating principles</p>
               <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-white/40">6 principles · my words</p>
             </div>
-            <p className="absolute -bottom-8 left-1/2 w-max -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+            <p className="absolute -bottom-8 left-1/2 w-max -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted max-sm:hidden">
               Drag the floating notes
             </p>
           </div>
