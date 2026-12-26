@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { db, logEvent } from "@/lib/db";
+import { SITE_HOST } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -83,7 +84,7 @@ export async function POST(req: Request) {
       subject: `Portfolio inquiry — ${esc(type)} — ${esc(name)}`,
       html: `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:560px">
         <h2 style="font-size:18px;color:#171717;margin:0 0 4px">New portfolio inquiry</h2>
-        <p style="color:#888;font-size:12px;margin:0 0 18px">via portfolio-website-five-delta-67.vercel.app</p>
+        <p style="color:#888;font-size:12px;margin:0 0 18px">via ${SITE_HOST}</p>
         <table style="border-collapse:collapse">
           ${row("Name", name)}
           ${row("Email", email)}
