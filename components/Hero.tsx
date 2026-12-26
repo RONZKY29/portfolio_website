@@ -6,10 +6,10 @@ import { useRef } from "react";
 import MatrixBg from "./MatrixBg";
 import useLoaderReady from "./useLoaderReady";
 
-const OUTCOMES = [
-  "Data you can trust.",
-  "Workflows that run themselves.",
-  "Systems built to scale.",
+const OUTCOMES: { pre: string; em: string }[] = [
+  { pre: "Data you can ", em: "trust." },
+  { pre: "Workflows that ", em: "run themselves." },
+  { pre: "Systems built to ", em: "scale." },
 ];
 
 function openAudit() {
@@ -68,17 +68,17 @@ export default function Hero() {
           <motion.h1
             variants={item}
             className="serif mb-5 text-[29px] font-medium leading-[1.14] tracking-tight text-navy sm:text-[38px] md:text-[50px] lg:text-[58px]"
-            style={{ fontStyle: "italic" }}
           >
             {OUTCOMES.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.12em] -mb-[0.06em]">
+              <span key={line.em} className="block overflow-hidden pb-[0.12em] -mb-[0.06em]">
                 <motion.span
                   className="block will-change-transform [text-wrap:balance]"
                   initial={{ y: "112%", filter: "blur(8px)" }}
                   animate={ready ? { y: 0, filter: "blur(0px)" } : { y: "112%", filter: "blur(8px)" }}
                   transition={{ duration: 0.75, delay: 0.12 + i * 0.11, ease: [0.21, 0.47, 0.32, 0.98] }}
                 >
-                  {line}
+                  {line.pre}
+                  <em className="italic text-navy">{line.em}</em>
                 </motion.span>
               </span>
             ))}

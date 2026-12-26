@@ -23,13 +23,13 @@ html:not(.dark) #inquiry-panel .serif-accent {
 }
 
 .engine-room {
-  --bg: 7 11 18;
-  --surface: 13 20 32;
-  --line: 34 49 70;
-  --ink: 233 241 245;
-  --heading: 242 248 250;
-  --muted: 141 162 176;
-  --blue-tint: 20 31 46;
+  --bg: 8 13 22;
+  --surface: 17 27 43;
+  --line: 42 58 80;
+  --ink: 244 246 250;
+  --heading: 248 250 253;
+  --muted: 160 171 188;
+  --blue-tint: 24 36 54;
   --accent: 77 159 255;
   --accent-glow: 77 159 255;
   --dots: 185 215 225;
@@ -55,13 +55,13 @@ html:not(.dark) #inquiry-panel .serif-accent {
   --mission-to: #0a0a0a;
 }
 .dark {
-  --bg: 7 11 18;
-  --surface: 13 20 32;
-  --line: 34 49 70;
-  --ink: 233 241 245;
-  --heading: 242 248 250;
-  --muted: 141 162 176;
-  --blue-tint: 20 31 46;
+  --bg: 8 13 22;
+  --surface: 17 27 43;
+  --line: 42 58 80;
+  --ink: 244 246 250;
+  --heading: 248 250 253;
+  --muted: 160 171 188;
+  --blue-tint: 24 36 54;
   --accent: 77 159 255;
   --accent-glow: 77 159 255;
   --dots: 185 215 225;
