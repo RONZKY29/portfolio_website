@@ -143,8 +143,8 @@ export default function Lab() {
       <div className="grid items-stretch gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <div className="flex min-w-0 flex-col gap-6">
         {/* run an automation */}
-        <Reveal>
-          <div className="rounded-2xl border border-paper2 bg-surface p-6">
+        <Reveal className="flex flex-1 flex-col">
+          <div className="flex h-full flex-col rounded-2xl border border-paper2 bg-surface p-6">
             <p className={`${mono} mb-4 text-muted`}><Icon name="play" size={11} /> Run an automation — genuine execution</p>
             <div className="mb-4 flex flex-wrap gap-2">
               <select value={agent} onChange={(e) => setAgent(e.target.value)} aria-label="Pick an agent"
@@ -166,7 +166,7 @@ export default function Lab() {
                 <Icon name="refresh" size={10} /> recorded earlier on this hub · {new Date(run.created).toLocaleString()} — press Run for a live one
               </p>
             )}
-            <div role="log" aria-live="polite" aria-label="Agent run log" tabIndex={0} className="max-h-64 space-y-1.5 overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div role="log" aria-live="polite" aria-label="Agent run log" tabIndex={0} className="min-h-[10rem] flex-1 space-y-1.5 overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
               {!run && !busy && (
                 <p className="py-8 text-center text-[12.5px] text-muted">
                   Run one now — takes about ten seconds, and every tool call lands here as it executes.
