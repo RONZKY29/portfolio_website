@@ -7,9 +7,9 @@ import MatrixBg from "./MatrixBg";
 import useLoaderReady from "./useLoaderReady";
 
 const OUTCOMES = [
-  "The Monday report writes itself.",
-  "New leads hear back in under a minute.",
-  "Five channels, one source of truth.",
+  "Data you can trust.",
+  "Workflows that run themselves.",
+  "Systems built to scale.",
 ];
 
 function openAudit() {
