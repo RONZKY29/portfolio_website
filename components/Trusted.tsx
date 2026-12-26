@@ -5,12 +5,12 @@ import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 
 const NOTES = [
-  { t: "Smooth motion & craft", r: -8, x: "8%", y: "4%" },
-  { t: "Pipelines that never sleep", r: 5, x: "46%", y: "0%" },
-  { t: "Security-first architecture", r: -4, x: "2%", y: "34%" },
-  { t: "Detail-oriented delivery", r: 7, x: "52%", y: "28%" },
-  { t: "Clean & intuitive systems", r: -6, x: "14%", y: "58%" },
-  { t: "Reports that write themselves", r: 4, x: "48%", y: "56%" },
+  { t: "Smooth motion & craft", r: -8, x: "3%", y: "2%" },
+  { t: "Pipelines that never sleep", r: 5, x: "52%", y: "7%" },
+  { t: "Security-first architecture", r: -4, x: "0%", y: "27%" },
+  { t: "Detail-oriented delivery", r: 7, x: "58%", y: "33%" },
+  { t: "Clean & intuitive systems", r: -6, x: "2%", y: "52%" },
+  { t: "Reports that write themselves", r: 4, x: "40%", y: "58%" },
 ];
 
 export default function Trusted() {
@@ -23,7 +23,7 @@ export default function Trusted() {
       </Reveal>
       <div className="grid items-center gap-14 md:grid-cols-2">
         <Reveal>
-          <div className="relative h-72">
+          <div className="relative h-80 md:h-96">
             {NOTES.map((n, i) => (
               <motion.span
                 key={n.t}
@@ -34,7 +34,7 @@ export default function Trusted() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="absolute cursor-grab rounded-full border border-paper2 bg-surface px-4 py-2 text-[12.5px] text-ink shadow-md shadow-black/20 active:cursor-grabbing"
+                className="absolute cursor-grab whitespace-nowrap rounded-full border border-paper2 bg-surface px-3.5 py-1.5 text-[12px] text-ink shadow-md shadow-black/20 active:cursor-grabbing"
                 style={{ left: n.x, top: n.y, rotate: `${n.r}deg` }}
               >
                 {n.t}
@@ -82,7 +82,7 @@ export default function Trusted() {
             <div key={t} className="rounded-2xl border border-paper2 bg-surface p-5">
               <p className="mb-2 text-[13.5px] font-semibold text-ink">{t}</p>
               <p className="text-[12.5px] leading-relaxed text-muted">{body}</p>
-              <a href="#work" className="mt-3 block font-mono text-[10px] uppercase tracking-wider text-muted underline decoration-paper2 underline-offset-2 transition hover:text-ink">{src} \u2192</a>
+              <a href="#work" className="mt-3 block font-mono text-[10px] uppercase tracking-wider text-muted underline decoration-paper2 underline-offset-2 transition hover:text-ink">{src} →</a>
             </div>
           ))}
         </div>
