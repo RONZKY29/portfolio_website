@@ -37,7 +37,7 @@ export default function Nav() {
       transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
       className="fixed left-1/2 top-4 z-50 w-max"
     >
-      <div className="flex items-center gap-1 rounded-full border border-paper2 bg-surface/85 px-2 py-1.5 shadow-lg shadow-black/25 backdrop-blur-md">
+      <div className="flex items-center gap-1 rounded-full border border-paper2 bg-surface/85 px-2 py-1.5 shadow-md shadow-black/10 backdrop-blur-md dark:shadow-lg dark:shadow-black/25">
         <a
           href="#home"
           className="mx-1 flex h-7 w-7 items-center justify-center rounded-full bg-navy text-xs font-bold text-bg"

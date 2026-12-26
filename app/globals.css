@@ -16,8 +16,7 @@
 
 /* Engine room: live sections render as dark consoles in BOTH themes by
    re-declaring the dark token set locally — all token-based children follow. */
-html:not(.dark) .engine-room .serif-accent,
-html:not(.dark) #inquiry-panel .serif-accent {
+html:not(.dark) .engine-room .serif-accent {
   background: none;
   padding: 0;
 }
@@ -46,7 +45,7 @@ html:not(.dark) #inquiry-panel .serif-accent {
   --line: 210 221 230;
   --ink: 16 24 32;
   --heading: 8 16 24;
-  --muted: 100 115 126;
+  --muted: 86 100 112;
   --blue-tint: 224 236 241;
   --accent: 23 102 194;
   --accent-glow: 46 143 232;

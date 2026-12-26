@@ -112,22 +112,22 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
             transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
             onClick={(e) => e.stopPropagation()}
             id="inquiry-panel"
-            className="relative grid max-h-[88vh] w-full max-w-3xl gap-8 overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#0D1420] p-8 shadow-2xl shadow-black/60 md:grid-cols-5"
+            className="relative grid max-h-[88vh] w-full max-w-3xl gap-8 overflow-y-auto overscroll-contain rounded-2xl border border-paper2 bg-surface p-8 shadow-2xl shadow-black/30 md:grid-cols-5"
           >
             {status === "sent" && <Confetti />}
-            <button onClick={onClose} data-autofocus aria-label="Close inquiry form" className="absolute right-4 top-3 font-mono text-sm text-white/40 hover:text-white"><Icon name="close" size={13} /></button>
+            <button onClick={onClose} data-autofocus aria-label="Close inquiry form" className="absolute right-4 top-3 font-mono text-sm text-muted hover:text-navy"><Icon name="close" size={13} /></button>
 
             <div className="relative md:col-span-2">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.3em] text-white/60">Direct inquiry</p>
-              <h3 className="mb-4 text-3xl font-bold text-white">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">Direct inquiry</p>
+              <h3 className="mb-4 text-3xl font-bold text-navy">
                 Start a <span className="serif-accent font-medium">conversation</span>.
               </h3>
-              <p className="text-[13px] leading-relaxed text-white/50">
+              <p className="text-[13px] leading-relaxed text-muted/80">
                 Share your project goals or system needs. Inquiries deliver straight to
-                <span className="text-white/80"> ronricmanguiat29@gmail.com</span> —
+                <span className="text-ink/90"> ronricmanguiat29@gmail.com</span> —
                 replies within one business day, GMT+8.
               </p>
-              <div className="mt-6 space-y-2 font-mono text-[11px] text-white/45">
+              <div className="mt-6 space-y-2 font-mono text-[11px] text-muted">
                 <p>✉ ronricmanguiat29@gmail.com</p>
                 <p>📍 Philippines · GMT+8</p>
                 <p>⏱ Replies within one business day</p>
@@ -137,11 +137,11 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
             {status === "sent" ? (
               <div className="relative flex flex-col items-center justify-center gap-3 py-16 text-center md:col-span-3">
                 <span className="flex h-14 w-14 items-center justify-center rounded-full border border-emerald-300/40 bg-emerald-400/10 text-2xl text-emerald-300">✓</span>
-                <h4 className="text-xl font-semibold text-white">Inquiry sent</h4>
-                <p className="max-w-xs text-[13px] leading-relaxed text-white/50">
+                <h4 className="text-xl font-semibold text-navy">Inquiry sent</h4>
+                <p className="max-w-xs text-[13px] leading-relaxed text-muted/80">
                   Delivered to ronricmanguiat29@gmail.com — expect a reply within one business day (GMT+8).
                 </p>
-                <button onClick={onClose} className="mt-2 rounded-full border border-white/20 px-6 py-2 text-sm text-white/70 transition hover:text-white">
+                <button onClick={onClose} className="mt-2 rounded-full border border-paper2 px-6 py-2 text-sm text-ink/80 transition hover:text-navy">
                   Close
                 </button>
               </div>
@@ -149,42 +149,42 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
             <div className="relative space-y-4 md:col-span-3">
               <div className="grid grid-cols-2 gap-3">
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name *" aria-label="Your name (required)" required
-                  className="rounded-xl border border-white/[0.12] bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                  className="rounded-xl border border-paper2 bg-bg px-4 py-2.5 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
                 <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email *" type="email" aria-label="Your email (required)" required
-                  className="rounded-xl border border-white/[0.12] bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                  className="rounded-xl border border-paper2 bg-bg px-4 py-2.5 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
               </div>
               <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company / brand" aria-label="Company or brand"
-                className="w-full rounded-xl border border-white/[0.12] bg-white/5 px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                className="w-full rounded-xl border border-paper2 bg-bg px-4 py-2.5 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
               <input value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" placeholder="Website"
                 className="absolute -left-[9999px] top-0 h-px w-px opacity-0" />
               <div>
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Project type</p>
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Project type</p>
                 <div className="flex flex-wrap gap-2">
                   {TYPES.map((t) => (
                     <button key={t} onClick={() => setType(t)}
-                      className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${type === t ? "bg-white text-black" : "border border-white/15 text-white/60 hover:border-white/40"}`}>
+                      className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${type === t ? "bg-navy text-bg" : "border border-paper2 text-muted hover:border-muted"}`}>
                       {t}
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Target timeline</p>
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Target timeline</p>
                 <div className="flex flex-wrap gap-2">
                   {TIMELINES.map((t) => (
                     <button key={t} onClick={() => setTimeline(t)}
-                      className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${timeline === t ? "bg-white text-black" : "border border-white/15 text-white/60 hover:border-white/40"}`}>
+                      className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${timeline === t ? "bg-navy text-bg" : "border border-paper2 text-muted hover:border-muted"}`}>
                       {t}
                     </button>
                   ))}
                 </div>
               </div>
               <div>
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Budget range <span className="opacity-60">(optional)</span></p>
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Budget range <span className="opacity-60">(optional)</span></p>
                 <div className="flex flex-wrap gap-2">
                   {BUDGETS.map((b) => (
                     <button key={b} onClick={() => setBudget(b)}
-                      className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${budget === b ? "bg-white text-black" : "border border-white/15 text-white/60 hover:border-white/40"}`}>
+                      className={`rounded-full px-3.5 py-1.5 text-[12px] transition ${budget === b ? "bg-navy text-bg" : "border border-paper2 text-muted hover:border-muted"}`}>
                       {b}
                     </button>
                   ))}
@@ -192,22 +192,22 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
               </div>
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">Project brief / message *</p>
-                  <span className="font-mono text-[10px] text-white/50">{brief.length} / 1000</span>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Project brief / message *</p>
+                  <span className="font-mono text-[10px] text-muted/80">{brief.length} / 1000</span>
                 </div>
                 <textarea value={brief} onChange={(e) => setBrief(e.target.value.slice(0, 1000))} rows={4} aria-label="Project brief or message (required)" required
                   placeholder="Share what you are building, key workflows, or what eats your team's hours…"
-                  className="w-full resize-none rounded-xl border border-white/[0.12] bg-white/5 px-4 py-3 text-sm text-white placeholder-white/30 outline-none focus:border-white/40" />
+                  className="w-full resize-none rounded-xl border border-paper2 bg-bg px-4 py-3 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
               </div>
               <button onClick={send} disabled={!valid || status === "sending"}
-                className="w-full rounded-full bg-white py-3 text-sm font-semibold text-black transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35">
+                className="w-full rounded-full bg-navy py-3 text-sm font-semibold text-bg transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35">
                 {status === "sending" ? "⟳ Sending…" : "✈ Send Inquiry"}
               </button>
-              <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-white/55"}`}>
+              <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-muted"}`}>
                 {note || "Delivers straight to my inbox — replies within one business day. If sending fails, your email app opens pre-filled as the fallback."}
               </p>
               {status === "error" && (
-                <button onClick={mailtoFallback} className="w-full rounded-full border border-white/20 py-2.5 text-xs text-white/70 transition hover:text-white">
+                <button onClick={mailtoFallback} className="w-full rounded-full border border-paper2 py-2.5 text-xs text-ink/80 transition hover:text-navy">
                   ✉ Email me directly instead
                 </button>
               )}
