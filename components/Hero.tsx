@@ -102,13 +102,13 @@ export default function Hero() {
               15+ brands automated · 09 live deployments · 06 platforms · agents on schedule ↓
             </a>
           </motion.p>
-          <motion.div variants={item} className="flex items-center gap-5 font-mono text-[12px] text-muted">
+          <motion.div variants={item} className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px] text-muted [&>a]:whitespace-nowrap">
             <a href="https://github.com/RONZKY29" target="_blank" rel="noopener noreferrer" className="hover:text-navy">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/ronricmanguiat" target="_blank" rel="noopener noreferrer" className="hover:text-navy">LinkedIn ↗</a>
             <a href="mailto:ronricmanguiat29@gmail.com" className="hover:text-navy">Email ↗</a>
             <a href="/Ronric-Manguiat-Resume.pdf" download className="hover:text-navy">Resume ↓</a>
             <span className="opacity-60">·</span>
-            <span className="opacity-60">PH · GMT+8 · working worldwide</span>
+            <span className="whitespace-nowrap opacity-60">PH · GMT+8 · working worldwide</span>
           </motion.div>
         </motion.div>
 

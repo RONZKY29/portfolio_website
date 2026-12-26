@@ -266,7 +266,7 @@ export default function Projects() {
                   className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]" />
                 <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-20`} />
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-black/15" />
-                <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
+                <span className="absolute left-4 top-3 rounded-full bg-black/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 backdrop-blur">
                   {s.n} · {s.meta.split("·")[1]?.trim()}
                 </span>
                 {s.stat && (

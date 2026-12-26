@@ -140,14 +140,14 @@ export default function Lab() {
         </p>
       </Reveal>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         {/* run an automation */}
         <Reveal>
           <div className="rounded-2xl border border-paper2 bg-surface p-6">
             <p className={`${mono} mb-4 text-muted`}><Icon name="play" size={11} /> Run an automation — genuine execution</p>
             <div className="mb-4 flex flex-wrap gap-2">
               <select value={agent} onChange={(e) => setAgent(e.target.value)} aria-label="Pick an agent"
-                className="flex-1 rounded-xl border border-paper2 bg-bg px-3.5 py-2.5 text-[13px] text-ink outline-none">
+                className="min-w-0 flex-1 rounded-xl border border-paper2 bg-bg px-3.5 py-2.5 text-[13px] text-ink outline-none">
                 {RUNNABLE.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
               </select>
               <button onClick={launch} disabled={busy}
