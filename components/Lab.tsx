@@ -140,7 +140,7 @@ export default function Lab() {
         </p>
       </Reveal>
 
-      <div className="grid items-start gap-6 lg:grid-cols-2 [&>*]:min-w-0">
+      <div className="grid items-stretch gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <div className="flex min-w-0 flex-col gap-6">
         {/* run an automation */}
         <Reveal>
@@ -211,12 +211,12 @@ export default function Lab() {
           </div>
         </Reveal>
         {/* scheduled pipeline */}
-        <Reveal>
-          <div className="rounded-2xl border border-paper2 bg-surface p-6">
+        <Reveal className="flex flex-1 flex-col">
+          <div className="flex h-full flex-col rounded-2xl border border-paper2 bg-surface p-6">
             <p className={`${mono} mb-4 text-muted`}><Icon name="clock" size={11} /> Scheduled pipeline — daily cron, real runs · synthetic demo data</p>
-            <div className="max-h-56 space-y-1.5 overflow-y-auto">
+            <div className="flex min-h-[9rem] flex-1 flex-col space-y-1.5 overflow-y-auto">
               {pipe.length === 0 && (
-                <p className="py-6 text-center text-[12.5px] text-muted">
+                <p className="my-auto py-6 text-center text-[12.5px] text-muted">
                   The scheduled job writes its first record soon — meanwhile, run an agent above and watch the bus fill.
                 </p>
               )}
@@ -254,10 +254,10 @@ export default function Lab() {
           </div>
         </Reveal>
         {/* project health */}
-        <Reveal delay={0.1}>
-          <div className="rounded-2xl border border-paper2 bg-surface p-6">
+        <Reveal delay={0.1} className="flex flex-1 flex-col">
+          <div className="flex h-full flex-col rounded-2xl border border-paper2 bg-surface p-6">
             <p className={`${mono} mb-4 text-muted`}><Icon name="shield" size={11} /> Project health — deploys, repos, broken-link watch</p>
-            <div className="max-h-56 space-y-1.5 overflow-y-auto">
+            <div className="min-h-[9rem] flex-1 space-y-1.5 overflow-y-auto">
               {healthSeeded && health.length > 0 && (
                 <p className="mb-2 rounded-lg border border-paper2 bg-bg px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
                   <Icon name="refresh" size={10} /> last full pass {new Date(SEED.health.ts).toLocaleString()} — live checks resume when the hub wakes
