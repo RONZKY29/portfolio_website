@@ -10,8 +10,10 @@
 @keyframes edge-drift {
   to { stroke-dashoffset: -11; }
 }
+.principle-line { animation: edge-drift 5.5s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .constellation-lit { animation: none; stroke-dasharray: none; }
+  .principle-line { animation: none; }
 }
 
 /* Engine room: live sections render as dark consoles in BOTH themes by

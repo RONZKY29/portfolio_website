@@ -1,21 +1,25 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 
-/* One note per row, alternating sides: no two pills can ever share a row,
-   so no column width can make them collide. The card owns the bottom zone. */
-const NOTES: { t: string; r: number; side: "l" | "r"; off: string; y: string }[] = [
-  { t: "Smooth motion & craft", r: -8, side: "l", off: "2%", y: "0%" },
-  { t: "Pipelines that never sleep", r: 5, side: "r", off: "2%", y: "10%" },
-  { t: "Security-first architecture", r: -4, side: "l", off: "0%", y: "21%" },
-  { t: "Detail-oriented delivery", r: 7, side: "r", off: "0%", y: "31%" },
-  { t: "Clean & intuitive systems", r: -6, side: "l", off: "3%", y: "42%" },
-  { t: "Reports that write themselves", r: 4, side: "r", off: "1%", y: "52%" },
+/* Principles constellation: the card is the nucleus, the six principles
+   orbit it with faint connectors — the same network language as the tech
+   stack. One pill per row band, alternating sides: collision-free by
+   construction. lx/ly are each connector's endpoint in the 100x100 space. */
+const NOTES: { t: string; r: number; side: "l" | "r"; off: string; y: string; lx: number; ly: number }[] = [
+  { t: "Smooth motion & craft", r: -6, side: "l", off: "6%", y: "2%", lx: 20, ly: 8 },
+  { t: "Pipelines that never sleep", r: 4, side: "r", off: "4%", y: "9%", lx: 80, ly: 15 },
+  { t: "Security-first architecture", r: -3, side: "l", off: "1%", y: "21%", lx: 15, ly: 26 },
+  { t: "Detail-oriented delivery", r: 5, side: "r", off: "1%", y: "69%", lx: 84, ly: 74 },
+  { t: "Clean & intuitive systems", r: -5, side: "l", off: "7%", y: "81%", lx: 21, ly: 86 },
+  { t: "Reports that write themselves", r: 3, side: "r", off: "3%", y: "88%", lx: 79, ly: 93 },
 ];
 
 export default function Trusted() {
+  const [hov, setHov] = useState<number | null>(null);
   return (
     <section className="mx-auto max-w-6xl px-6 py-28">
       <Reveal>
@@ -25,7 +29,20 @@ export default function Trusted() {
       </Reveal>
       <div className="grid items-center gap-14 lg:grid-cols-2">
         <Reveal>
-          <div className="relative h-96 max-sm:flex max-sm:h-auto max-sm:flex-wrap max-sm:justify-center max-sm:gap-2">
+          <div className="relative h-96 max-sm:flex max-sm:h-auto max-sm:flex-wrap max-sm:justify-center max-sm:gap-2" onMouseLeave={() => setHov(null)}>
+            <svg aria-hidden className="absolute inset-0 h-full w-full max-sm:hidden" viewBox="0 0 100 100" preserveAspectRatio="none">
+              {NOTES.map((n, i) => (
+                <line
+                  key={n.t}
+                  x1="50" y1="50" x2={n.lx} y2={n.ly}
+                  vectorEffect="non-scaling-stroke"
+                  stroke={hov === i ? "rgb(var(--accent) / 0.7)" : "rgb(var(--accent) / 0.16)"}
+                  strokeWidth={hov === i ? 1.5 : 1}
+                  strokeDasharray="3 4"
+                  className={`principle-line transition-all duration-300 ${hov !== null && hov !== i ? "opacity-40" : ""}`}
+                />
+              ))}
+            </svg>
             {NOTES.map((n, i) => (
               <motion.span
                 key={n.t}
@@ -36,18 +53,25 @@ export default function Trusted() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="absolute cursor-grab whitespace-nowrap rounded-full border border-paper2 bg-surface px-3.5 py-1.5 text-[12px] text-ink shadow-md shadow-black/20 active:cursor-grabbing max-sm:!static max-sm:!transform-none"
+                onMouseEnter={() => setHov(i)}
+                className="absolute cursor-grab whitespace-nowrap rounded-full border border-paper2 bg-surface px-3.5 py-1.5 text-[12px] text-ink shadow-md shadow-black/20 transition-colors hover:border-accent/60 active:cursor-grabbing max-sm:!static max-sm:!transform-none"
                 style={n.side === "l" ? { left: n.off, top: n.y, rotate: `${n.r}deg` } : { right: n.off, top: n.y, rotate: `${n.r}deg` }}
               >
-                {n.t}
+                <motion.span
+                  className="block"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 4 + i * 0.7, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  {n.t}
+                </motion.span>
               </motion.span>
             ))}
-            <div className="absolute bottom-0 left-1/2 w-56 -translate-x-1/2 rounded-xl max-sm:static max-sm:order-last max-sm:mt-4 max-sm:translate-x-0 border border-paper2 bg-gradient-to-b from-[#1b1b1b] to-[#0a0a0a] p-6 text-center shadow-2xl shadow-black/40">
+            <div className="absolute left-1/2 top-1/2 w-56 -translate-x-1/2 -translate-y-1/2 rounded-xl max-sm:static max-sm:order-last max-sm:mt-4 max-sm:translate-x-0 max-sm:translate-y-0 border border-paper2 bg-gradient-to-b from-[#1b1b1b] to-[#0a0a0a] p-6 text-center shadow-2xl shadow-black/40 ring-1 ring-accent/10">
               <p className="serif text-lg italic text-white">Operating principles</p>
               <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-white/40">6 principles · my words</p>
             </div>
-            <p className="absolute -bottom-8 left-1/2 w-max -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted max-sm:hidden">
-              Drag the floating notes
+            <p className="absolute -bottom-6 left-1/2 w-max -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted max-sm:hidden">
+              Six principles in orbit · drag them
             </p>
           </div>
         </Reveal>
