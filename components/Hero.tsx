@@ -99,7 +99,7 @@ export default function Hero() {
             Written, free, in 2 business days — replies within one.
             <span className="mx-2 opacity-50">·</span>
             <a href="#lab" className="underline decoration-paper2 underline-offset-2 transition hover:text-ink">
-              15+ brands automated · 09 live deployments · 06 platforms · agents on schedule ↓
+              20+ businesses automated · 09 live deployments · 06 platforms · agents on schedule ↓
             </a>
           </motion.p>
           <motion.div variants={item} className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px] text-muted [&>a]:whitespace-nowrap">

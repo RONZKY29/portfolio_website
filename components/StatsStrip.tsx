@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const stats = [
-  { n: "01", value: "15+", label: "Brands automated", sub: "across agency engagements · 2021–2026", href: "#about" },
+  { n: "01", value: "20+", label: "Businesses automated", sub: "across agency engagements · 2021–2026", href: "#about" },
   { n: "02", value: "09", label: "Live deployments", sub: "monitored on the Lab health board →", href: "#lab" },
   { n: "03", value: "06", label: "Platforms integrated", sub: "see stage 01 of the architecture →", href: "#architecture" },
   { n: "04", value: "07", label: "Agents & jobs on schedule", sub: "daily cron + live event bus →", href: "#lab" },
