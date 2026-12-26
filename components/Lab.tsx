@@ -210,28 +210,7 @@ export default function Lab() {
             )}
           </div>
         </Reveal>
-        {/* scheduled pipeline */}
-        <Reveal className="flex flex-1 flex-col">
-          <div className="flex h-full flex-col rounded-2xl border border-paper2 bg-surface p-6">
-            <p className={`${mono} mb-4 text-muted`}><Icon name="clock" size={11} /> Scheduled pipeline — daily cron, real runs · synthetic demo data</p>
-            <div className="flex min-h-[9rem] flex-1 flex-col space-y-1.5 overflow-y-auto">
-              {pipe.length === 0 && (
-                <p className="my-auto py-6 text-center text-[12.5px] text-muted">
-                  The scheduled job writes its first record soon — meanwhile, run an agent above and watch the bus fill.
-                </p>
-              )}
-              {pipe.slice(0, 6).map((p: any, i: number) => (
-                <div key={i} className="rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] text-muted">
-                  <span className="text-navy">{p.kind}</span> · {p.stats?.date} —{" "}
-                  {p.kind === "health-check"
-                    ? `${p.stats?.up ?? 0}/${p.stats?.total ?? 0} deployments up`
-                    : `$${(p.stats?.sales ?? 0).toLocaleString()} · ${p.stats?.units ?? 0}u`}
-                  <span className="float-right">{(p.checks || []).map((c: any) => (c.status === "pass" ? "✓" : c.status === "warn" ? "△" : "✗")).join(" ")}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+
         </div>
         <div className="flex min-w-0 flex-col gap-6">{/* event bus */}
         <Reveal delay={0.1}>
@@ -278,6 +257,30 @@ export default function Lab() {
         </Reveal>
         </div>
       </div>
+
+        {/* scheduled pipeline */}
+        <Reveal className="mt-6">
+          <div className="rounded-2xl border border-paper2 bg-surface p-6">
+            <p className={`${mono} mb-4 text-muted`}><Icon name="clock" size={11} /> Scheduled pipeline — daily cron, real runs · synthetic demo data</p>
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {pipe.length === 0 && (
+                <p className="py-4 text-center text-[12.5px] text-muted sm:col-span-2">
+                  The scheduled job writes its first record soon — meanwhile, run an agent above and watch the bus fill.
+                </p>
+              )}
+              {pipe.slice(0, 8).map((p: any, i: number) => (
+                <div key={i} className="rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] text-muted">
+                  <span className="text-navy">{p.kind}</span> · {p.stats?.date} —{" "}
+                  {p.kind === "health-check"
+                    ? `${p.stats?.up ?? 0}/${p.stats?.total ?? 0} deployments up`
+                    : `$${(p.stats?.sales ?? 0).toLocaleString()} · ${p.stats?.units ?? 0}u`}
+                  <span className="float-right">{(p.checks || []).map((c: any) => (c.status === "pass" ? "✓" : c.status === "warn" ? "△" : "✗")).join(" ")}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
       <p className="mt-6 text-[12px] leading-relaxed text-muted">
         Honesty contract: the demo businesses are synthetic and labeled; the executions, events, cron
         records and health checks on this board are genuine. Public demo is rate-limited.{" "}
