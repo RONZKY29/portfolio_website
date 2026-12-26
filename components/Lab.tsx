@@ -133,6 +133,11 @@ export default function Lab() {
             full console → /opspilot
           </a>
         </div>
+        <p className="mb-8 max-w-2xl text-[13px] leading-relaxed text-muted">
+          Two modes, always labeled: right now the agents execute scripted plans against real tools
+          and shared data — every step genuinely runs. With a model key configured, the same agents
+          plan each step live with an LLM. The badge above always tells you which one you&apos;re watching.
+        </p>
       </Reveal>
 
       <div className="grid gap-6 lg:grid-cols-2">

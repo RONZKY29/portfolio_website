@@ -34,7 +34,7 @@ export default function Nav() {
     <motion.nav
       initial={{ x: "-50%", y: -40, opacity: 0 }}
       animate={ready ? { x: "-50%", y: 0, opacity: 1 } : { x: "-50%", y: -40, opacity: 0 }}
-      transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+      transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
       className="fixed left-1/2 top-4 z-50 w-max"
     >
       <div className="flex items-center gap-1 rounded-full border border-paper2 bg-surface/85 px-2 py-1.5 shadow-lg shadow-black/25 backdrop-blur-md">

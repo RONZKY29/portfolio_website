@@ -7,9 +7,9 @@ import MatrixBg from "./MatrixBg";
 import useLoaderReady from "./useLoaderReady";
 
 const OUTCOMES = [
-  "Reports that write themselves.",
-  "Leads answered in 60 seconds.",
-  "Pipelines that never miss a morning.",
+  "The Monday report writes itself.",
+  "New leads hear back in under a minute.",
+  "Five channels, one source of truth.",
 ];
 
 function openAudit() {
@@ -17,7 +17,7 @@ function openAudit() {
   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
 }
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } };
+const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 const item = {
   hidden: { opacity: 0, y: 26 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] } },
@@ -67,16 +67,16 @@ export default function Hero() {
           </motion.p>
           <motion.h1
             variants={item}
-            className="serif mb-5 text-[38px] font-medium leading-[1.12] tracking-tight text-navy sm:text-[48px] md:text-[58px] lg:text-[66px]"
+            className="serif mb-5 text-[29px] font-medium leading-[1.14] tracking-tight text-navy sm:text-[38px] md:text-[50px] lg:text-[58px]"
             style={{ fontStyle: "italic" }}
           >
             {OUTCOMES.map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.12em] -mb-[0.06em]">
                 <motion.span
-                  className="block will-change-transform"
+                  className="block will-change-transform [text-wrap:balance]"
                   initial={{ y: "112%", filter: "blur(8px)" }}
                   animate={ready ? { y: 0, filter: "blur(0px)" } : { y: "112%", filter: "blur(8px)" }}
-                  transition={{ duration: 0.9, delay: 0.25 + i * 0.16, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  transition={{ duration: 0.75, delay: 0.12 + i * 0.11, ease: [0.21, 0.47, 0.32, 0.98] }}
                 >
                   {line}
                 </motion.span>
@@ -117,7 +117,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
         >
           <motion.div
             onMouseMove={(e) => {

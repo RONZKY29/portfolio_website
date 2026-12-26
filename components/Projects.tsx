@@ -24,6 +24,7 @@ type Study = {
   img: string;
   stat?: string;
   statLabel?: string;
+  model?: string;
   hook: string;
   repo?: string;
 };
@@ -36,6 +37,7 @@ const STUDIES: Study[] = [
     desc: "Direct marketplace & ads API integrations — Amazon, Walmart, TikTok Shop, Shopify, Meta — pulling daily sales, inventory and refunds into dashboards, Sheets and AI tools.",
     tech: ["Python", "SP-API", "GitHub Actions", "MCP", "Google Sheets"],
     href: "https://insights.flagshipgrowth.com", img: "backbone", stat: "5→1", statLabel: "channels into one truth",
+    model: "In production: five sales channels reconciled into one morning number, daily, unattended — the manual version of this is someone's entire morning.",
     grad: "from-blue-700 to-indigo-900", badge: "In production · client work",
     challenge: "Multiple brands across five channels, each with its own lagging, throttled, restating API.",
     solution: "Direct integrations (no wrappers) on scheduled runners with retries, re-pull windows and alerting — clean datasets landing in dashboards, Sheets and AI tools daily.",
@@ -60,6 +62,7 @@ const STUDIES: Study[] = [
     desc: "Leads scored, routed and texted in under a minute; SLA breach alarms re-route to the next rep; win-back sequences rescue the 40% that go quiet — with revenue protected counted live.",
     tech: ["Lead scoring", "Round-robin routing", "SLA engine", "Win-back"],
     href: "https://ronzky29.github.io/flowops/", img: "flowops", stat: "<50s", statLabel: "first SMS on a new lead · simulated live",
+    model: "Replying in under a minute instead of hours is the difference between a conversation and a cold lead. The demo counts protected revenue live; the free audit models it on your lead flow.",
     grad: "from-orange-600 to-red-800", badge: "Live replica ↗",
     challenge: "78% of customers buy from whoever answers first — the average business takes 47 minutes.",
     solution: "Leads scored on arrival, routed round-robin (hot → senior), first SMS in 20–50 seconds, SLA breach re-routing and automated win-backs, with revenue protected counted live.",
@@ -72,6 +75,7 @@ const STUDIES: Study[] = [
     desc: "Watch a Monday-morning brand report write itself in about eight seconds — pulls, WoW deltas, narrative and insights assembled by pipeline, then emailed, Slacked or downloaded.",
     tech: ["Self-writing reports", "WoW deltas", "Slack/Email delivery"],
     href: "https://ronzky29.github.io/reportforge/", img: "reportforge", stat: "~8s", statLabel: "Monday report, written · measured",
+    model: "A 2-hour Monday report, automated, returns ≈100 analyst hours a year per brand (2h × 52 weeks). Your numbers will differ — the free audit does this math on your actual workflows.",
     grad: "from-emerald-600 to-teal-800", badge: "Live replica ↗",
     challenge: "An analyst loses half a day every week assembling the same report by hand.",
     solution: "A pipeline pulls the data, computes WoW deltas, writes the narrative and insights, and delivers by email or Slack — about eight seconds instead of 3.5 hours.",
@@ -197,7 +201,13 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
             <p className="text-[13.5px] leading-relaxed text-white/70">{s.solution}</p>
           </div>
         </div>
-        <p className="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-white/40">{s.tech.join("  ·  ")}</p>
+        {s.model && (
+          <p className="mt-5 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[12.5px] leading-relaxed text-white/75">
+            <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-wider text-white/60">business outcome — modeled with stated assumptions, not a client result</span>
+            {s.model}
+          </p>
+        )}
+        <p className="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-white/55">{s.tech.join("  ·  ")}</p>
         <button
           onClick={() => {
             onClose();
@@ -254,7 +264,7 @@ export default function Projects() {
                 <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
                   className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]" />
                 <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-20`} />
-                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25" />
+                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-black/15" />
                 <span className="absolute left-4 top-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
                   {s.n} · {s.meta.split("·")[1]?.trim()}
                 </span>
