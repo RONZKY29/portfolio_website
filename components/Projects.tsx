@@ -139,24 +139,24 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
         transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
         onClick={(e) => e.stopPropagation()}
         id="case-panel"
-        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#0D1420] p-8 shadow-2xl shadow-black/60"
+        className="max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-paper2 bg-surface p-8 shadow-2xl shadow-black/30"
       >
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-white/60">{s.n} · {s.meta}</p>
-        <h3 className="serif mb-1 mt-2 text-4xl italic text-white">{s.title}</h3>
-        <p className="mb-5 text-[13px] text-white/50">{s.desc}</p>
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted">{s.n} · {s.meta}</p>
+        <h3 className="serif mb-1 mt-2 text-4xl italic text-navy">{s.title}</h3>
+        <p className="mb-5 text-[13px] text-muted">{s.desc}</p>
         <div className="mb-6 flex flex-wrap gap-2">
           <a href={s.href} target="_blank" rel="noopener noreferrer"
-            className="rounded-full bg-white px-4 py-1.5 text-[12.5px] font-semibold text-black transition hover:opacity-85">
+            className="rounded-full bg-navy px-4 py-1.5 text-[12.5px] font-semibold text-bg transition hover:opacity-85">
             <Icon name="external" size={12} /> {s.repo ? "Open Live Build" : "Production site — client login"}
           </a>
           {s.repo && (
             <a href={s.repo} target="_blank" rel="noopener noreferrer"
-              className="rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/70 transition hover:border-white/40 hover:text-white">
+              className="rounded-full border border-paper2 px-4 py-1.5 text-[12.5px] text-ink/80 transition hover:border-muted hover:text-navy">
               <Icon name="external" size={11} /> View source
             </a>
           )}
-          <span className="rounded-full border border-white/15 px-4 py-1.5 font-mono text-[11px] text-white/50">{s.badge}</span>
-          <button onClick={onClose} data-autofocus aria-label="Close case study" className="ml-auto rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-white/60 hover:text-white"><Icon name="close" size={11} /> Close</button>
+          <span className="rounded-full border border-paper2 px-4 py-1.5 font-mono text-[11px] text-muted">{s.badge}</span>
+          <button onClick={onClose} data-autofocus aria-label="Close case study" className="ml-auto rounded-full border border-paper2 px-4 py-1.5 text-[12.5px] text-muted hover:text-navy"><Icon name="close" size={11} /> Close</button>
         </div>
 
         {/* screens carousel — real captures */}
@@ -193,28 +193,28 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
 
         <div className="mt-7 grid gap-6 md:grid-cols-2">
           <div>
-            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/60">The challenge</p>
-            <p className="text-[13.5px] leading-relaxed text-white/70">{s.challenge}</p>
+            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">The challenge</p>
+            <p className="text-[13.5px] leading-relaxed text-ink/85">{s.challenge}</p>
           </div>
           <div>
-            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-white/60">The solution</p>
-            <p className="text-[13.5px] leading-relaxed text-white/70">{s.solution}</p>
+            <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">The solution</p>
+            <p className="text-[13.5px] leading-relaxed text-ink/85">{s.solution}</p>
           </div>
         </div>
         {s.model && (
-          <p className="mt-5 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[12.5px] leading-relaxed text-white/75">
-            <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-wider text-white/60">business outcome — modeled with stated assumptions, not a client result</span>
+          <p className="mt-5 rounded-xl border border-paper2 bg-bg px-4 py-3 text-[12.5px] leading-relaxed text-ink/85">
+            <span className="mb-1 block font-mono text-[9.5px] uppercase tracking-wider text-muted">business outcome — modeled with stated assumptions, not a client result</span>
             {s.model}
           </p>
         )}
-        <p className="mt-6 border-t border-white/10 pt-4 font-mono text-[11px] text-white/55">{s.tech.join("  ·  ")}</p>
+        <p className="mt-6 border-t border-paper2 pt-4 font-mono text-[11px] text-muted">{s.tech.join("  ·  ")}</p>
         <button
           onClick={() => {
             onClose();
             window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type: INQUIRY_TYPE[s.title] ?? "Business Automation" } }));
             document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
           }}
-          className="mt-5 w-full rounded-full bg-white py-3 text-[13.5px] font-bold text-black transition hover:opacity-85"
+          className="mt-5 w-full rounded-full bg-navy py-3 text-[13.5px] font-bold text-bg transition hover:opacity-85"
         >
           Want this running on your business? → Start a project
         </button>

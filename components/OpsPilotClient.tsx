@@ -29,19 +29,19 @@ function esc(s: string) {
 }
 function md(s: string) {
   let h = esc(s || "");
-  h = h.replace(/^### (.*)$/gm, '<span class="block mt-2 font-bold text-white">$1</span>');
-  h = h.replace(/^## (.*)$/gm, '<span class="block mt-2 text-[15px] font-bold text-white">$1</span>');
-  h = h.replace(/^# (.*)$/gm, '<span class="block mt-2 text-[17px] font-bold text-white">$1</span>');
-  h = h.replace(/\*\*(.+?)\*\*/g, '<b class="text-white">$1</b>');
-  h = h.replace(/^\|(.+)\|$/gm, '<span class="block font-mono text-[11.5px] text-white/70">|$1|</span>');
+  h = h.replace(/^### (.*)$/gm, '<span class="block mt-2 font-bold text-ink">$1</span>');
+  h = h.replace(/^## (.*)$/gm, '<span class="block mt-2 text-[15px] font-bold text-ink">$1</span>');
+  h = h.replace(/^# (.*)$/gm, '<span class="block mt-2 text-[17px] font-bold text-ink">$1</span>');
+  h = h.replace(/\*\*(.+?)\*\*/g, '<b class="text-ink">$1</b>');
+  h = h.replace(/^\|(.+)\|$/gm, '<span class="block font-mono text-[11.5px] text-ink/80">|$1|</span>');
   return h.replace(/\n/g, "<br/>");
 }
 const modeLabel = (m: string) => (m === "tool-sandbox" ? "demo plan" : m);
 const STATUS_CLS: Record<string, string> = {
   running: "text-amber-300 border-amber-300/40",
   done: "text-emerald-300 border-emerald-300/40",
-  "awaiting-approval": "text-blue-300 border-blue-300/40",
-  rejected: "text-white/50 border-white/20",
+  "awaiting-approval": "text-accent border-blue-300/40",
+  rejected: "text-muted border-paper2",
   error: "text-red-300 border-red-300/40",
 };
 
@@ -138,23 +138,23 @@ export default function OpsPilotClient() {
   const approvals = runs.filter((r) => r.status === "awaiting-approval");
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-white/80">
+    <div className="min-h-screen bg-bg text-ink/85">
       {/* header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B12]/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-paper2 bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-5 py-3.5">
-          <a href="/" className="font-serif text-lg italic text-white">R.</a>
-          <h1 className="text-[17px] font-bold text-white">
-            ⚙ OpsPilot <span className="text-blue-300">AI</span>
-            <span className={`${mono} ml-3 text-white/40`}>agent operations · WalkWell sandbox</span>
+          <a href="/" className="font-serif text-lg italic text-ink">R.</a>
+          <h1 className="text-[17px] font-bold text-ink">
+            ⚙ OpsPilot <span className="text-accent">AI</span>
+            <span className={`${mono} ml-3 text-muted/90`}>agent operations · WalkWell sandbox</span>
           </h1>
           <span className="ml-auto flex flex-wrap items-center gap-2">
             <span className={`${mono} rounded-full border px-3 py-1 ${liveModel ? "border-emerald-300/40 text-emerald-300" : "border-amber-300/40 text-amber-300"}`}>
               {liveModel ? `● live model loop · ${prov}` : "● demo plan mode — real tools, scripted plan"}
             </span>
-            <span className={`${mono} rounded-full border px-3 py-1 ${durable ? "border-emerald-300/40 text-emerald-300" : "border-white/20 text-white/50"}`}>
+            <span className={`${mono} rounded-full border px-3 py-1 ${durable ? "border-emerald-300/40 text-emerald-300" : "border-paper2 text-muted"}`}>
               {durable ? "history: durable" : "history: per-deploy"}
             </span>
-            <a href="/#work" className={`${mono} rounded-full border border-white/20 px-3 py-1 text-white/60 hover:text-white`}>← portfolio</a>
+            <a href="/#work" className={`${mono} rounded-full border border-paper2 px-3 py-1 text-muted hover:text-navy`}>← portfolio</a>
           </span>
         </div>
       </header>
@@ -162,26 +162,26 @@ export default function OpsPilotClient() {
       <main className="mx-auto grid max-w-7xl gap-5 px-5 py-6 lg:grid-cols-[320px_1fr_320px]">
         {/* ---------------- roster ---------------- */}
         <section>
-          <h2 className={`${mono} mb-3 text-white/40`}>Agent roster</h2>
+          <h2 className={`${mono} mb-3 text-muted/90`}>Agent roster</h2>
           <div className="space-y-3">
             {agents.map((a) => (
-              <div key={a.id} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <div key={a.id} className="rounded-2xl border border-paper2 bg-surface p-4">
                 <div className="mb-1 flex items-center gap-2.5">
-                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-400/15 text-blue-300">{a.icon}</span>
-                  <b className="text-[14px] text-white">{a.name}</b>
-                  {a.needsApproval && <span className={`${mono} ml-auto text-blue-300`}>gated</span>}
+                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/15 text-accent">{a.icon}</span>
+                  <b className="text-[14px] text-ink">{a.name}</b>
+                  {a.needsApproval && <span className={`${mono} ml-auto text-accent`}>gated</span>}
                 </div>
-                <p className="mb-1.5 text-[12px] leading-relaxed text-white/50 line-clamp-2">{a.mission}</p>
-                <p className="mb-2.5 text-[11.5px] font-medium leading-snug text-blue-200/90">→ {OUTCOMES[a.id]}</p>
+                <p className="mb-1.5 text-[12px] leading-relaxed text-muted line-clamp-2">{a.mission}</p>
+                <p className="mb-2.5 text-[11.5px] font-medium leading-snug text-accent/90">→ {OUTCOMES[a.id]}</p>
                 <div className="mb-3 flex flex-wrap gap-1.5">
                   {a.tools.map((t) => (
-                    <span key={t} className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[10px] text-white/45">{t}</span>
+                    <span key={t} className="rounded-full border border-paper2 px-2 py-0.5 font-mono text-[10px] text-muted">{t}</span>
                   ))}
                 </div>
                 <button
                   onClick={() => launch(a)}
                   disabled={!!busy}
-                  className="w-full rounded-full bg-[#4D9FFF] py-2 text-[13px] font-bold text-[#071a33] transition hover:bg-[#7ab4ff] disabled:opacity-40"
+                  className="w-full rounded-full bg-accent py-2 text-[13px] font-bold text-bg transition hover:opacity-85 disabled:opacity-40"
                 >
                   {busy === a.id ? "⟳ running…" : "▶ Delegate task"}
                 </button>
@@ -193,57 +193,57 @@ export default function OpsPilotClient() {
             onChange={(e) => setTask(e.target.value)}
             placeholder="Optional: override the task before delegating…"
             aria-label="Custom task"
-            className="mt-3 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-[12.5px] text-white placeholder-white/30 outline-none focus:border-blue-300/50"
+            className="mt-3 w-full rounded-xl border border-paper2 bg-bg px-3.5 py-2.5 text-[12.5px] text-ink placeholder-muted/70 outline-none focus:border-accent/60"
           />
         </section>
 
         {/* ---------------- console ---------------- */}
         <section>
-          <h2 className={`${mono} mb-3 text-white/40`}>Run console</h2>
+          <h2 className={`${mono} mb-3 text-muted/90`}>Run console</h2>
           {err && <p className="mb-3 rounded-xl border border-red-300/30 bg-red-400/10 px-4 py-2.5 text-[12.5px] text-red-200">{err}</p>}
           {!selected ? (
-            <div className="rounded-2xl border border-dashed border-white/15 p-8 text-center">
-              <p aria-hidden className="mb-2 text-2xl text-blue-300/70">◈</p>
-              <p className="mb-1 text-[14px] font-semibold text-white/80">Console idle</p>
-              <p className="mx-auto mb-4 max-w-xs text-[12px] leading-relaxed text-white/50">
+            <div className="rounded-2xl border border-dashed border-paper2 p-8 text-center">
+              <p aria-hidden className="mb-2 text-2xl text-accent/80">◈</p>
+              <p className="mb-1 text-[14px] font-semibold text-ink/85">Console idle</p>
+              <p className="mx-auto mb-4 max-w-xs text-[12px] leading-relaxed text-muted">
                 Delegate a task to any agent on the left — its plan, every real tool call,
                 timings and the deliverable land here as they happen.
               </p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted/90">
                 pick an agent → delegate → inspect the trace
               </p>
             </div>
           ) : (
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+            <div className="rounded-2xl border border-paper2 bg-surface p-5">
               <div className="mb-3 flex flex-wrap items-center gap-2">
-                <b className="text-[15px] text-white">{selected.agent}</b>
-                <span className={`${mono} rounded-full border px-2.5 py-0.5 ${STATUS_CLS[selected.status] || "text-white/50 border-white/20"}`}>{selected.status}</span>
-                <span className={`${mono} rounded-full border border-white/15 px-2.5 py-0.5 text-white/50`}>{modeLabel(selected.mode)}</span>
-                <span className={`${mono} ml-auto text-white/35`}>
+                <b className="text-[15px] text-ink">{selected.agent}</b>
+                <span className={`${mono} rounded-full border px-2.5 py-0.5 ${STATUS_CLS[selected.status] || "text-muted border-paper2"}`}>{selected.status}</span>
+                <span className={`${mono} rounded-full border border-paper2 px-2.5 py-0.5 text-muted`}>{modeLabel(selected.mode)}</span>
+                <span className={`${mono} ml-auto text-muted/80`}>
                   {selected.tokens_in + selected.tokens_out > 0 ? `${selected.tokens_in}+${selected.tokens_out} tok · ` : ""}
                   {new Date(selected.created).toLocaleTimeString()}
                 </span>
               </div>
-              <p className="mb-4 rounded-xl bg-white/[0.04] px-3.5 py-2 text-[12px] text-white/55">◈ {selected.task}</p>
+              <p className="mb-4 rounded-xl bg-bg px-3.5 py-2 text-[12px] text-muted">◈ {selected.task}</p>
 
               <div className="mb-4 space-y-2">
                 {(selected.steps || []).map((st: any, i: number) => (
-                  <div key={i} className={`rounded-xl border px-3.5 py-2.5 font-mono text-[11.5px] leading-relaxed ${st.type === "error" ? "border-red-300/30 text-red-200" : st.type === "thought" ? "border-white/10 text-white/55" : st.type === "note" ? "border-amber-300/25 text-amber-200/80" : "border-blue-300/20 text-blue-200/90"}`}>
+                  <div key={i} className={`rounded-xl border px-3.5 py-2.5 font-mono text-[11.5px] leading-relaxed ${st.type === "error" ? "border-red-300/30 text-red-200" : st.type === "thought" ? "border-paper2 text-muted" : st.type === "note" ? "border-amber-300/25 text-amber-200/80" : "border-blue-300/20 text-accent/90"}`}>
                     {st.type === "tool" ? (
                       <>
-                        <span className="text-blue-300">→ {st.tool}</span>({JSON.stringify(st.args)}) <span className="text-white/35">· {st.ms}ms</span>
-                        <span className="mt-1 block max-h-20 overflow-hidden text-white/40">{String(st.result).slice(0, 260)}</span>
+                        <span className="text-accent">→ {st.tool}</span>({JSON.stringify(st.args)}) <span className="text-muted/80">· {st.ms}ms</span>
+                        <span className="mt-1 block max-h-20 overflow-hidden text-muted/90">{String(st.result).slice(0, 260)}</span>
                       </>
                     ) : (
                       <span>{st.type === "thought" ? "🧠 " : ""}{st.detail}</span>
                     )}
                   </div>
                 ))}
-                {selected.status === "running" && <div className="animate-pulse motion-reduce:animate-none rounded-xl border border-white/10 px-3.5 py-2.5 font-mono text-[11.5px] text-white/40">⟳ executing…</div>}
+                {selected.status === "running" && <div className="animate-pulse motion-reduce:animate-none rounded-xl border border-paper2 px-3.5 py-2.5 font-mono text-[11.5px] text-muted/90">⟳ executing…</div>}
               </div>
 
               {selected.result && (
-                <div className="rounded-xl border border-white/10 bg-[#0D1420] p-4 text-[13px] leading-relaxed text-white/75" dangerouslySetInnerHTML={{ __html: md(selected.result) }} />
+                <div className="rounded-xl border border-paper2 bg-surface p-4 text-[13px] leading-relaxed text-ink/80" dangerouslySetInnerHTML={{ __html: md(selected.result) }} />
               )}
 
               <div className="mt-4 flex flex-wrap gap-2">
@@ -251,26 +251,26 @@ export default function OpsPilotClient() {
                   (tokensRef.current[selected.id] ? (
                     <>
                       <button onClick={() => decide(selected.id, true)} className="rounded-full bg-emerald-400/90 px-5 py-2 text-[12.5px] font-bold text-[#06130c] hover:bg-emerald-300">✓ Approve</button>
-                      <button onClick={() => decide(selected.id, false)} className="rounded-full border border-white/20 px-5 py-2 text-[12.5px] text-white/60 hover:text-white">✗ Reject</button>
+                      <button onClick={() => decide(selected.id, false)} className="rounded-full border border-paper2 px-5 py-2 text-[12.5px] text-muted hover:text-navy">✗ Reject</button>
                     </>
                   ) : (
-                    <span className="rounded-full border border-white/15 px-4 py-2 font-mono text-[10.5px] uppercase tracking-wider text-white/40">
+                    <span className="rounded-full border border-paper2 px-4 py-2 font-mono text-[10.5px] uppercase tracking-wider text-muted/90">
                       🔒 approval belongs to the session that delegated this run
                     </span>
                   ))}
                 {selected.result && (
-                  <button onClick={() => download(selected)} className="ml-auto rounded-full border border-white/20 px-5 py-2 text-[12.5px] text-white/60 hover:text-white">⬇ Download deliverable (.md)</button>
+                  <button onClick={() => download(selected)} className="ml-auto rounded-full border border-paper2 px-5 py-2 text-[12.5px] text-muted hover:text-navy">⬇ Download deliverable (.md)</button>
                 )}
               </div>
             </div>
           )}
 
-          <p className="mt-4 text-[11.5px] leading-relaxed text-white/60">
+          <p className="mt-4 text-[11.5px] leading-relaxed text-muted">
             Honesty contract: the business data is synthetic (WalkWell is fictional), but executions are genuine — in
             live-model mode a real Claude model plans and calls these tools; in tool-sandbox mode the tools still really
             execute on a scripted plan and every run says which it was. Outreach drafts are never sent anywhere.
             Public demo is rate-limited with a daily token budget.{" "}
-            <a href="https://github.com/RONZKY29/portfolio_website/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" className="text-white/55 underline decoration-white/20 underline-offset-2 hover:text-white">Read the full architecture →</a>
+            <a href="https://github.com/RONZKY29/portfolio_website/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" className="text-muted underline decoration-paper2 underline-offset-2 hover:text-navy">Read the full architecture →</a>
           </p>
         </section>
 
@@ -278,11 +278,11 @@ export default function OpsPilotClient() {
         <section className="space-y-5">
           {approvals.length > 0 && (
             <div>
-              <h2 className={`${mono} mb-3 text-blue-300`}>Approval queue · {approvals.length}</h2>
+              <h2 className={`${mono} mb-3 text-accent`}>Approval queue · {approvals.length}</h2>
               <div className="space-y-2">
                 {approvals.map((r) => (
-                  <button key={r.id} onClick={() => setSel(r.id)} className="block w-full rounded-xl border border-blue-300/30 bg-blue-400/10 px-3.5 py-2.5 text-left text-[12px] text-white/70 hover:border-blue-300/60">
-                    <b className="text-white">{r.agent}</b> · needs a human decision
+                  <button key={r.id} onClick={() => setSel(r.id)} className="block w-full rounded-xl border border-accent/40 bg-accent/10 px-3.5 py-2.5 text-left text-[12px] text-ink/80 hover:border-accent/70">
+                    <b className="text-ink">{r.agent}</b> · needs a human decision
                   </button>
                 ))}
               </div>
@@ -290,48 +290,48 @@ export default function OpsPilotClient() {
           )}
 
           <div>
-            <h2 className={`${mono} mb-3 text-white/40`}>Task history</h2>
+            <h2 className={`${mono} mb-3 text-muted/90`}>Task history</h2>
             <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
               {runs.length === 0 && (
-                <div className="rounded-xl border border-dashed border-white/10 px-3.5 py-3 text-[11.5px] leading-relaxed text-white/50">
+                <div className="rounded-xl border border-dashed border-paper2 px-3.5 py-3 text-[11.5px] leading-relaxed text-muted">
                   No runs this session — delegate a task and it lands here{durable ? "" : " (resets on redeploy)"}.
                 </div>
               )}
               {runs.map((r) => (
-                <button key={r.id} onClick={() => setSel(r.id)} className={`block w-full rounded-lg border px-3 py-2 text-left text-[11.5px] transition ${sel === r.id ? "border-white/40 bg-white/[0.06]" : "border-white/10 hover:border-white/25"}`}>
-                  <span className="text-white/80">{r.agent}</span>
-                  <span className={`${mono} float-right ${STATUS_CLS[r.status]?.split(" ")[0] || "text-white/40"}`}>{r.status}</span>
-                  <span className="block font-mono text-[10px] text-white/35">{new Date(r.created).toLocaleString()} · {modeLabel(r.mode)}</span>
+                <button key={r.id} onClick={() => setSel(r.id)} className={`block w-full rounded-lg border px-3 py-2 text-left text-[11.5px] transition ${sel === r.id ? "border-muted bg-blue-tint" : "border-paper2 hover:border-muted"}`}>
+                  <span className="text-ink/85">{r.agent}</span>
+                  <span className={`${mono} float-right ${STATUS_CLS[r.status]?.split(" ")[0] || "text-muted/90"}`}>{r.status}</span>
+                  <span className="block font-mono text-[10px] text-muted/80">{new Date(r.created).toLocaleString()} · {modeLabel(r.mode)}</span>
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <h2 className={`${mono} mb-3 text-white/40`}>Agent memory</h2>
+            <h2 className={`${mono} mb-3 text-muted/90`}>Agent memory</h2>
             <div className="max-h-40 space-y-1.5 overflow-y-auto pr-1">
               {Object.entries(memory).flatMap(([aid, rows]) =>
                 (rows || []).map((m: any) => (
-                  <div key={aid + m.k} className="rounded-lg border border-white/10 px-3 py-2 text-[11px] text-white/55">
-                    <span className="font-mono text-[10px] text-blue-300">{aid}.{m.k}</span>
+                  <div key={aid + m.k} className="rounded-lg border border-paper2 px-3 py-2 text-[11px] text-muted">
+                    <span className="font-mono text-[10px] text-accent">{aid}.{m.k}</span>
                     <span className="block">{m.v}</span>
                   </div>
                 ))
               )}
               {Object.values(memory).every((r) => !r?.length) && (
-                <p className="text-[12px] text-white/35">Empty — agents persist facts here with save_memory.</p>
+                <p className="text-[12px] text-muted/80">Empty — agents persist facts here with save_memory.</p>
               )}
             </div>
           </div>
 
           <div>
-            <h2 className={`${mono} mb-3 text-white/40`}>Cross-app event feed</h2>
+            <h2 className={`${mono} mb-3 text-muted/90`}>Cross-app event feed</h2>
             <div className="max-h-64 space-y-1.5 overflow-y-auto pr-1">
-              {events.length === 0 && <p className="text-[12px] text-white/35">Events from FlowOps, DataDesk, ReportForge, Brandboard and the daily cron land here.</p>}
+              {events.length === 0 && <p className="text-[12px] text-muted/80">Events from FlowOps, DataDesk, ReportForge, Brandboard and the daily cron land here.</p>}
               {events.map((e: any, i: number) => (
-                <div key={i} className="rounded-lg border border-white/10 px-3 py-2 font-mono text-[10.5px] text-white/55">
-                  <span className="text-blue-300">{e.app}</span> · {e.type}
-                  <span className="float-right text-white/30">{new Date(e.created).toLocaleTimeString()}</span>
+                <div key={i} className="rounded-lg border border-paper2 px-3 py-2 font-mono text-[10.5px] text-muted">
+                  <span className="text-accent">{e.app}</span> · {e.type}
+                  <span className="float-right text-muted/70">{new Date(e.created).toLocaleTimeString()}</span>
                 </div>
               ))}
             </div>

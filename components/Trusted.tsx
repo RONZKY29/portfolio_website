@@ -66,9 +66,9 @@ export default function Trusted() {
                 </motion.span>
               </motion.span>
             ))}
-            <div className="absolute left-1/2 top-1/2 w-56 -translate-x-1/2 -translate-y-1/2 rounded-xl max-sm:static max-sm:order-last max-sm:mt-4 max-sm:translate-x-0 max-sm:translate-y-0 border border-paper2 bg-gradient-to-b from-[#1b1b1b] to-[#0a0a0a] p-6 text-center shadow-2xl shadow-black/40 ring-1 ring-accent/10">
-              <p className="serif text-lg italic text-white">Operating principles</p>
-              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-white/40">6 principles · my words</p>
+            <div className="absolute left-1/2 top-1/2 w-56 -translate-x-1/2 -translate-y-1/2 rounded-xl max-sm:static max-sm:order-last max-sm:mt-4 max-sm:translate-x-0 max-sm:translate-y-0 border border-paper2 bg-gradient-to-b from-surface to-blue-tint p-6 text-center shadow-xl shadow-black/20 ring-1 ring-accent/10">
+              <p className="serif text-lg italic text-navy">Operating principles</p>
+              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-muted">6 principles · my words</p>
             </div>
             <p className="absolute -bottom-6 left-1/2 w-max -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted max-sm:hidden">
               Six principles in orbit · drag them

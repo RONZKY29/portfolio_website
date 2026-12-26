@@ -18,12 +18,10 @@
 
 /* Engine room: live sections render as dark consoles in BOTH themes by
    re-declaring the dark token set locally — all token-based children follow. */
-html:not(.dark) .engine-room .serif-accent {
-  background: none;
-  padding: 0;
-}
-
 .engine-room {
+  background: rgb(var(--blue-tint) / 0.45);
+}
+.dark .engine-room {
   --bg: 8 13 22;
   --surface: 17 27 43;
   --line: 42 58 80;

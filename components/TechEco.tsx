@@ -222,28 +222,28 @@ export default function TechEco() {
               transition={{ duration: 0.3, ease: [0.21, 0.47, 0.32, 0.98] }}
               onClick={(e) => e.stopPropagation()}
               id="tool-panel"
-              className="max-h-[88vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.12] bg-[#0D1420] p-8 shadow-2xl shadow-black/60"
+              className="max-h-[88vh] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-paper2 bg-surface p-8 shadow-2xl shadow-black/30"
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.08]">
+                  <span aria-hidden className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-tint">
                     {tool.icon && TECH_ICONS[tool.icon] ? (
                       <svg viewBox="0 0 24 24" width="24" height="24">
                         <path d={TECH_ICONS[tool.icon].path} fill={TECH_ICONS[tool.icon].hex} style={{ filter: `drop-shadow(0 0 8px ${TECH_ICONS[tool.icon].hex})` }} />
                       </svg>
                     ) : (
-                      <span className="font-mono text-base font-semibold text-white">{tool.glyph}</span>
+                      <span className="font-mono text-base font-semibold text-navy">{tool.glyph}</span>
                     )}
                   </span>
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">{tool.cat} · Core stack</p>
-                    <h3 className="serif text-3xl italic text-white">{tool.name}</h3>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">{tool.cat} · Core stack</p>
+                    <h3 className="serif text-3xl italic text-navy">{tool.name}</h3>
                   </div>
                 </div>
-                <button onClick={() => setTool(null)} data-autofocus aria-label="Close tool details" className="rounded-full border border-white/15 px-3 py-1 text-sm text-white/60 hover:text-white">✕</button>
+                <button onClick={() => setTool(null)} data-autofocus aria-label="Close tool details" className="rounded-full border border-paper2 px-3 py-1 text-sm text-muted hover:text-navy">✕</button>
               </div>
-              <p className="mb-6 text-[13.5px] leading-relaxed text-white/60">{tool.usage}</p>
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/40">
+              <p className="mb-6 text-[13.5px] leading-relaxed text-ink/80">{tool.usage}</p>
+              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-muted">
                 Verified builds using {tool.name} ({tool.projects.length})
               </p>
               <div className="space-y-2.5">
@@ -255,11 +255,11 @@ export default function TechEco() {
                       href={p.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 transition hover:border-white/30"
+                      className="group flex items-center gap-4 rounded-xl border border-paper2 bg-bg px-4 py-3 transition hover:border-muted"
                     >
-                      <span className="font-mono text-[10px] text-white/40">{p.meta}</span>
-                      <span className="serif ml-auto text-[16px] italic text-white">{p.title}</span>
-                      <span aria-hidden className="text-white/50 transition group-hover:translate-x-0.5 group-hover:text-white">↗</span>
+                      <span className="font-mono text-[10px] text-muted">{p.meta}</span>
+                      <span className="serif ml-auto text-[16px] italic text-navy">{p.title}</span>
+                      <span aria-hidden className="text-muted transition group-hover:translate-x-0.5 group-hover:text-navy">↗</span>
                     </a>
                   );
                 })}
