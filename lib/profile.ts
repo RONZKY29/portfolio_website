@@ -13,7 +13,7 @@ EXPERIENCE (verified — full LinkedIn history)
 - Executive Assistant, IamGaeyelle Care & Consulting LLC (Oct–Nov 2026): executive support —
   calendar, inbox, client communications — while automating the back office; self-updating
   trackers and templated workflows the team runs without him.
-- Data & AI Analyst — independent contractor, Flagship Growth (Jun–Dec 2026): built the data & automation backbone for
+- Data & AI Analyst — independent contractor, Flagship Growth: built the data & automation backbone for
   an e-commerce growth agency across Amazon, Walmart, TikTok Shop, Shopify & Meta — direct API
   integrations (no wrappers) for daily sales/traffic/ads/inventory/refunds on cloud schedulers,
   delivered as dashboards, Google Sheets, Slack reports and AI-queryable (MCP) tools.
@@ -112,7 +112,7 @@ export const FAQ: { match: RegExp; answer: string }[] = [
   {
     match: /logo|testimonial|review|reference|social proof|client list|past client/i,
     answer:
-      "Honest answer: one production engagement to date (Flagship Growth, Jun–Dec 2026, independent contract, stated plainly on the site), with the rest of the track record built inside agencies and employers. In place of borrowed quotes, everything here is verifiable — public code on GitHub, live systems you can run yourself, and a reference available on request.",
+      "Honest answer: one production engagement to date (Flagship Growth, independent contract, stated plainly on the site), with the rest of the track record built inside agencies and employers. In place of borrowed quotes, everything here is verifiable — public code on GitHub, live systems you can run yourself, and a reference available on request.",
   },
   {
     match: /experience|career|background|history|role|job/i,

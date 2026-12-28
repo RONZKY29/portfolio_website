@@ -80,14 +80,14 @@ export default function Trusted() {
             Production work · stated as fact, not testimonial
           </p>
           <p className="serif text-2xl italic leading-relaxed text-navy md:text-[27px]">
-            Independent automation partner to an e-commerce growth agency, June to December 2026 —
+            Independent automation partner to an e-commerce growth agency —
             daily multi-brand pipelines across Amazon, Walmart, TikTok Shop,
             Shopify &amp; Meta, delivered as dashboards, Sheets, Slack reports
             and AI-queryable tools.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <div>
-              <p className="text-sm font-semibold text-ink">Flagship Growth · independent engagement · Jun–Dec 2026</p>
+              <p className="text-sm font-semibold text-ink">Flagship Growth · independent engagement</p>
               <p className="text-xs text-muted">The one real client system here — everything else is labeled: working replicas plus real agent infrastructure, running on synthetic data.</p>
             </div>
             <a href="#work" className="ml-auto rounded-full border border-paper2 px-4 py-1.5 font-mono text-[10.5px] text-muted transition hover:border-muted hover:text-ink">
