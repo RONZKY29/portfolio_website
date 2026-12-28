@@ -41,6 +41,38 @@ export default function Credentials() {
           </span>
         </div>
       </Reveal>
+      {/* the 20+ accounted for, honestly: confidential work stays confidential */}
+      <Reveal>
+        <div className="mb-10 rounded-2xl border border-paper2 bg-surface p-6 md:p-7">
+          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Where the 20+ businesses live</p>
+            <p className="font-mono text-[10.5px] text-muted">client work is confidential — stated plainly, never shown</p>
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            {[
+              ["15+ marketplace brands", "daily sales, ads & inventory pipelines, run through an agency engagement", "names under NDA"],
+              ["A care & consulting firm", "the executive back office: trackers, workflows, client coordination", "anonymized"],
+              ["An investment firm", "operational monitoring and automated cross-chain reporting", "anonymized"],
+              ["A global CX & sales provider", "pipeline and service workflows at scale", "anonymized"],
+              ["Flagship Growth — agency", "the production data backbone featured on this page", "named, as stated in Trust"],
+            ].map(([t, d, tag]) => (
+              <div key={t} className="flex items-start gap-3 rounded-xl border border-paper2 bg-bg px-4 py-3">
+                <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                <span className="min-w-0">
+                  <span className="block text-[13.5px] font-semibold text-ink">{t}</span>
+                  <span className="block text-[12.5px] leading-snug text-muted">{d}</span>
+                  <span className="mt-0.5 block font-mono text-[9.5px] uppercase tracking-wider text-muted/80">{tag}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 border-t border-paper2 pt-3 font-mono text-[10.5px] text-muted">
+            15+ brands + 5 organizations ≈ the 20+ automated on the hero · what CAN be shown is below, code and all
+          </p>
+        </div>
+        <p className="mb-6 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">The proof I can make public — open builds, source included</p>
+      </Reveal>
+
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((c: any, i: number) => (
           <motion.div key={c.n} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: (i % 3) * 0.06 }}>

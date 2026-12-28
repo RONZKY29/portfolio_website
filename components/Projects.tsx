@@ -31,7 +31,7 @@ type Study = {
 
 const STUDIES: Study[] = [
   {
-    n: "01", meta: "Data & AI Analyst · Production · Flagship Growth",
+    n: "01", meta: "Independent Contractor · Production · Flagship Growth",
     title: "Multi-channel Data Backbone",
     hook: "Five channels in. One truth out.",
     desc: "Direct marketplace & ads API integrations — Amazon, Walmart, TikTok Shop, Shopify, Meta — pulling daily sales, inventory and refunds into dashboards, Sheets and AI tools.",

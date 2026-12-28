@@ -13,7 +13,7 @@ EXPERIENCE (verified — full LinkedIn history)
 - Executive Assistant, IamGaeyelle Care & Consulting LLC (Oct–Nov 2026): executive support —
   calendar, inbox, client communications — while automating the back office; self-updating
   trackers and templated workflows the team runs without him.
-- Data & AI Analyst, Flagship Growth (Jun–Oct 2026): built the data & automation backbone for
+- Data & AI Analyst — independent contractor, Flagship Growth (Jun–Dec 2026): built the data & automation backbone for
   an e-commerce growth agency across Amazon, Walmart, TikTok Shop, Shopify & Meta — direct API
   integrations (no wrappers) for daily sales/traffic/ads/inventory/refunds on cloud schedulers,
   delivered as dashboards, Google Sheets, Slack reports and AI-queryable (MCP) tools.
@@ -112,12 +112,12 @@ export const FAQ: { match: RegExp; answer: string }[] = [
   {
     match: /logo|testimonial|review|reference|social proof|client list|past client/i,
     answer:
-      "Honest answer: one production engagement to date (Flagship Growth, Jun–Oct 2026, stated plainly on the site), with the rest of the track record built inside agencies and employers. In place of borrowed quotes, everything here is verifiable — public code on GitHub, live systems you can run yourself, and a reference available on request.",
+      "Honest answer: one production engagement to date (Flagship Growth, Jun–Dec 2026, independent contract, stated plainly on the site), with the rest of the track record built inside agencies and employers. In place of borrowed quotes, everything here is verifiable — public code on GitHub, live systems you can run yourself, and a reference available on request.",
   },
   {
     match: /experience|career|background|history|role|job/i,
     answer:
-      "Seven roles, 2021–2026: Executive Assistant at IamGaeyelle Care & Consulting, Data & AI Analyst at Flagship Growth, Web3 Developer at JSIV Investments, ~5 years as Executive Sales Specialist at Global Miranda Miner Group, CRM Specialist at Helios Consulting (US), Automation Engineer at Northwind Group (US), and Automation Specialist at TTEC Digital. Computer Engineer by background.",
+      "Seven roles, 2021–2026: Executive Assistant at IamGaeyelle Care & Consulting, Data & AI Analyst for Flagship Growth (independent contract), Web3 Developer at JSIV Investments, ~5 years as Executive Sales Specialist at Global Miranda Miner Group, CRM Specialist at Helios Consulting (US), Automation Engineer at Northwind Group (US), and Automation Specialist at TTEC Digital. Computer Engineer by background.",
   },
   {
     match: /project|demo|build|portfolio|brandboard|flowops|reportforge|datadesk/i,
