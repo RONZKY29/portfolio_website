@@ -22,9 +22,9 @@ export default function Nav() {
   const [menu, setMenu] = useState(false);
   const ready = useLoaderReady();
   useEffect(() => {
-    const ids = ["home", "work", "expertise", "architecture", "lab", "about", "offer", "contact"];
+    const ids = ["home", "work", "expertise", "architecture", "lab", "about", "credentials", "offer", "contact"];
     const obs = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id === "credentials" ? "about" : e.target.id)),
       { rootMargin: "-40% 0px -55% 0px" }
     );
     ids.forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el); });

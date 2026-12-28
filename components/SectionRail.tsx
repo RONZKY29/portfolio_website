@@ -27,13 +27,14 @@ export default function SectionRail() {
       (es) =>
         es.forEach((e) => {
           if (e.isIntersecting) {
-            const i = SECTIONS.findIndex(([id]) => id === e.target.id);
+            const id = e.target.id === "credentials" ? "about" : e.target.id;
+            const i = SECTIONS.findIndex(([x]) => x === id);
             if (i >= 0) setActive(i);
           }
         }),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    SECTIONS.forEach(([id]) => {
+    [...SECTIONS.map(([id]) => id), "credentials"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) obs.observe(el);
     });

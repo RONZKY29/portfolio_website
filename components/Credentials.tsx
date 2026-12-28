@@ -104,13 +104,13 @@ export default function Credentials() {
           </div>
 
           {/* dedicated showcase panel — fixed footprint, only content crossfades */}
-          <div id="ind-panel" role="tabpanel" aria-labelledby={`ind-tab-${ind}`} className="relative min-h-[560px] overflow-hidden rounded-2xl border border-paper2 bg-surface p-5 md:p-6">
-            <AnimatePresence mode="wait">
+          <div id="ind-panel" role="tabpanel" aria-labelledby={`ind-tab-${ind}`} className="relative min-h-[660px] overflow-hidden rounded-2xl border border-paper2 bg-surface p-5 md:p-6">
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={ind}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
+                exit={{ opacity: 0, transition: { duration: 0.18 } }}
                 transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
               >
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -123,7 +123,7 @@ export default function Credentials() {
                   initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4, delay: 0.08 }}
-                  className="relative mb-5 h-64 overflow-hidden rounded-xl border border-paper2 md:h-[340px]"
+                  className="relative mb-5 h-72 overflow-hidden rounded-xl border border-paper2 md:h-[440px]"
                 >
                   {(() => { const Pv = PREVIEWS[FIELDS[ind].img]; return <Pv />; })()}
                 </motion.div>
