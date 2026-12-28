@@ -48,22 +48,53 @@ export default function Credentials() {
             <p className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Where the 20+ businesses live</p>
             <p className="font-mono text-[10.5px] text-muted">client work is confidential — stated plainly, never shown</p>
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid items-start gap-3 md:grid-cols-2">
             {[
-              ["15+ marketplace brands", "daily sales, ads & inventory pipelines, run through an agency engagement", "names under NDA"],
-              ["A care & consulting firm", "the executive back office: trackers, workflows, client coordination", "anonymized"],
-              ["An investment firm", "operational monitoring and automated cross-chain reporting", "anonymized"],
-              ["A global CX & sales provider", "pipeline and service workflows at scale", "anonymized"],
-              ["Flagship Growth — agency", "the production data backbone featured on this page", "named, as stated in Trust"],
-            ].map(([t, d, tag]) => (
-              <div key={t} className="flex items-start gap-3 rounded-xl border border-paper2 bg-bg px-4 py-3">
-                <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                <span className="min-w-0">
-                  <span className="block text-[13.5px] font-semibold text-ink">{t}</span>
-                  <span className="block text-[12.5px] leading-snug text-muted">{d}</span>
-                  <span className="mt-0.5 block font-mono text-[9.5px] uppercase tracking-wider text-muted/80">{tag}</span>
-                </span>
-              </div>
+              { t: "15+ marketplace brands", img: "conf-brands", d: "daily sales, ads & inventory pipelines, run through an agency engagement", tag: "names under NDA",
+                flow: ["Marketplace APIs", "Cloud scheduler", "Normalize & reconcile", "Dashboards · Sheets · Slack"],
+                how: "Every morning, raw sales, ads, inventory and refund data is pulled straight from each marketplace's API — no exports, no copy-paste — reconciled into one model, then delivered where each team already works." },
+              { t: "A care & consulting firm", img: "conf-care", d: "the executive back office: trackers, workflows, client coordination", tag: "anonymized",
+                flow: ["Client intake", "Self-updating trackers", "Templated follow-ups", "Executive digest"],
+                how: "Applications and registrations land in trackers that keep themselves current; templated workflows handle routine follow-ups; leadership reads one digest instead of a pile of threads." },
+              { t: "An investment firm", img: "conf-invest", d: "operational monitoring and automated cross-chain reporting", tag: "anonymized",
+                flow: ["Wallets & chains", "Automated monitors", "Threshold alerts", "Cross-chain report"],
+                how: "Monitors watch transactions across chains around the clock, flag anything that crosses a threshold, and compile the recurring report that used to be assembled by hand. Operations only — no advisory role." },
+              { t: "A global CX & sales provider", img: "conf-cx", d: "pipeline and service workflows at scale", tag: "anonymized",
+                flow: ["Lead & ticket queue", "Routing rules", "SLA timers", "Win-back sequences"],
+                how: "Work lands in a queue, routing rules assign the right owner, SLA timers escalate before a promise breaks, and lapsed contacts enter win-back automatically." },
+              { t: "Flagship Growth — agency", img: "backbone-1", d: "the production data backbone featured on this page", tag: "named, as stated in Trust",
+                flow: ["5 sales channels", "Daily pipelines", "Postgres marts", "Reports · dashboards · MCP"],
+                how: "The one you can inspect in full — it's the featured case study above, with a sanitized architecture view and live health checks on this page." },
+            ].map((e) => (
+              <details key={e.t} className="group min-w-0 rounded-xl border border-paper2 bg-bg open:border-muted">
+                <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13.5px] font-semibold text-ink">{e.t}</span>
+                    <span className="block text-[12.5px] leading-snug text-muted">{e.d}</span>
+                    <span className="mt-0.5 block font-mono text-[9.5px] uppercase tracking-wider text-muted/80">{e.tag}</span>
+                  </span>
+                  <span aria-hidden className="mt-1 font-mono text-[10px] text-muted transition group-open:rotate-45">＋</span>
+                </summary>
+                <div className="border-t border-paper2 px-4 py-3.5">
+                  <span className="relative mb-3 block h-44 overflow-hidden rounded-lg border border-paper2 md:h-52">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/screens/${e.img}.jpg`} alt={`Recreated preview — ${e.t}`} loading="lazy" className="h-full w-full object-cover object-top" />
+                  </span>
+                  <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                    {e.flow.map((st, k) => (
+                      <span key={st} className="flex items-center gap-1.5">
+                        <span className="whitespace-nowrap rounded-full border border-accent/30 bg-accent/5 px-2.5 py-1 font-mono text-[9.5px] text-ink/80">{st}</span>
+                        {k < e.flow.length - 1 && <span aria-hidden className="text-accent/60">→</span>}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="text-[12.5px] leading-relaxed text-muted">{e.how}</p>
+                  <p className="mt-2.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/80">
+                    recreated workflow preview · the real system stays confidential
+                  </p>
+                </div>
+              </details>
             ))}
           </div>
           <p className="mt-4 border-t border-paper2 pt-3 font-mono text-[10.5px] text-muted">
