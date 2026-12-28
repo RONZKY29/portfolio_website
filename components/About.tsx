@@ -30,7 +30,8 @@ function FlipBadge() {
           <span aria-hidden className="badge-sheen pointer-events-none absolute inset-0 rounded-2xl" />
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 via-transparent to-transparent" />
           <span className="serif text-6xl italic text-white">RM</span>
-          <span className="mt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">est. 2026</span>
+          <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">Automation &amp; AI Systems</span>
+          <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-white/45">est. 2026</span>
         </div>
         <div
           className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-paper2 bg-surface p-6"
@@ -41,7 +42,7 @@ function FlipBadge() {
             <p className="serif mt-2 text-2xl italic text-navy">Ronric Manguiat</p>
             <p className="mt-1 text-xs text-muted">Automation Engineer · PH</p>
           </div>
-          <div className="space-y-1 font-mono text-[10.5px] text-muted">
+          <div className="space-y-1.5 font-mono text-[11.5px] text-muted">
             <p>CLEARANCE · FULL-STACK AUTOMATION</p>
             <p>CHANNELS · AMZ / WMT / SHOP / META</p>
             <p>STATUS · AVAILABLE FOR PROJECTS</p>
@@ -71,7 +72,7 @@ export default function About() {
             and the executive workflows that hold them together.
           </p>
           <p className="mb-7 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
-            Systems shipped across 7 organizations · 6 industries · since 2021
+            Systems shipped for 20+ businesses · 10 industries · since 2021
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a href="/Ronric-Manguiat-Resume.pdf" download className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-bg transition hover:opacity-85">
