@@ -19,6 +19,7 @@ const config: Config = {
         "blue-soft": "#A6CFFF",
         lime: "#D6FF3F",
         good: "#16A34A",
+        gold: "#C9972C",
         bad: "#DC2626",
       },
       fontFamily: {

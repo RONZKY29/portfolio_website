@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Icon, { type IconName } from "./Icon";
+import { PREVIEWS } from "./IndustryPreviews";
 import Reveal from "./Reveal";
 import RepoProof from "./RepoProof";
 
@@ -53,9 +54,7 @@ const CREDS = [
 export default function Credentials() {
   const [cat, setCat] = useState<(typeof CATS)[number]>("All");
   const [ind, setInd] = useState(0);
-  useEffect(() => {
-    FIELDS.forEach((f) => { const i = new window.Image(); i.src = `/screens/${f.img}.jpg`; });
-  }, []);
+
   const shown = CREDS.filter((c: any) => cat === "All" || c.cat === cat);
   return (
     <section id="credentials" className="mx-auto max-w-6xl px-6 pb-28 pt-4">
@@ -120,15 +119,14 @@ export default function Credentials() {
                 </div>
                 <p className="mb-4 text-[14px] font-semibold text-ink">{FIELDS[ind].d}</p>
 
-                <motion.span
+                <motion.div
                   initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4, delay: 0.08 }}
-                  className="relative mb-5 block h-56 overflow-hidden rounded-xl border border-paper2 md:h-[340px]"
+                  className="relative mb-5 h-64 overflow-hidden rounded-xl border border-paper2 md:h-[340px]"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/screens/${FIELDS[ind].img}.jpg`} alt={`Recreated preview — ${FIELDS[ind].f}`} className="h-full w-full object-cover object-top" />
-                </motion.span>
+                  {(() => { const Pv = PREVIEWS[FIELDS[ind].img]; return <Pv />; })()}
+                </motion.div>
 
                 {/* sequential node illumination */}
                 <div className="mb-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
