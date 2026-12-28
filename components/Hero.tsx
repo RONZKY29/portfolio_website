@@ -84,9 +84,8 @@ export default function Hero() {
             ))}
           </motion.h1>
           <motion.p variants={item} className="mb-9 max-w-md text-[16px] leading-relaxed text-ink/80">
-            I design, build and run the automation layer for growing businesses —
-            from e-commerce brands and agencies to clinics and investment firms —
-            and this page proves it on live systems, not mockups.
+            I design, build and run the automation layer for growing businesses in
+            any industry — and this page proves it on live systems, not mockups.
           </motion.p>
           <motion.div variants={item} className="mb-4 flex flex-wrap gap-3">
             <button onClick={openAudit} className="rounded-full bg-navy px-6 py-3 text-sm font-semibold text-bg transition hover:opacity-85">
