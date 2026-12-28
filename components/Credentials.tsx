@@ -65,8 +65,8 @@ export default function Credentials() {
               { t: "Flagship Growth — agency", img: "backbone-1", d: "the production data backbone featured on this page", tag: "named, as stated in Trust",
                 flow: ["5 sales channels", "Daily pipelines", "Postgres marts", "Reports · dashboards · MCP"],
                 how: "The one you can inspect in full — it's the featured case study above, with a sanitized architecture view and live health checks on this page." },
-            ].map((e) => (
-              <details key={e.t} className="group min-w-0 rounded-xl border border-paper2 bg-bg open:border-muted">
+            ].map((e, i) => (
+              <details key={e.t} className={`group min-w-0 rounded-xl border border-paper2 bg-bg open:border-muted ${i === 4 ? "md:col-span-2" : ""}`}>
                 <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
                   <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   <span className="min-w-0 flex-1">
