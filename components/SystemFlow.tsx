@@ -134,7 +134,7 @@ export default function SystemFlow() {
   }, []);
 
   return (
-    <section id="architecture" className="engine-room py-24">
+    <section id="architecture" className="engine-room py-16">
       <div className="mx-auto max-w-6xl px-6">
       <Reveal>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">04 / System Architecture</p>

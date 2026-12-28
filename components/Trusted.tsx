@@ -21,7 +21,7 @@ const NOTES: { t: string; r: number; side: "l" | "r"; off: string; y: string; lx
 export default function Trusted() {
   const [hov, setHov] = useState<number | null>(null);
   return (
-    <section className="mx-auto max-w-6xl px-6 py-28">
+    <section className="mx-auto max-w-6xl px-6 py-20">
       <Reveal>
         <h2 className="mb-14 text-4xl font-bold text-navy md:text-5xl">
           <TextReveal>How I work —</TextReveal> <span className="serif-accent">verify it yourself</span>

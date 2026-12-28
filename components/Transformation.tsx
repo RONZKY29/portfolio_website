@@ -77,7 +77,7 @@ export default function Transformation() {
   const inView = useInView(seqRef, { once: true, margin: "-120px" });
 
   return (
-    <section id="transformation" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="transformation" className="mx-auto max-w-6xl px-6 py-20">
       <Reveal>
         <h2 className="mb-2 font-mono text-xs uppercase tracking-[0.3em] text-muted">02. The method</h2>
         <h3 className="mb-3 text-4xl font-bold text-navy md:text-5xl">

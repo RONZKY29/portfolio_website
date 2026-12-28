@@ -110,7 +110,7 @@ export default function Lab() {
   };
 
   return (
-    <section id="lab" className="engine-room py-24">
+    <section id="lab" className="engine-room py-16">
       <div className="mx-auto max-w-6xl px-6">
       <Reveal>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">05 / Automation Lab</p>

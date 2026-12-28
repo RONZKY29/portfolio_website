@@ -82,19 +82,7 @@ const STUDIES: Study[] = [
     screens: ["The engine · pipeline ready", "Generating · steps ticking live", "The report · written & delivered"],
   },
   {
-    n: "05", meta: "MCP / AI Engineer · Chat-queryable Data · 2026",
-    title: "DataDesk",
-    hook: "No dashboard. No SQL. Just ask.", repo: "https://github.com/RONZKY29/datadesk",
-    desc: "Ask your business anything in plain English and watch the MCP tool calls answer from live data — with a smart cache that makes repeat questions instant and free.",
-    tech: ["MCP server", "AI tool calls", "Smart caching"],
-    href: "https://ronzky29.github.io/datadesk/", img: "datadesk", stat: "0 SQL", statLabel: "plain-English answers, tools visible",
-    grad: "from-violet-600 to-purple-900", badge: "Live replica ↗",
-    challenge: "Answering 'how did we do last week?' means opening three dashboards and exporting a CSV.",
-    solution: "An MCP server exposes live business data as AI-callable tools — ask in plain English, watch the tool calls run, and repeat questions hit a smart cache for free.",
-    screens: ["Chat · ask your business anything", "Tool calls · answered from live data", "Compare · smart cache, $0 repeats"],
-  },
-  {
-    n: "06", meta: "AI Agent Engineer · Real Executions · 2026",
+    n: "05", meta: "AI Agent Engineer · Real Executions · 2026",
     title: "OpsPilot AI",
     hook: "Real agents. Real approvals. Real deliverables.", repo: "https://github.com/RONZKY29/portfolio_website",
     desc: "An agent operations command center: specialized agents genuinely plan, call tools, persist memory and queue outreach behind human approval gates — every step logged, every deliverable downloadable.",
@@ -104,6 +92,18 @@ const STUDIES: Study[] = [
     challenge: "AI demos usually fake the interesting part — the plan, the tool calls, the state. Operators need agents whose every execution is real, inspectable and gated.",
     solution: "A real tool-execution loop (model-planned when a key is present, scripted-plan sandbox otherwise — always labeled), persistent run history and memory, approval checkpoints for outreach, a daily cron doing scheduled work, and a cross-app event bus.",
     screens: ["Command center · roster & live console", "A run · real tool calls landing", "Approval queue · human in the loop"],
+  },
+  {
+    n: "06", meta: "MCP / AI Engineer · Chat-queryable Data · 2026",
+    title: "DataDesk",
+    hook: "No dashboard. No SQL. Just ask.", repo: "https://github.com/RONZKY29/datadesk",
+    desc: "Ask your business anything in plain English and watch the MCP tool calls answer from live data — with a smart cache that makes repeat questions instant and free.",
+    tech: ["MCP server", "AI tool calls", "Smart caching"],
+    href: "https://ronzky29.github.io/datadesk/", img: "datadesk", stat: "0 SQL", statLabel: "plain-English answers, tools visible",
+    grad: "from-violet-600 to-purple-900", badge: "Live replica ↗",
+    challenge: "Answering 'how did we do last week?' means opening three dashboards and exporting a CSV.",
+    solution: "An MCP server exposes live business data as AI-callable tools — ask in plain English, watch the tool calls run, and repeat questions hit a smart cache for free.",
+    screens: ["Chat · ask your business anything", "Tool calls · answered from live data", "Compare · smart cache, $0 repeats"],
   },
   {
     n: "07", meta: "Automation Engineer · Scheduling · 2026",
@@ -276,7 +276,7 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
 export default function Projects() {
   const [openStudy, setOpenStudy] = useState<Study | null>(null);
   return (
-    <section id="work" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="work" className="mx-auto max-w-6xl px-6 py-20">
       <Reveal>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">02 / Selected Work</p>
         <h2 className="mb-4 text-4xl font-bold text-navy md:text-5xl">
@@ -288,11 +288,13 @@ export default function Projects() {
         </p>
       </Reveal>
 
-      <div className="grid gap-7 md:grid-cols-2">
-        {STUDIES.map((s, i) => (
+      <div className="grid gap-6 md:grid-cols-6">
+        {STUDIES.map((s, i) => {
+          const feat = i === 0 || i === 4 || i === STUDIES.length - 1;
+          return (
           <motion.div
             key={s.n}
-            className={i === 0 || i === 5 || i === STUDIES.length - 1 ? "md:col-span-2" : undefined}
+            className={feat ? "md:col-span-6" : "md:col-span-2"}
             initial={{ opacity: 0, y: 30, filter: "brightness(0.45)" }}
             whileInView={{ opacity: 1, y: 0, filter: "brightness(1)" }}
             viewport={{ once: true, margin: "-70px" }}
@@ -303,7 +305,7 @@ export default function Projects() {
               className="group block h-full w-full overflow-hidden rounded-2xl border border-paper2 bg-surface text-left transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/30"
             >
               {/* preview block */}
-              <div className={`relative overflow-hidden ${i === 0 || i === 5 || i === STUDIES.length - 1 ? "h-56 md:h-80" : "h-44"}`}>
+              <div className={`relative overflow-hidden ${feat ? "h-56 md:h-72" : "h-40"}`}>
                 <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
                   className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]" />
                 <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-20`} />
@@ -313,7 +315,7 @@ export default function Projects() {
                 </span>
                 {s.stat && (
                   <span className="absolute bottom-3 left-4">
-                    <span className="block font-mono text-[30px] font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">{s.stat}</span>
+                    <span className={`block font-mono font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] ${feat ? "text-[30px]" : "text-[24px]"}`}>{s.stat}</span>
                     <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.15em] text-white/80">{s.statLabel}</span>
                   </span>
                 )}
@@ -326,18 +328,20 @@ export default function Projects() {
                   </span>
                 </span>
               </div>
-              <div className="p-6">
-                <h3 className="serif mb-1 text-2xl text-navy" style={{ fontStyle: "italic" }}>{s.title}</h3>
-                <p className="mb-2.5 text-[15px] font-semibold leading-snug text-ink">{s.hook}</p>
-                <p className="mb-4 text-[14px] leading-relaxed text-muted">{s.desc}</p>
-                <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.15em] text-muted">{s.meta}</p>
-                <p className="font-mono text-[11px] text-muted">
-                  {s.tech.join("  ·  ")}
-                </p>
+              <div className={feat ? "p-6" : "p-5"}>
+                <h3 className={`serif mb-1 text-navy ${feat ? "text-2xl" : "text-xl"}`} style={{ fontStyle: "italic" }}>{s.title}</h3>
+                <p className={`font-semibold leading-snug text-ink ${feat ? "mb-2.5 text-[15px]" : "mb-2 text-[13.5px]"}`}>{s.hook}</p>
+                <p className={`leading-relaxed text-muted ${feat ? "mb-4 text-[14px]" : "mb-3 line-clamp-3 text-[12.5px]"}`}>{s.desc}</p>
+                <p className={`font-mono uppercase tracking-[0.15em] text-muted ${feat ? "mb-4 text-[10px]" : "mb-0 text-[9px]"}`}>{s.meta}</p>
+                {feat && (
+                  <p className="mt-4 font-mono text-[11px] text-muted">
+                    {s.tech.join("  ·  ")}
+                  </p>
+                )}
               </div>
             </button>
           </motion.div>
-        ))}
+        );})}
       </div>
       <Portal>
         <AnimatePresence>

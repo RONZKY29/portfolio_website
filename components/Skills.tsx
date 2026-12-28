@@ -39,7 +39,7 @@ const ROWS = [
 export default function Skills() {
   const [open, setOpen] = useState(0);
   return (
-    <section id="expertise" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="expertise" className="mx-auto max-w-6xl px-6 py-20">
       <Reveal>
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <div>

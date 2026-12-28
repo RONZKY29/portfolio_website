@@ -58,7 +58,7 @@ function FlipBadge() {
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-28">
+    <section id="about" className="mx-auto max-w-6xl px-6 py-20">
       <div className="grid items-center gap-14 md:grid-cols-5">
         <Reveal className="md:col-span-3">
           <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">06 / About</p>

@@ -75,7 +75,7 @@ const FAQ = [
 
 export default function Offer() {
   return (
-    <section id="offer" className="mx-auto max-w-6xl px-6 py-24">
+    <section id="offer" className="mx-auto max-w-6xl px-6 py-16">
       <Reveal>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">07 / Working together</p>
         <h2 className="mb-3 text-4xl font-bold text-navy md:text-5xl">
