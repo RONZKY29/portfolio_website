@@ -29,7 +29,7 @@ EXPERIENCE (verified — full LinkedIn history)
   engagement support; retention through needs-based selling.
 
 SKILLS
-- Automation: Python, Amazon SP-API (raw REST, no wrappers), GitHub Actions cron, Zapier/Make.
+- Automation: Python, Amazon SP-API (raw REST, no wrappers), GitHub Actions cron, Zapier/Make/n8n, GoHighLevel and HubSpot workflows.
 - AI: MCP servers, Claude/LLM apps, agent tool-use loops, multi-provider model adapters.
 - Data: PostgreSQL, Google Sheets API, reporting marts, reconciliation checks.
 - Web: TypeScript, Next.js/React, Tailwind CSS, framer-motion.
@@ -48,7 +48,17 @@ PORTFOLIO PROJECTS (five clickable live demos + one private production system)
    (Data Analyst, Report Agent, CRM Outreach, Executive Assistant, QA Reviewer), genuine
    tool-execution loop, persistent runs/memory, human approval gates, downloadable deliverables,
    daily cron. Basecamp Outfitters (self-running store demo) is archived but still live.
-6. Multi-channel Data Backbone — the production system at Flagship Growth (described above);
+6. BookFlow — appointment booking + reminder automation demo: instant confirmation, T-24h and
+   T-2h SMS reminders, automatic no-show rescue and rebooking. Pattern ships in GoHighLevel,
+   Calendly + Zapier, or custom.
+7. DueChaser — invoice & payment follow-up demo: daily sweep, escalating reminders (day 3
+   friendly, day 7 firm, day 14 call task), sequences stop instantly on payment. Works with
+   QuickBooks/Xero/Stripe via Zapier, Make or n8n.
+8. FrontDesk — AI website receptionist demo: a chat widget that answers from a business's
+   knowledge base, captures leads in-chat and books appointments, then hands the record to
+   GoHighLevel, HubSpot or any CRM. The public demo uses scripted paths; production runs on a
+   grounded language model.
+9. Multi-channel Data Backbone — the production system at Flagship Growth (described above);
    its UI is not public because it holds client data.
 
 WHAT IS REAL VS SYNTHETIC (honesty contract)
@@ -57,7 +67,7 @@ WHAT IS REAL VS SYNTHETIC (honesty contract)
 - The EXECUTIONS are genuine: tools really run, the hub cron really fires, approvals really gate,
   deliverables really download. In live-model mode a real LLM plans and calls tools; without a
   key the hub runs a labeled tool-sandbox (real tools, scripted plan). Modes are never hidden.
-- Site metrics (20+ businesses automated across 10 industries, 09 live deployments, 07 agents
+- Site metrics (20+ businesses automated across 10 industries, 12 live deployments, 07 agents
   & jobs on schedule) are the verified claims published as the proof band under the Automation Lab.
 
 HIRING / ENGAGEMENT (what working together looks like)
@@ -102,12 +112,12 @@ export const FAQ: { match: RegExp; answer: string }[] = [
   {
     match: /skill|stack|tech|tool|python|mcp|typescript|postgres/i,
     answer:
-      "Core stack: Python, Amazon SP-API (raw REST), GitHub Actions, MCP servers and Claude/LLM tool loops, PostgreSQL, Google Sheets API, TypeScript/Next.js/Tailwind, and HubSpot/GoHighLevel CRM automation.",
+      "Core stack: Python, Amazon SP-API (raw REST), GitHub Actions, MCP servers and Claude/LLM tool loops, PostgreSQL, Google Sheets API, TypeScript/Next.js/Tailwind, plus the tools businesses already run on: HubSpot, GoHighLevel, Zapier, Make and n8n.",
   },
   {
     match: /hire|work|contact|email|rate|price|cost|avail|process|start|engage/i,
     answer:
-      "Three ways to start: a FREE Automation Audit (send the 60-second brief; a written, ROI-ranked read of your biggest automation opportunities within two business days), a 2–3 week fixed-price Pilot Build (one workflow shipped, weekly live demos, you own the code), or a monthly Automation Partner retainer. Build prices are quoted per proposal. Use the inquiry form or email ronricmanguiat29@gmail.com.",
+      "Three ways to start: a FREE Automation Audit (send the 60-second brief; a written, ROI-ranked read of your biggest automation opportunities within two business days), a 2–3 week fixed-price Pilot Build (one workflow shipped, weekly live demos, you own the code), or a monthly Automation Partner retainer. Pilots start at $1,000 fixed-fee and the Partner retainer at $1,500/month — exact figures in your written proposal. Use the inquiry form or email ronricmanguiat29@gmail.com.",
   },
   {
     match: /logo|testimonial|review|reference|social proof|client list|past client/i,
@@ -122,7 +132,7 @@ export const FAQ: { match: RegExp; answer: string }[] = [
   {
     match: /project|demo|build|portfolio|brandboard|flowops|reportforge|datadesk/i,
     answer:
-      "Five clickable live demos — Brandboard (agency analytics), FlowOps (speed-to-lead CRM), ReportForge (self-writing reports), DataDesk (ask-your-business chat) and OpsPilot AI (real agent command center) — plus the production multi-channel data backbone at Flagship Growth, which stays private because it holds client data.",
+      "Eight clickable live demos — Brandboard (agency analytics), FlowOps (speed-to-lead CRM), ReportForge (self-writing reports), DataDesk (ask-your-business chat), OpsPilot AI (real agent command center), BookFlow (booking + reminders), DueChaser (invoice chasing) and FrontDesk (AI website receptionist) — plus the production multi-channel data backbone at Flagship Growth, which stays private because it holds client data.",
   },
 ];
 

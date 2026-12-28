@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 /* The commercial layer: what hiring actually looks like. Every claim here is
    true today — fixed-fee first steps, client-owned code, weekly live demos.
-   No invented prices: numbers are quoted per proposal. */
+   Starting prices are floors; the exact figure always lands in the written proposal. */
 
 const openInquiry = (type: string) => {
   window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type } }));
@@ -27,7 +27,7 @@ const PLANS = [
   {
     name: "Pilot Build",
     tag: "Prove it",
-    duration: "2–3 weeks · fixed fee",
+    duration: "From $1,000 · 2–3 weeks · fixed fee",
     type: "Business Automation",
     featured: false,
     points: [
@@ -39,7 +39,7 @@ const PLANS = [
   {
     name: "Automation Partner",
     tag: "Scale it",
-    duration: "Monthly · build & run",
+    duration: "From $1,500/mo · build & run",
     type: "Business Automation",
     featured: false,
     points: [
@@ -52,7 +52,7 @@ const PLANS = [
 
 const STEPS = [
   ["01", "Send the brief", "60 seconds in the form below — what eats your team's hours."],
-  ["02", "Scoped proposal in 2 business days", "Fixed price, timeline, and exactly what ships."],
+  ["02", "Scoped proposal in 2 business days", "Exact fixed price, timeline, and exactly what ships."],
   ["03", "Build in the open", "Weekly live demos of working software — never a slide deck."],
 ];
 
@@ -65,7 +65,7 @@ const SAFE = [
 
 const FAQ = [
   ["How do we start?", "With the free Automation Audit: send the 60-second brief, and within two business days you get a written read of your biggest automation opportunities, ROI-ranked. If nothing's worth automating, the audit says so."],
-  ["What does it cost?", "The audit is free. Pilots are a fixed price quoted in your proposal within two business days; the Partner engagement is a flat monthly retainer — no hourly meters, no surprises."],
+  ["What does it cost?", "The audit is free. Pilot builds start at $1,000 fixed-fee, and the Partner engagement starts at $1,500/month flat — the exact figure lands in your written proposal within two business days. No hourly meters, no surprises."],
   ["Who owns the code?", "You do. Everything ships to your repositories with documentation and runbooks — no lock-in, no black boxes."],
   ["How does remote + timezone work?", "I'm in the Philippines (GMT+8) and work worldwide — async by default, with scheduled overlap for demos and decisions. Everything important lands in writing."],
   ["What happens after handover?", "Docs and runbooks mean your team can run it. If you'd rather not, the Partner engagement keeps me building and maintaining it."],
@@ -83,7 +83,7 @@ export default function Offer() {
         </h2>
         <p className="mb-12 max-w-2xl text-[15.5px] leading-relaxed text-ink/80">
           Everything above runs live — here&apos;s how it becomes yours. The audit is free
-          and written; builds are fixed prices quoted in your proposal within two business days.
+          and written; pilots start at $1,000 fixed-fee and the partner retainer at $1,500/month — exact figures in your proposal within two business days.
         </p>
       </Reveal>
 

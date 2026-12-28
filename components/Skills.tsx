@@ -22,7 +22,7 @@ const ROWS = [
   },
   {
     n: "03", a: "CRM &", b: "Ops Automation",
-    chips: "HubSpot · Salesforce · GoHighLevel · Zapier / Make",
+    chips: "HubSpot · GoHighLevel · Salesforce · Zapier · Make · n8n",
     desc: "Lead scoring, routing, SLA alarms and win-back sequences — CRMs that work the team instead of the other way around, with every action logged.",
     deliver: ["Speed-to-lead engines", "Cross-tool workflow sync", "Executive ops support systems"],
     proof: { label: "FlowOps — CRM command center", href: "https://ronzky29.github.io/flowops/", year: "2026" },

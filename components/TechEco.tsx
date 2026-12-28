@@ -32,8 +32,8 @@ const TOOLS: Tool[] = [
   { name: "Tailwind CSS", icon: "tailwindcss", glyph: "Tw", cat: "Frontend", usage: "Design systems as utilities — the editorial identity across every build.", projects: ["brandboard", "opspilot"] },
   { name: "PostgreSQL", icon: "postgresql", glyph: "Pg", cat: "Data", usage: "Relational backbone for pipeline landing zones and reporting marts.", projects: ["backbone"] },
   { name: "Google Sheets API", icon: "googlesheets", glyph: "Sh", cat: "Data", usage: "The delivery surface ops teams actually live in — upserts, not overwrites.", projects: ["backbone", "reportforge"] },
-  { name: "HubSpot / GHL", icon: "hubspot", glyph: "Hs", cat: "Ops", usage: "CRM wiring: lead scoring, routing, sequences and win-back automations.", projects: ["flowops"] },
-  { name: "Zapier / Make", icon: "zapier", glyph: "Zp", cat: "Ops", usage: "Glue automations between the tools a business already runs on.", projects: ["flowops"] },
+  { name: "HubSpot / GHL", icon: "hubspot", glyph: "Hs", cat: "Ops", usage: "CRM wiring in HubSpot and GoHighLevel: lead scoring, routing, sequences, booking and win-back automations.", projects: ["flowops", "bookflow", "frontdesk"] },
+  { name: "Zapier / Make / n8n", icon: "zapier", glyph: "Zp", cat: "Ops", usage: "Glue automations between the tools a business already runs on — Zapier, Make and n8n, picked per budget and complexity.", projects: ["flowops", "duechaser"] },
 ];
 
 const CATS = ["All", "Automation", "AI", "Frontend", "Data", "Ops"];
@@ -51,7 +51,7 @@ const NODE_POS: Record<string, [number, number]> = {
   "PostgreSQL": [40, 66],
   "Google Sheets API": [56, 88],
   "HubSpot / GHL": [74, 68],
-  "Zapier / Make": [88, 84],
+  "Zapier / Make / n8n": [88, 84],
 };
 /* edges = tools that ship together in the same live build */
 const EDGES: [string, string][] = (() => {
