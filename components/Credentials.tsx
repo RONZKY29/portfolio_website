@@ -67,6 +67,9 @@ export default function Credentials() {
                 how: "Each engagement runs on a documented rhythm — intake, delivery checklists, follow-ups and a weekly digest — so nothing depends on one person's memory." },
               { icon: "clock", f: "Financial & investment ops", d: "operational monitoring and automated cross-chain reporting", tag: "anonymized · operations only", img: "conf-invest",
                 how: "Monitors watch transactions across chains around the clock, flag anything that crosses a threshold, and compile the recurring report that used to be assembled by hand." },
+              { icon: "zap", f: "Trading & Web3 systems", d: "automated trading bots and tooling across stocks, crypto and forex", tag: "anonymized · tooling only, no advice, no performance claims",
+                flow: ["Market data feeds", "Strategy rules", "Order execution", "Risk limits & logs"],
+                how: "Bots ingest market data, apply the owner's strategy rules, execute with hard risk limits, and log every action for review. Built as tooling — strategies and outcomes belong to the client, and nothing here is financial advice." },
               { icon: "home", f: "Real estate", d: "lead intake, follow-up and listing coordination workflows", tag: "anonymized",
                 flow: ["Lead intake", "Follow-up sequences", "Listing coordination", "Status reporting"],
                 how: "Inquiries land in one intake, follow-up sequences keep every lead warm, and listing status stays visible without anyone chasing updates." },
@@ -78,7 +81,7 @@ export default function Credentials() {
               { icon: "refresh", f: "BPO & outsourced operations", d: "service and order workflows at volume", tag: "anonymized",
                 flow: ["Order & service queue", "Process scripts", "Quality checkpoints", "Shift reporting"],
                 how: "High-volume service work runs on structured queues, scripted processes and quality checkpoints — consistency at a scale where memory fails." },
-              { icon: "play", f: "Agencies — Flagship Growth", d: "the production data backbone featured on this page", tag: "named, as stated in Trust", img: "backbone-1", span: true,
+              { icon: "play", f: "Agencies — Flagship Growth", d: "the production data backbone featured on this page", tag: "named, as stated in Trust", img: "backbone-1",
                 how: "The one you can inspect in full — the featured case study above, with a sanitized architecture view and live health checks on this page." },
             ] as { icon: IconName; f: string; d: string; tag: string; img?: string; flow?: string[]; how: string; span?: boolean }[]).map((e, i) => (
               <motion.div
@@ -148,7 +151,7 @@ export default function Credentials() {
             ))}
           </motion.div>
           <p className="mt-4 border-t border-paper2 pt-3 font-mono text-[10.5px] text-muted">
-            15+ brands across eight industries + the named engagement ≈ the 20+ automated on the hero · what CAN be shown is below, code and all
+            15+ brands across nine industries + the named engagement ≈ the 20+ automated on the hero · what CAN be shown is below, code and all
           </p>
         </div>
         <p className="mb-6 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">The proof I can make public — open builds, source included</p>
