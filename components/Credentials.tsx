@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import Icon, { type IconName } from "./Icon";
 import Reveal from "./Reveal";
 import RepoProof from "./RepoProof";
 
@@ -18,6 +19,7 @@ const CREDS = [
 
 export default function Credentials() {
   const [cat, setCat] = useState<(typeof CATS)[number]>("All");
+  const [field, setField] = useState<number | null>(null);
   const shown = CREDS.filter((c: any) => cat === "All" || c.cat === cat);
   return (
     <section id="credentials" className="mx-auto max-w-6xl px-6 pb-28 pt-4">
@@ -48,57 +50,105 @@ export default function Credentials() {
             <p className="font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Where the 20+ businesses live</p>
             <p className="font-mono text-[10.5px] text-muted">client work is confidential — stated plainly, never shown</p>
           </div>
-          <div className="grid items-start gap-3 md:grid-cols-2">
-            {[
-              { t: "15+ marketplace brands", img: "conf-brands", d: "daily sales, ads & inventory pipelines, run through an agency engagement", tag: "names under NDA",
-                flow: ["Marketplace APIs", "Cloud scheduler", "Normalize & reconcile", "Dashboards · Sheets · Slack"],
-                how: "Every morning, raw sales, ads, inventory and refund data is pulled straight from each marketplace's API — no exports, no copy-paste — reconciled into one model, then delivered where each team already works." },
-              { t: "A care & consulting firm", img: "conf-care", d: "the executive back office: trackers, workflows, client coordination", tag: "anonymized",
-                flow: ["Client intake", "Self-updating trackers", "Templated follow-ups", "Executive digest"],
+          <motion.div
+            className="grid items-start gap-3 md:grid-cols-2"
+            initial="hide"
+            whileInView="show"
+            viewport={{ once: true, margin: "-60px" }}
+            variants={{ show: { transition: { staggerChildren: 0.06 } } }}
+          >
+            {([
+              { icon: "cart", f: "E-commerce & marketplaces", d: "15+ brands — daily sales, ads & inventory pipelines via an agency engagement", tag: "names under NDA", img: "conf-brands",
+                how: "Every morning, raw sales, ads, inventory and refund data is pulled straight from each marketplace's API — no exports — reconciled into one model, then delivered where each team already works." },
+              { icon: "shield", f: "Healthcare & care services", d: "the executive back office: trackers, registrations, client coordination", tag: "anonymized", img: "conf-care",
                 how: "Applications and registrations land in trackers that keep themselves current; templated workflows handle routine follow-ups; leadership reads one digest instead of a pile of threads." },
-              { t: "An investment firm", img: "conf-invest", d: "operational monitoring and automated cross-chain reporting", tag: "anonymized",
-                flow: ["Wallets & chains", "Automated monitors", "Threshold alerts", "Cross-chain report"],
-                how: "Monitors watch transactions across chains around the clock, flag anything that crosses a threshold, and compile the recurring report that used to be assembled by hand. Operations only — no advisory role." },
-              { t: "A global CX & sales provider", img: "conf-cx", d: "pipeline and service workflows at scale", tag: "anonymized",
-                flow: ["Lead & ticket queue", "Routing rules", "SLA timers", "Win-back sequences"],
+              { icon: "briefcase", f: "Consulting firms", d: "engagement workflows, client-delivery coordination and SOPs", tag: "anonymized",
+                flow: ["Engagement intake", "Delivery checklists", "Client follow-ups", "Leadership digest"],
+                how: "Each engagement runs on a documented rhythm — intake, delivery checklists, follow-ups and a weekly digest — so nothing depends on one person's memory." },
+              { icon: "clock", f: "Financial & investment ops", d: "operational monitoring and automated cross-chain reporting", tag: "anonymized · operations only", img: "conf-invest",
+                how: "Monitors watch transactions across chains around the clock, flag anything that crosses a threshold, and compile the recurring report that used to be assembled by hand." },
+              { icon: "home", f: "Real estate", d: "lead intake, follow-up and listing coordination workflows", tag: "anonymized",
+                flow: ["Lead intake", "Follow-up sequences", "Listing coordination", "Status reporting"],
+                how: "Inquiries land in one intake, follow-up sequences keep every lead warm, and listing status stays visible without anyone chasing updates." },
+              { icon: "scale", f: "Law & professional services", d: "client intake, document tracking and deadline workflows", tag: "anonymized",
+                flow: ["Client intake", "Document checklist", "Deadline tracking", "Matter status"],
+                how: "Intake is structured, required documents are tracked to a checklist, and deadline workflows escalate before anything slips — matter status readable at a glance." },
+              { icon: "mail", f: "Customer experience & sales", d: "pipeline and service workflows at scale", tag: "anonymized", img: "conf-cx",
                 how: "Work lands in a queue, routing rules assign the right owner, SLA timers escalate before a promise breaks, and lapsed contacts enter win-back automatically." },
-              { t: "Flagship Growth — agency", img: "backbone-1", d: "the production data backbone featured on this page", tag: "named, as stated in Trust",
-                flow: ["5 sales channels", "Daily pipelines", "Postgres marts", "Reports · dashboards · MCP"],
-                how: "The one you can inspect in full — it's the featured case study above, with a sanitized architecture view and live health checks on this page." },
-            ].map((e, i) => (
-              <details key={e.t} className={`group min-w-0 rounded-xl border border-paper2 bg-bg open:border-muted ${i === 4 ? "md:col-span-2" : ""}`}>
-                <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-                  <span aria-hidden className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[13.5px] font-semibold text-ink">{e.t}</span>
-                    <span className="block text-[12.5px] leading-snug text-muted">{e.d}</span>
-                    <span className="mt-0.5 block font-mono text-[9.5px] uppercase tracking-wider text-muted/80">{e.tag}</span>
-                  </span>
-                  <span aria-hidden className="mt-1 font-mono text-[10px] text-muted transition group-open:rotate-45">＋</span>
-                </summary>
-                <div className="border-t border-paper2 px-4 py-3.5">
-                  <span className="relative mb-3 block h-44 overflow-hidden rounded-lg border border-paper2 md:h-52">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/screens/${e.img}.jpg`} alt={`Recreated preview — ${e.t}`} loading="lazy" className="h-full w-full object-cover object-top" />
-                  </span>
-                  <div className="mb-3 flex flex-wrap items-center gap-1.5">
-                    {e.flow.map((st, k) => (
-                      <span key={st} className="flex items-center gap-1.5">
-                        <span className="whitespace-nowrap rounded-full border border-accent/30 bg-accent/5 px-2.5 py-1 font-mono text-[9.5px] text-ink/80">{st}</span>
-                        {k < e.flow.length - 1 && <span aria-hidden className="text-accent/60">→</span>}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="text-[12.5px] leading-relaxed text-muted">{e.how}</p>
-                  <p className="mt-2.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/80">
-                    recreated workflow preview · the real system stays confidential
-                  </p>
+              { icon: "refresh", f: "BPO & outsourced operations", d: "service and order workflows at volume", tag: "anonymized",
+                flow: ["Order & service queue", "Process scripts", "Quality checkpoints", "Shift reporting"],
+                how: "High-volume service work runs on structured queues, scripted processes and quality checkpoints — consistency at a scale where memory fails." },
+              { icon: "play", f: "Agencies — Flagship Growth", d: "the production data backbone featured on this page", tag: "named, as stated in Trust", img: "backbone-1", span: true,
+                how: "The one you can inspect in full — the featured case study above, with a sanitized architecture view and live health checks on this page." },
+            ] as { icon: IconName; f: string; d: string; tag: string; img?: string; flow?: string[]; how: string; span?: boolean }[]).map((e, i) => (
+              <motion.div
+                key={e.f}
+                variants={{ hide: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 0.61, 0.36, 1] } } }}
+                className={`min-w-0 ${e.span ? "md:col-span-2" : ""}`}
+              >
+                <div className={`group rounded-xl border bg-bg transition-colors duration-300 ${field === i ? "border-accent/50" : "border-paper2 hover:border-muted"}`}>
+                  <button
+                    onClick={() => setField(field === i ? null : i)}
+                    aria-expanded={field === i}
+                    className="flex w-full items-start gap-3 px-4 py-3 text-left"
+                  >
+                    <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ${field === i ? "bg-accent/15 text-accent" : "bg-blue-tint text-muted group-hover:text-accent"}`}>
+                      <Icon name={e.icon} size={15} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[13.5px] font-semibold text-ink">{e.f}</span>
+                      <span className="block text-[12.5px] leading-snug text-muted">{e.d}</span>
+                      <span className="mt-0.5 block font-mono text-[9.5px] uppercase tracking-wider text-muted/80">{e.tag}</span>
+                    </span>
+                    <motion.span aria-hidden animate={{ rotate: field === i ? 45 : 0 }} transition={{ duration: 0.25 }} className="mt-1 font-mono text-[12px] text-muted">
+                      ＋
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {field === i && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 0.61, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-t border-paper2 px-4 py-3.5">
+                          {e.img && (
+                            <motion.span
+                              initial={{ opacity: 0, scale: 0.985 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{ duration: 0.4, delay: 0.1 }}
+                              className={`relative mb-3 block overflow-hidden rounded-lg border border-paper2 ${e.span ? "h-56 md:h-72" : "h-44 md:h-52"}`}
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={`/screens/${e.img}.jpg`} alt={`Recreated preview — ${e.f}`} loading="lazy" className="h-full w-full object-cover object-top" />
+                            </motion.span>
+                          )}
+                          {e.flow && (
+                            <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                              {e.flow.map((st, k) => (
+                                <motion.span key={st} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + k * 0.07 }} className="flex items-center gap-1.5">
+                                  <span className="whitespace-nowrap rounded-full border border-accent/30 bg-accent/5 px-2.5 py-1 font-mono text-[9.5px] text-ink/80">{st}</span>
+                                  {k < (e.flow?.length ?? 0) - 1 && <span aria-hidden className="text-accent/60">→</span>}
+                                </motion.span>
+                              ))}
+                            </div>
+                          )}
+                          <p className="text-[12.5px] leading-relaxed text-muted">{e.how}</p>
+                          <p className="mt-2.5 font-mono text-[9px] uppercase tracking-[0.12em] text-muted/80">
+                            recreated workflow preview · the real system stays confidential
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-              </details>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
           <p className="mt-4 border-t border-paper2 pt-3 font-mono text-[10.5px] text-muted">
-            15+ brands + 5 organizations ≈ the 20+ automated on the hero · what CAN be shown is below, code and all
+            15+ brands across eight industries + the named engagement ≈ the 20+ automated on the hero · what CAN be shown is below, code and all
           </p>
         </div>
         <p className="mb-6 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">The proof I can make public — open builds, source included</p>

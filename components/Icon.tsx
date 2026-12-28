@@ -47,6 +47,21 @@ const P: Record<string, React.ReactNode> = {
     </>
   ),
   shield: <path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z" />,
+  home: <path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6" />,
+  briefcase: (
+    <>
+      <rect x="3" y="8" width="18" height="12" rx="2" />
+      <path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+    </>
+  ),
+  scale: <path d="M12 4v16M7 7l5-2 5 2M5 7l-2.5 6a3.5 3.5 0 0 0 7 0L7 7zM17 7l-2.5 6a3.5 3.5 0 0 0 7 0L19 7zM8 20h8" />,
+  cart: (
+    <>
+      <circle cx="9" cy="20" r="1.4" />
+      <circle cx="17" cy="20" r="1.4" />
+      <path d="M3 4h2l2.5 11h10L20 8H6" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof P;
