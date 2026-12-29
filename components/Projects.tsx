@@ -286,6 +286,12 @@ const CAT_OF: Record<string, Cat> = {
   FrontDesk: "AI & Intelligent Systems",
 };
 
+/* short blurbs for the featured cards — no truncation */
+const FEAT_BLURB: Record<string, string> = {
+  "Multi-channel Data Backbone": "Five commerce and advertising APIs power a unified reporting pipeline for dashboards, spreadsheets and AI tools.",
+  "OpsPilot AI": "Specialized agents execute tasks, log tool calls and queue actions for human approval.",
+};
+
 /* short one-to-two-sentence blurbs for the compact library cards */
 const BLURB: Record<string, string> = {
   Brandboard: "A complete Amazon brand dashboard: freshness rules, role-based client views, SQP logic and settlements.",
@@ -320,9 +326,9 @@ function Preview({ s, h, onOpen }: { s: Study; h: string; onOpen: () => void }) 
   return (
     <button onClick={onOpen} aria-label={`${s.title} — view case study`} className={`group relative block w-full overflow-hidden text-left ${h}`}>
       <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
-        className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
-      <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-10`} />
-      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+      <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-[0.06]`} />
+      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
       {s.stat && (
         <span className="absolute bottom-2.5 left-3.5">
           <span className="block font-mono text-[22px] font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">{s.stat}</span>
@@ -366,15 +372,15 @@ export default function Projects() {
             initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-70px" }}
-            transition={{ delay: i * 0.12, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/30"
+            transition={{ delay: i * 0.1, duration: 0.42, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-[4px] hover:shadow-2xl hover:shadow-black/30"
           >
             <Preview s={s} h="h-52 md:h-60" onOpen={() => setOpenStudy(s)} />
             <div className="p-6">
               <p className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">{s.n} · {s.meta}</p>
               <h3 className="serif mb-1 text-2xl italic text-navy">{s.title}</h3>
               <p className="mb-2 text-[14.5px] font-semibold leading-snug text-ink">{s.hook}</p>
-              <p className="mb-4 line-clamp-2 text-[13px] leading-relaxed text-muted">{s.desc}</p>
+              <p className="mb-4 text-[13px] leading-relaxed text-muted">{FEAT_BLURB[s.title] ?? s.desc}</p>
               <CardActions s={s} onOpen={() => setOpenStudy(s)} />
             </div>
           </motion.div>
@@ -384,7 +390,7 @@ export default function Projects() {
       {/* project library — compact, filterable */}
       <div className="mt-10">
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          <p className="mr-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Project library · {library.length} more</p>
+          <p className="mr-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Project library · {filtered.length} {cat === "All" ? "more" : filtered.length === 1 ? "project" : "projects"}</p>
           {CATS.map((c) => (
             <button
               key={c}
@@ -405,9 +411,9 @@ export default function Projects() {
                 layout
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.18 } }}
-                transition={{ delay: i * 0.05, duration: 0.45, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="flex flex-col overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/25"
+                exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2 } }}
+                transition={{ delay: i * 0.04, duration: 0.28, ease: [0.21, 0.47, 0.32, 0.98] }}
+                className="flex flex-col overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-[4px] hover:shadow-xl hover:shadow-black/25"
               >
                 <Preview s={s} h="h-36" onOpen={() => setOpenStudy(s)} />
                 <div className="flex flex-1 flex-col p-5">
