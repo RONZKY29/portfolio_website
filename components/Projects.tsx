@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import Portal from "./Portal";
 import Icon from "./Icon";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 import useModalA11y from "./useModalA11y";
+import { EASE } from "../lib/motion";
 
 type Study = {
   n: string;
@@ -361,25 +362,198 @@ function CardActions({ s, onOpen, compact }: { s: Study; onOpen: () => void; com
   );
 }
 
-function Preview({ s, h, onOpen }: { s: Study; h: string; onOpen: () => void }) {
+/* §02 — recreated workflow vignettes for the two featured systems: honest
+   miniature demonstrations in the site's own synthetic-data language, played
+   over the screenshot on hover (desktop) or tap (touch). They mount only
+   while active, so nothing loops off-screen. */
+
+function useTick(steps: number, ms: number) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % steps), ms);
+    return () => clearInterval(t);
+  }, [steps, ms]);
+  return i;
+}
+
+function MiniBackbone() {
+  const t = useTick(6, 800); // ~4.8s cycle
+  const chans = ["AMZ", "WMT", "TTS", "SHP", "META"];
+  return (
+    <div className="flex h-full w-full flex-col justify-center gap-2.5 bg-[#070b13]/95 px-5 font-mono text-[10px]">
+      <div className="flex gap-1.5">
+        {chans.map((c, k) => (
+          <span key={c} className={`flex-1 rounded border px-1 py-1 text-center transition-colors duration-300 ${t >= 1 && k <= t + 1 ? "border-[#4D9FFF]/60 text-[#cfe2ff]" : "border-white/15 text-white/45"}`}>{c}</span>
+        ))}
+      </div>
+      <div className="flex items-center gap-2 text-white/60">
+        <span>normalize ▸ postgres</span>
+        <span className="relative h-1 flex-1 overflow-hidden rounded bg-white/10">
+          <motion.span className="absolute inset-y-0 left-0 rounded bg-[#4D9FFF]/80" animate={{ width: t >= 2 ? "100%" : "6%" }} transition={{ duration: 0.7, ease: "easeOut" }} />
+        </span>
+      </div>
+      <div className="flex items-center justify-between text-white/70">
+        <span className={t >= 3 ? "text-emerald-400" : ""}>✓ Sheets</span>
+        <span className={t >= 4 ? "text-emerald-400" : ""}>✓ Dashboards</span>
+        <span className={t >= 4 ? "text-emerald-400" : ""}>✓ MCP chat</span>
+      </div>
+      <motion.p animate={{ opacity: t >= 5 ? 1 : 0.25 }} className="text-[11px] font-semibold text-white">
+        one morning number · <span className="text-[#8fc1ff]">$42,801</span> <span className="text-white/50">· synthetic demo</span>
+      </motion.p>
+    </div>
+  );
+}
+
+function MiniOps() {
+  const t = useTick(6, 850); // ~5.1s cycle
+  const rows = [
+    ["→ query_sales({days:14}) · 3ms", 1],
+    ["→ draft_outreach(2 contacts) · queued", 2],
+    ["⏸ awaiting human approval…", 3],
+    ["✓ approved — action logged", 4],
+  ] as const;
+  return (
+    <div className="flex h-full w-full flex-col justify-center gap-1.5 bg-[#070b13]/95 px-5 font-mono text-[10.5px]">
+      <p className="text-white/55">DATA ANALYST — live tool calls</p>
+      {rows.map(([l, at]) => (
+        <p key={l} className={`rounded border border-white/10 px-2 py-1 transition-colors duration-300 ${t >= at ? (at === 4 ? "text-emerald-400" : at === 3 ? "text-amber-300/90" : "text-[#cfe2ff]") : "text-white/30"}`}>{l}</p>
+      ))}
+      <motion.p animate={{ opacity: t >= 5 ? 1 : 0.25 }} className="text-white/80">every step genuine · scripted demo plan</motion.p>
+    </div>
+  );
+}
+
+const VIGNETTES: Record<string, () => JSX.Element> = {
+  "Multi-channel Data Backbone": MiniBackbone,
+  "OpsPilot AI": MiniOps,
+};
+
+function Preview({
+  s, h, onOpen, dir = "up", light = false, live = false, onHover,
+}: {
+  s: Study; h: string; onOpen: () => void; dir?: "left" | "right" | "up"; light?: boolean; live?: boolean; onHover?: (on: boolean) => void;
+}) {
+  const reduce = useReducedMotion();
+  const Vig = VIGNETTES[s.title];
+  const clipFrom = dir === "left" ? "inset(0% 100% 0% 0%)" : dir === "right" ? "inset(0% 0% 0% 100%)" : "inset(100% 0% 0% 0%)";
   return (
     <motion.button
       layoutId={`case-visual-${s.n}`}
-      transition={{ layout: { duration: 0.36, ease: [0.21, 0.47, 0.32, 0.98] } }}
+      transition={{ layout: { duration: 0.36, ease: EASE } }}
       style={{ borderRadius: 0 }}
-      onClick={onOpen} aria-label={`${s.title} — view case study`} className={`group relative block w-full overflow-hidden text-left ${h}`}>
-      <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
-        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
-      <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-[0.06]`} />
-      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+      onClick={onOpen}
+      onMouseEnter={() => onHover?.(true)}
+      onMouseLeave={() => onHover?.(false)}
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--px", `${((e.clientX - r.left) / r.width) * 100}%`);
+        e.currentTarget.style.setProperty("--py", `${((e.clientY - r.top) / r.height) * 100}%`);
+      }}
+      aria-label={`${s.title} — view case study`}
+      className={`group relative block w-full overflow-hidden text-left ${h}`}
+    >
+      {/* directional clip-mask reveal on first view */}
+      <motion.div
+        aria-hidden
+        className="absolute inset-0"
+        initial={reduce ? false : { clipPath: clipFrom }}
+        whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.75, ease: EASE }}
+      >
+        <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+        <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-[0.06]`} />
+        <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${light ? "from-black/20" : "from-black/45"} via-transparent to-transparent`} />
+      </motion.div>
+      {/* recreated workflow preview, mounted only while active */}
+      {Vig && (
+        <motion.span aria-hidden className="pointer-events-none absolute inset-0 z-[4] block" initial={false} animate={{ opacity: live ? 1 : 0 }} transition={{ duration: 0.35, ease: EASE }}>
+          {live && <Vig />}
+        </motion.span>
+      )}
+      {/* cursor-reactive lighting */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[5] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background: "radial-gradient(260px circle at var(--px,50%) var(--py,50%), rgba(255,255,255,0.13), transparent 65%)" }}
+      />
       {s.stat && (
-        <span className="absolute bottom-2.5 left-3.5">
-          <span className="block font-mono text-[22px] font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">{s.stat}</span>
-          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.15em] text-white/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">{s.statLabel}</span>
+        <span className="absolute bottom-2.5 left-3.5 z-[5]">
+          <span className="block font-mono text-[23px] font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">{s.stat}</span>
+          <span className="mt-1 block font-mono text-[9.5px] uppercase tracking-[0.15em] text-white/90 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">{s.statLabel}</span>
         </span>
       )}
-      <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">{s.badge}</span>
+      <span className="absolute right-3 top-3 z-[5] rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">{s.badge}</span>
     </motion.button>
+  );
+}
+
+/* §02 — featured card: layered parallax tilt (≤ ~3.5°), hover/tap-driven
+   workflow preview, lighter scrim so the capture reads. */
+function FeaturedCard({
+  s, i, live, setLive, canAnimate, onOpen,
+}: {
+  s: Study; i: number; live: boolean; setLive: (on: boolean) => void; canAnimate: boolean; onOpen: () => void;
+}) {
+  const reduce = useReducedMotion();
+  const tx = useMotionValue(0.5);
+  const ty = useMotionValue(0.5);
+  const sx = useSpring(tx, { stiffness: 160, damping: 20 });
+  const sy = useSpring(ty, { stiffness: 160, damping: 20 });
+  const rotX = useTransform(sy, [0, 1], [3.2, -3.2]);
+  const rotY = useTransform(sx, [0, 1], [-3.5, 3.5]);
+  const hasVig = !!VIGNETTES[s.title];
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-70px" }}
+      transition={{ delay: i * 0.1, duration: 0.42, ease: EASE }}
+      style={{ perspective: 1100 }}
+    >
+      <motion.div
+        style={reduce ? undefined : { rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
+        onPointerMove={(e) => {
+          if (reduce) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          tx.set((e.clientX - r.left) / r.width);
+          ty.set((e.clientY - r.top) / r.height);
+        }}
+        onPointerLeave={() => { tx.set(0.5); ty.set(0.5); }}
+        className="relative overflow-hidden rounded-2xl border border-paper2 bg-surface transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/30"
+      >
+        <div className="relative">
+          <Preview
+            s={s}
+            h="h-52 md:h-60"
+            dir={i === 0 ? "left" : "right"}
+            light
+            live={live && canAnimate}
+            onHover={(on) => !reduce && setLive(on)}
+            onOpen={onOpen}
+          />
+          {hasVig && (
+            <button
+              type="button"
+              onClick={() => setLive(!live)}
+              className="absolute bottom-2.5 right-3 z-[6] rounded-full bg-black/55 px-3 py-1 font-mono text-[10px] text-white backdrop-blur [@media(hover:hover)]:hidden"
+              aria-pressed={live}
+              aria-label={live ? "Pause workflow preview" : "Play workflow preview"}
+            >
+              {live ? "■ pause" : "▶ preview"}
+            </button>
+          )}
+        </div>
+        <div className="p-6">
+          <p className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">{s.n} · {s.meta}</p>
+          <h3 className="serif mb-1 text-2xl italic text-navy">{s.title}</h3>
+          <p className="mb-2 text-[14.5px] font-semibold leading-snug text-ink">{s.hook}</p>
+          <p className="mb-4 text-[13px] leading-relaxed text-muted">{FEAT_BLURB[s.title] ?? s.desc}</p>
+          <CardActions s={s} onOpen={onOpen} />
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -387,6 +561,10 @@ export default function Projects() {
   const [openStudy, setOpenStudy] = useState<Study | null>(null);
   const [cat, setCat] = useState<Cat>("All");
   const [expanded, setExpanded] = useState(false);
+  /* one workflow preview at a time, and only while the grid is on screen */
+  const [live, setLive] = useState<number | null>(null);
+  const featRef = useRef<HTMLDivElement>(null);
+  const featInView = useInView(featRef, { margin: "-15% 0px" });
 
   const featured = [STUDIES[0], STUDIES[4]];
   const library = STUDIES.filter((_, i) => i !== 0 && i !== 4);
@@ -408,25 +586,17 @@ export default function Projects() {
       </Reveal>
 
       {/* two flagship builds, side by side */}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div ref={featRef} className="grid gap-6 md:grid-cols-2">
         {featured.map((s, i) => (
-          <motion.div
+          <FeaturedCard
             key={s.n}
-            initial={{ opacity: 0, y: 26 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-70px" }}
-            transition={{ delay: i * 0.1, duration: 0.42, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-[4px] hover:shadow-2xl hover:shadow-black/30"
-          >
-            <Preview s={s} h="h-52 md:h-60" onOpen={() => setOpenStudy(s)} />
-            <div className="p-6">
-              <p className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">{s.n} · {s.meta}</p>
-              <h3 className="serif mb-1 text-2xl italic text-navy">{s.title}</h3>
-              <p className="mb-2 text-[14.5px] font-semibold leading-snug text-ink">{s.hook}</p>
-              <p className="mb-4 text-[13px] leading-relaxed text-muted">{FEAT_BLURB[s.title] ?? s.desc}</p>
-              <CardActions s={s} onOpen={() => setOpenStudy(s)} />
-            </div>
-          </motion.div>
+            s={s}
+            i={i}
+            live={live === i}
+            setLive={(on) => setLive(on ? i : null)}
+            canAnimate={featInView}
+            onOpen={() => setOpenStudy(s)}
+          />
         ))}
       </div>
 

@@ -2,9 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 import useModalA11y from "./useModalA11y";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Portal from "./Portal";
 import Icon from "./Icon";
+import { EASE } from "../lib/motion";
+
+/* coordinated field reveals when the inquiry panel opens */
+const fcol = { show: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } } };
+const fitem = {
+  hidden: { opacity: 0, y: 10 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: EASE } },
+};
 
 const TYPES = ["Automation Audit", "Business Automation", "AI / MCP Build", "CRM System", "Dashboard & Reporting", "Executive Support"];
 const TIMELINES = ["ASAP", "1–2 Months", "This Quarter", "Exploring"];
@@ -37,6 +45,7 @@ function Confetti() {
 
 export default function ConversationModal({ open, onClose, presetType = null }: { open: boolean; onClose: () => void; presetType?: string | null }) {
   useModalA11y(open, onClose, "inquiry-panel");
+  const reduce = useReducedMotion();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
@@ -99,6 +108,7 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           data-lenis-prevent
+          style={{ perspective: 1000 }}
           className="fixed inset-0 z-[150] flex items-center justify-center bg-black/70 p-5 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
@@ -106,10 +116,10 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
           aria-label="Start a conversation"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+            initial={{ opacity: 0, scale: 0.94, y: 18, rotateX: reduce ? 0 : 7 }}
+            animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 10, rotateX: reduce ? 0 : 3 }}
+            transition={{ duration: 0.4, ease: EASE }}
             onClick={(e) => e.stopPropagation()}
             id="inquiry-panel"
             className="relative grid max-h-[88vh] w-full max-w-3xl gap-8 overflow-y-auto overscroll-contain rounded-2xl border border-paper2 bg-surface p-8 shadow-2xl shadow-black/30 md:grid-cols-5"
@@ -146,18 +156,18 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                 </button>
               </div>
             ) : (
-            <div className="relative space-y-4 md:col-span-3">
-              <div className="grid grid-cols-2 gap-3">
+            <motion.div variants={fcol} initial={reduce ? false : "hidden"} animate="show" className="relative space-y-4 md:col-span-3">
+              <motion.div variants={fitem} className="grid grid-cols-2 gap-3">
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name *" aria-label="Your name (required)" required
                   className="rounded-xl border border-paper2 bg-bg px-4 py-2.5 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
                 <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email *" type="email" aria-label="Your email (required)" required
                   className="rounded-xl border border-paper2 bg-bg px-4 py-2.5 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
-              </div>
-              <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company / brand" aria-label="Company or brand"
+              </motion.div>
+              <motion.input variants={fitem} value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Company / brand" aria-label="Company or brand"
                 className="w-full rounded-xl border border-paper2 bg-bg px-4 py-2.5 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
               <input value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" placeholder="Website"
                 className="absolute -left-[9999px] top-0 h-px w-px opacity-0" />
-              <div>
+              <motion.div variants={fitem}>
                 <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Project type</p>
                 <div className="flex flex-wrap gap-2">
                   {TYPES.map((t) => (
@@ -167,8 +177,8 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                     </button>
                   ))}
                 </div>
-              </div>
-              <div>
+              </motion.div>
+              <motion.div variants={fitem}>
                 <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Target timeline</p>
                 <div className="flex flex-wrap gap-2">
                   {TIMELINES.map((t) => (
@@ -178,8 +188,8 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                     </button>
                   ))}
                 </div>
-              </div>
-              <div>
+              </motion.div>
+              <motion.div variants={fitem}>
                 <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Budget range <span className="opacity-60">(optional)</span></p>
                 <div className="flex flex-wrap gap-2">
                   {BUDGETS.map((b) => (
@@ -189,8 +199,8 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                     </button>
                   ))}
                 </div>
-              </div>
-              <div>
+              </motion.div>
+              <motion.div variants={fitem}>
                 <div className="mb-2 flex items-center justify-between">
                   <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">Project brief / message *</p>
                   <span className="font-mono text-[10px] text-muted/80">{brief.length} / 1000</span>
@@ -198,11 +208,11 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                 <textarea value={brief} onChange={(e) => setBrief(e.target.value.slice(0, 1000))} rows={4} aria-label="Project brief or message (required)" required
                   placeholder="Share what you are building, key workflows, or what eats your team's hours…"
                   className="w-full resize-none rounded-xl border border-paper2 bg-bg px-4 py-3 text-sm text-ink placeholder-muted/70 outline-none focus:border-muted" />
-              </div>
-              <button onClick={send} disabled={!valid || status === "sending"}
+              </motion.div>
+              <motion.button variants={fitem} onClick={send} disabled={!valid || status === "sending"}
                 className="w-full rounded-full bg-navy py-3 text-sm font-semibold text-bg transition hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-35">
                 {status === "sending" ? "⟳ Sending…" : "✈ Send Inquiry"}
-              </button>
+              </motion.button>
               <p aria-live="polite" className={`text-center font-mono text-[10px] ${status === "error" ? "text-red-300/80" : "text-muted"}`}>
                 {note || "Delivers straight to my inbox — replies within one business day. If sending fails, your email app opens pre-filled as the fallback."}
               </p>
@@ -211,7 +221,7 @@ export default function ConversationModal({ open, onClose, presetType = null }: 
                   ✉ Email me directly instead
                 </button>
               )}
-            </div>
+            </motion.div>
             )}
           </motion.div>
         </motion.div>
