@@ -74,10 +74,10 @@ export default function Skills() {
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 aria-expanded={isOpen}
                 aria-controls={`expertise-panel-${r.n}`}
-                className="relative flex w-full flex-wrap items-center gap-4 py-6 text-left"
+                className="relative flex w-full items-center gap-4 py-6 text-left md:flex-wrap"
               >
-                <span className="font-mono text-[11px] text-muted">{r.n}</span>
-                <span className="text-2xl font-semibold text-navy md:text-3xl">
+                <span className="shrink-0 font-mono text-[11px] text-muted">{r.n}</span>
+                <span className="min-w-0 flex-1 text-2xl font-semibold text-navy md:text-3xl">
                   {r.a} <span className="serif-accent font-medium">{r.b}</span>
                 </span>
 
@@ -87,7 +87,7 @@ export default function Skills() {
                 </span>
 
                 <span className="hidden font-mono text-[11px] text-muted md:block">{r.chips}</span>
-                <span aria-hidden className={`flex h-9 w-9 items-center justify-center rounded-full border text-lg transition-all duration-200 ${isOpen ? "rotate-45 border-navy bg-navy text-bg" : "border-paper2 text-ink group-hover/row:border-accent/50 group-hover/row:text-navy"}`}>
+                <span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-lg transition-all duration-200 ${isOpen ? "rotate-45 border-navy bg-navy text-bg" : "border-paper2 text-ink group-hover/row:border-accent/50 group-hover/row:text-navy"}`}>
                   +
                 </span>
               </button>

@@ -12,6 +12,9 @@ import Icon from "./Icon";
 
 type Run = { id: string; agent: string; status: string; mode: string; steps: any[]; result: string; created: string };
 const mono = "font-mono text-[10px] uppercase tracking-[0.2em]";
+/* these two render during SSR, so they must format identically on server and client */
+const fmtDay = (iso: string) => new Date(iso).toLocaleDateString("en-US", { timeZone: "UTC" });
+const clip = (s: string) => (s.length > 220 ? s.slice(0, 220) + "…" : s);
 const modeLabel = (m: string) => (m === "tool-sandbox" ? "demo plan" : m);
 
 const RUNNABLE = [
@@ -178,7 +181,7 @@ export default function Lab() {
                   {st.type === "tool" ? (
                     <><span className="text-navy">→ {st.tool}</span>({JSON.stringify(st.args)}) · {st.ms}ms</>
                   ) : (
-                    <span>{st.type === "thought" ? "🧠 " : "· "}{String(st.detail).slice(0, 160)}</span>
+                    <span>{st.type === "thought" ? "🧠 " : "· "}{clip(String(st.detail))}</span>
                   )}
                 </div>
               ))}
@@ -220,7 +223,7 @@ export default function Lab() {
               {events.length === 0 && (
                 <p className="py-8 text-center text-[12.5px] text-muted">
                   Cross-app events land here as the demos run
-                  {status?.durable ? "." : ` · last verified ${new Date(SEED.capturedAt).toLocaleDateString()}.`}
+                  {status?.durable ? "." : ` · last verified ${fmtDay(SEED.capturedAt)}.`}
                 </p>
               )}
               {events.slice(0, 10).map((e: any, i: number) => (
@@ -242,7 +245,7 @@ export default function Lab() {
                   <Icon name="refresh" size={10} /> last full pass {new Date(SEED.health.ts).toLocaleString()} — live checks resume when the hub wakes
                 </p>
               )}
-              {health.length === 0 && <p className="py-6 text-center text-[12.5px] text-muted">waking the checker — last full pass {new Date(SEED.capturedAt).toLocaleDateString()}</p>}
+              {health.length === 0 && <p className="py-6 text-center text-[12.5px] text-muted">waking the checker — last full pass {fmtDay(SEED.capturedAt)}</p>}
               {health.map((h: any) => (
                 <a key={h.name} href={h.url} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2.5 rounded-lg border border-paper2 bg-bg px-3 py-2 font-mono text-[10.5px] text-muted transition hover:border-muted">

@@ -176,7 +176,10 @@ export default function Hero() {
             </div>
             <TilePortrait />
             <div className="flex items-center justify-between px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              <span>Run your cursor over me</span>
+              <span>
+                <span className="hidden [@media(hover:hover)]:inline">Run your cursor over me</span>
+                <span className="[@media(hover:hover)]:hidden">Hello from Manila</span>
+              </span>
               <span className="opacity-70">PH · 2026</span>
             </div>
           </motion.div>

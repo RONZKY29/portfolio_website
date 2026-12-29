@@ -95,9 +95,9 @@ export default function Offer() {
         {PLANS.map((p, i) => (
           <Reveal key={p.name} delay={i * 0.08}>
             <div className={`flex h-full flex-col rounded-2xl border bg-surface p-6 transition duration-300 hover:-translate-y-1 ${p.featured ? "border-accent shadow-[0_0_30px_rgb(var(--accent)/0.15)] hover:shadow-[0_0_46px_rgb(var(--accent)/0.24)]" : "border-paper2 hover:border-muted hover:shadow-xl hover:shadow-black/20"}`}>
-              <div className="mb-1 grid min-h-8 grid-cols-[1fr_auto] items-start gap-2">
-                <span className={`font-mono text-[10px] uppercase tracking-[0.25em] ${p.featured ? "text-accent" : "text-muted"}`}>{p.tag}</span>
-                <span className="text-right font-mono text-[10.5px] text-muted">{p.duration}</span>
+              <div className="mb-1 flex min-h-8 flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className={`whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.25em] ${p.featured ? "text-accent" : "text-muted"}`}>{p.tag}</span>
+                <span className="ml-auto text-right font-mono text-[10.5px] text-muted">{p.duration}</span>
               </div>
               <h3 className="serif mb-4 text-2xl italic text-navy">{p.name}</h3>
               <ul className="mb-6 space-y-2.5">

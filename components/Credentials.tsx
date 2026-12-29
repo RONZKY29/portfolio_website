@@ -123,7 +123,7 @@ export default function Credentials() {
                   initial={{ opacity: 0, scale: 0.99 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.4, delay: 0.08 }}
-                  className="relative mb-5 h-72 overflow-hidden rounded-xl border border-paper2 md:h-[440px]"
+                  className="relative mb-5 h-[420px] overflow-hidden rounded-xl border border-paper2 md:h-[440px]"
                 >
                   {(() => { const Pv = PREVIEWS[FIELDS[ind].img]; return <Pv />; })()}
                 </motion.div>

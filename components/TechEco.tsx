@@ -167,7 +167,7 @@ export default function TechEco() {
         </span>
       </div>
 
-      <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:hidden">
+      <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:hidden">
         <AnimatePresence mode="popLayout">
           {shown.map((t, idx) => (
             <motion.button

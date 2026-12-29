@@ -33,13 +33,13 @@ function Shell({ app, status, onReplay, children }: { app: string; status: strin
         <span aria-hidden className="flex gap-1">
           <i className="h-2 w-2 rounded-full bg-paper2" /><i className="h-2 w-2 rounded-full bg-paper2" /><i className="h-2 w-2 rounded-full bg-accent/60" />
         </span>
-        <span className="text-[13px] font-semibold tracking-tight text-ink">{app}</span>
-        <span className="rounded-full bg-blue-tint px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted">synthetic data</span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
+        <span className="min-w-0 truncate text-[13px] font-semibold tracking-tight text-ink">{app}</span>
+        <span className="hidden shrink-0 rounded-full bg-blue-tint px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted sm:inline-block">synthetic data</span>
+        <span className="ml-auto hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted sm:flex">
           <motion.i aria-hidden animate={{ opacity: [1, 0.35, 1] }} transition={{ duration: 2, repeat: Infinity }} className="h-1.5 w-1.5 rounded-full bg-good motion-reduce:animate-none" />
           {status}
         </span>
-        <button onClick={onReplay} aria-label="Replay automation sequence" className="rounded-full border border-paper2 px-2 py-0.5 font-mono text-[10px] text-muted transition hover:border-muted hover:text-ink">
+        <button onClick={onReplay} aria-label="Replay automation sequence" className="ml-auto shrink-0 whitespace-nowrap rounded-full border border-paper2 px-2 py-0.5 font-mono text-[10px] text-muted transition hover:border-muted hover:text-ink sm:ml-0">
           ⟳ replay
         </button>
       </div>
@@ -85,7 +85,7 @@ export function PvEcommerce() {
   return (
     <Shell app="PipelineOps" status="morning pull" onReplay={replay}>
       <div className="grid h-full grid-rows-[auto_1fr] gap-3">
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {[["Sales", "$42,801", "+14.3% wow"], ["Units", "1,942", "+6.1%"], ["Sessions", "28.4k", "+8.0%"], ["ROAS", "5.2×", "steady"]].map(([l, v, d]) => (
             <div key={l} className={`${card} px-3 py-2`}>
               <p className={label}>{l}</p>
@@ -95,10 +95,10 @@ export function PvEcommerce() {
           ))}
         </div>
         <div className="grid min-h-0 grid-cols-5 gap-2.5">
-          <div className={`${card} col-span-3 flex flex-col p-3`}>
+          <div className={`${card} col-span-5 flex flex-col p-3 sm:col-span-3`}>
             <div className="mb-1 flex items-baseline justify-between">
               <p className="text-[13px] font-semibold text-ink">Daily sales — last 7 days</p>
-              <p className="font-mono text-[10px] text-muted"><span className="text-accent">■</span> ordered sales · USD</p>
+              <p className="hidden font-mono text-[10px] text-muted sm:block"><span className="text-accent">■</span> ordered sales · USD</p>
             </div>
             <div className="flex min-h-0 flex-1 gap-2">
               <div className="flex flex-col justify-between py-1 text-right font-mono text-[10px] text-muted">
@@ -114,7 +114,7 @@ export function PvEcommerce() {
               </div>
             </div>
           </div>
-          <div className={`${card} col-span-2 flex flex-col p-3`}>
+          <div className={`${card} col-span-2 hidden flex-col p-3 sm:flex`}>
             <p className="mb-2 text-[13px] font-semibold text-ink">Delivery activity</p>
             <div className="flex min-h-0 flex-1 flex-col justify-between gap-1.5">
               {acts.map((l, k) => (
@@ -146,19 +146,19 @@ export function PvHealthcare() {
   return (
     <Shell app="CareDesk" status="trackers live" onReplay={replay}>
       <div className="grid h-full grid-cols-5 gap-3">
-        <div className={`${card} col-span-3 p-3`}>
+        <div className={`${card} col-span-5 p-3 sm:col-span-3`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">Application tracker</p>
-          <div className="mb-1.5 grid grid-cols-[1fr_1.2fr_auto_auto_auto] gap-2 px-2.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-            <span>Client</span><span>Application</span><span>Owner</span><span>Due</span><span>Status</span>
+          <div className="mb-1.5 grid grid-cols-[1fr_1.2fr_auto_auto] gap-2 px-2.5 font-mono text-[10px] uppercase tracking-wider text-muted sm:grid-cols-[1fr_1.2fr_auto_auto_auto]">
+            <span>Client</span><span>Application</span><span className="hidden sm:inline">Owner</span><span>Due</span><span>Status</span>
           </div>
           <div className="space-y-1.5">
             {rows.map(([c, a, o, due], k) => {
               const st = states[Math.max(0, Math.min(2, t - k))];
               return (
-                <Act key={c} on={t >= k} className="grid grid-cols-[1fr_1.2fr_auto_auto_auto] items-center gap-2 px-2.5 py-2">
-                  <span className="text-[12.5px] font-semibold text-ink">{c}</span>
+                <Act key={c} on={t >= k} className="grid grid-cols-[1fr_1.2fr_auto_auto] items-center gap-2 px-2.5 py-2 sm:grid-cols-[1fr_1.2fr_auto_auto_auto]">
+                  <span className="truncate text-[12.5px] font-semibold text-ink">{c}</span>
                   <span className="truncate text-[12px] text-muted">{a}</span>
-                  <span className="font-mono text-[10.5px] text-muted">{o}</span>
+                  <span className="hidden font-mono text-[10.5px] text-muted sm:inline">{o}</span>
                   <span className="font-mono text-[10.5px] text-muted">{due}</span>
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span key={st} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} className={`rounded-full px-2 py-0.5 text-center font-mono text-[10px] ${tone(st)}`}>{st}</motion.span>
@@ -168,7 +168,7 @@ export function PvHealthcare() {
             })}
           </div>
         </div>
-        <div className="col-span-2 grid grid-rows-2 gap-3">
+        <div className="col-span-2 hidden grid-rows-2 gap-3 sm:grid">
           <div className={`${card} p-3`}>
             <p className="mb-2 text-[13px] font-semibold text-ink">Compliance</p>
             <div className="space-y-1.5">
@@ -200,7 +200,7 @@ export function PvConsulting() {
   return (
     <Shell app="EngagePro" status="digest Mon 07:30" onReplay={replay}>
       <div className="grid h-full grid-cols-5 gap-3">
-        <div className={`${card} col-span-3 p-3`}>
+        <div className={`${card} col-span-5 p-3 sm:col-span-3`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">Engagements · stage · blockers</p>
           <div className="space-y-2">
             {eng.map(([n, stage, p, blocker], k) => (
@@ -217,7 +217,7 @@ export function PvConsulting() {
             ))}
           </div>
         </div>
-        <div className={`${card} col-span-2 flex flex-col p-3`}>
+        <div className={`${card} col-span-2 hidden flex-col p-3 sm:flex`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">Monday digest — writes itself</p>
           <div className="flex-1 space-y-1.5">
             {["3 engagements on rhythm", "11 checklist items closed", "2 items waiting on client — chased", "1 decision needed: scope B"].map((l, k) => (
@@ -239,7 +239,7 @@ export function PvFinancial() {
   return (
     <Shell app="ReconOps" status="sweep · 60s" onReplay={replay}>
       <div className="grid h-full grid-rows-[auto_1fr] gap-3">
-        <div className="grid grid-cols-4 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {[["Swept today", "4,218"], ["Matched", "99.2%"], ["Exceptions", "1 open"], ["Manual hours", "0"]].map(([l, v]) => (
             <div key={l} className={`${card} px-3 py-2`}>
               <p className={label}>{l}</p>
@@ -248,7 +248,7 @@ export function PvFinancial() {
           ))}
         </div>
         <div className="grid min-h-0 grid-cols-5 gap-3">
-          <div className={`${card} col-span-3 p-3`}>
+          <div className={`${card} col-span-5 p-3 sm:col-span-3`}>
             <p className="mb-2 text-[13px] font-semibold text-ink">Reconciliation — ledger vs chain</p>
             <div className="space-y-1.5">
               {rows.map(([id, amt, ok], k) => (
@@ -264,7 +264,7 @@ export function PvFinancial() {
               ))}
             </div>
           </div>
-          <div className={`${card} col-span-2 flex flex-col p-3`}>
+          <div className={`${card} col-span-2 hidden flex-col p-3 sm:flex`}>
             <p className="mb-2 text-[13px] font-semibold text-ink">Exception review queue</p>
             <Act on={t >= 4} className="border-gold/50 bg-gold/10 px-3 py-2">
               <p className="font-mono text-[11px] font-semibold text-gold">TX-2203 · 5.10 · over threshold</p>
@@ -293,7 +293,7 @@ export function PvTrading() {
   return (
     <Shell app="ExecDesk — stocks · crypto · forex" status="risk engine armed" onReplay={replay}>
       <div className="grid h-full grid-cols-5 gap-3">
-        <div className="col-span-2 flex min-h-0 flex-col gap-3">
+        <div className="col-span-2 hidden min-h-0 flex-col gap-3 sm:flex">
           <div className={`${card} flex min-h-0 flex-1 flex-col p-3`}>
             <div className="mb-1 flex items-baseline justify-between">
               <p className="text-[13px] font-semibold text-ink">Signal activity</p>
@@ -307,19 +307,19 @@ export function PvTrading() {
             <p className="mt-1.5 font-mono text-[11px] text-ink/85">1,284 evaluated · <span className="font-semibold text-good">17 rules matched</span></p>
           </div>
         </div>
-        <div className={`${card} col-span-2 p-3`}>
+        <div className={`${card} col-span-5 p-3 sm:col-span-2`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">Execution log</p>
           <div className="space-y-1.5">
             {logs.map(([ts, sym, res, toneCls], k) => (
               <Act key={ts} on={t >= k + 1} className="flex items-center justify-between gap-2 px-2.5 py-2 font-mono text-[11px]">
                 <span className="text-muted">{ts}</span>
-                <span className="font-semibold text-ink">{sym}</span>
+                <span className="whitespace-nowrap font-semibold text-ink">{sym}</span>
                 <span className={`${toneCls} text-right font-semibold`}>{res}</span>
               </Act>
             ))}
           </div>
         </div>
-        <div className={`${card} flex flex-col p-3`}>
+        <div className={`${card} hidden flex-col p-3 sm:flex`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">Risk controls</p>
           <div className="flex-1 space-y-2">
             {[["Max position", 1], ["Daily loss halt", 2], ["Exposure caps", 3], ["Immutable log", 5]].map(([l, at]) => (
@@ -346,12 +346,12 @@ export function PvRealEstate() {
   ] as const;
   return (
     <Shell app="LeadFlow" status="replies in seconds" onReplay={replay}>
-      <div className="grid h-full grid-cols-3 gap-3">
-        {cols.map(([col, items]) => (
-          <div key={col as string} className={`${card} p-3`}>
+      <div className="grid h-full grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+        {cols.map(([col, items], ci) => (
+          <div key={col as string} className={`${card} min-w-0 p-2 sm:p-3${ci === 2 ? " hidden sm:block" : ""}`}>
             <p className="mb-2 flex items-center justify-between text-[13px] font-semibold text-ink">
               {col as string}
-              <span className="rounded-full bg-blue-tint px-2 py-0.5 font-mono text-[10px] text-muted">{(items as readonly unknown[]).length}</span>
+              <span className="ml-1 shrink-0 rounded-full bg-blue-tint px-2 py-0.5 font-mono text-[10px] text-muted">{(items as readonly unknown[]).length}</span>
             </p>
             <div className="space-y-2">
               {(items as readonly (readonly [string, string, number])[]).map(([title, sub, at]) => (
@@ -415,7 +415,7 @@ export function PvCX() {
   return (
     <Shell app="RouteIQ" status="0 SLA breaches" onReplay={replay}>
       <div className="grid h-full grid-cols-5 gap-3">
-        <div className={`${card} col-span-2 p-3`}>
+        <div className={`${card} col-span-5 p-3 sm:col-span-2`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">Queue → routing</p>
           <div className="space-y-2">
             {[["Pricing question", "rule: territory B → Rep M", 0], ["Order status", "rule: order desk → Rep C", 1], ["Renewal inquiry", "rule: accounts → Rep P", 2]].map(([q, rule, at]) => (
@@ -426,7 +426,7 @@ export function PvCX() {
             ))}
           </div>
         </div>
-        <div className={`${card} col-span-2 flex flex-col p-3`}>
+        <div className={`${card} col-span-2 hidden flex-col p-3 sm:flex`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">SLA timers</p>
           {[["Lead #2281 · Rep M", "04:12 left", 72, 2], ["Ticket #884 · Rep C", "11:37 left", 38, 3]].map(([x, left, pct, at]) => (
             <div key={x as string} className="mb-2.5">
@@ -441,7 +441,7 @@ export function PvCX() {
           ))}
           <p className="mt-auto font-mono text-[10.5px] text-muted">escalation fires <span className="font-semibold text-ink">before</span> any breach</p>
         </div>
-        <div className={`${card} p-3`}>
+        <div className={`${card} hidden p-3 sm:block`}>
           <p className="mb-2 text-[13px] font-semibold text-ink">Win-back</p>
           <div className="space-y-1.5">
             <Tick on={t >= 1}><span className="text-[11.5px]">30d lapsed → step 2/4</span></Tick>
@@ -463,7 +463,7 @@ export function PvBPO() {
   return (
     <Shell app="VolumeOps" status="shift clean" onReplay={replay}>
       <div className="grid h-full grid-cols-5 gap-3">
-        <div className={`${card} col-span-3 flex flex-col p-3`}>
+        <div className={`${card} col-span-5 flex flex-col p-3 sm:col-span-3`}>
           <div className="mb-1 flex items-baseline justify-between">
             <p className="text-[13px] font-semibold text-ink">Queue throughput — today</p>
             <p className="font-mono text-[10px] text-muted"><span className="text-gold">■</span> items/hour</p>
@@ -484,7 +484,7 @@ export function PvBPO() {
             <motion.span animate={{ opacity: t >= 3 ? 1 : 0.62 }} className="font-semibold text-good">0 SLA breaches</motion.span>
           </p>
         </div>
-        <div className="col-span-2 grid grid-rows-2 gap-3">
+        <div className="col-span-2 hidden grid-rows-2 gap-3 sm:grid">
           <div className={`${card} p-3`}>
             <p className="mb-1.5 text-[13px] font-semibold text-ink">Quality checkpoints</p>
             <p className="text-[22px] font-bold leading-tight text-navy">38 / 38 <span className="text-[12px] font-semibold text-good">pass</span></p>
@@ -512,14 +512,14 @@ export function PvFlagship() {
   return (
     <Shell app="Production backbone — Flagship Growth" status="daily cron 15:00 UTC" onReplay={replay}>
       <div className="grid h-full grid-rows-[auto_1fr_auto] gap-1.5">
-        <div className="flex justify-between gap-2">
+        <div className="flex justify-between gap-1 sm:gap-2">
           {chans.map((c, k) => (
-            <motion.span key={c} animate={{ borderColor: t >= 0 ? "rgb(var(--accent) / 0.5)" : "rgb(var(--line))" }} transition={{ delay: k * 0.07 }} className="flex-1 rounded-lg border bg-surface px-2 py-2 text-center text-[12px] font-semibold text-ink">
+            <motion.span key={c} animate={{ borderColor: t >= 0 ? "rgb(var(--accent) / 0.5)" : "rgb(var(--line))" }} transition={{ delay: k * 0.07 }} className="min-w-0 flex-1 truncate rounded-lg border bg-surface px-1 py-1.5 text-center text-[10.5px] font-semibold text-ink sm:px-2 sm:py-2 sm:text-[12px]">
               {c}
             </motion.span>
           ))}
         </div>
-        <div className="relative grid grid-cols-3 items-stretch gap-3 py-1.5">
+        <div className="relative grid grid-cols-1 items-stretch gap-2 py-1.5 sm:grid-cols-3 sm:gap-3">
           {[["Ingestion", "raw REST · retries · backoff", 1], ["Processing", "normalize · validate · reconcile", 2], ["Postgres marts", "idempotent upserts · history", 3]].map(([n, d, at]) => (
             <motion.div key={n as string} animate={{ opacity: t >= (at as number) ? 1 : 0.62, borderColor: t >= (at as number) ? "rgb(var(--accent) / 0.55)" : "rgb(var(--line))" }} className={`${card} relative z-10 flex flex-col items-center justify-center px-3 py-3 text-center`}>
               <p className="text-[14px] font-bold text-ink">{n}</p>
@@ -528,24 +528,24 @@ export function PvFlagship() {
           ))}
           <motion.span
             aria-hidden
-            className="absolute top-1/2 z-20 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_rgb(var(--accent)/0.9)] motion-reduce:hidden"
+            className="absolute top-1/2 z-20 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_rgb(var(--accent)/0.9)] max-sm:hidden motion-reduce:hidden"
             animate={{ left: ["1%", "97%"], opacity: [0, 1, 1, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.span
             aria-hidden
-            className="absolute top-1/2 z-20 h-2 w-2 -translate-y-1/2 rounded-full bg-accent/70 shadow-[0_0_8px_rgb(var(--accent)/0.7)] motion-reduce:hidden"
+            className="absolute top-1/2 z-20 h-2 w-2 -translate-y-1/2 rounded-full bg-accent/70 shadow-[0_0_8px_rgb(var(--accent)/0.7)] max-sm:hidden motion-reduce:hidden"
             animate={{ left: ["1%", "97%"], opacity: [0, 0.8, 0.8, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 1.1 }}
           />
         </div>
         <div className="flex items-center justify-between gap-2">
           {outs.map((o, k) => (
-            <motion.span key={o} animate={{ opacity: t >= 4 ? 1 : 0.62, backgroundColor: t >= 4 ? "rgb(var(--accent) / 0.12)" : "rgb(var(--surface))" }} transition={{ delay: k * 0.08 }} className="flex-1 rounded-lg border border-paper2 px-2 py-2 text-center text-[12px] font-semibold text-ink">
+            <motion.span key={o} animate={{ opacity: t >= 4 ? 1 : 0.62, backgroundColor: t >= 4 ? "rgb(var(--accent) / 0.12)" : "rgb(var(--surface))" }} transition={{ delay: k * 0.08 }} className="min-w-0 flex-1 truncate rounded-lg border border-paper2 px-1 py-1.5 text-center text-[10.5px] font-semibold text-ink sm:px-2 sm:py-2 sm:text-[12px]">
               {o}
             </motion.span>
           ))}
-          <motion.span animate={{ opacity: t >= 5 ? 1 : 0 }} className="shrink-0 font-mono text-[11px] font-semibold text-good">✓ delivered · unattended</motion.span>
+          <motion.span animate={{ opacity: t >= 5 ? 1 : 0 }} className="shrink-0 font-mono text-[11px] font-semibold text-good max-sm:hidden">✓ delivered · unattended</motion.span>
         </div>
       </div>
     </Shell>

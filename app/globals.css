@@ -47,6 +47,11 @@ p.leading-relaxed:not([class*="text-center"]) {
   text-justify: inter-word;
   hyphens: auto;
 }
+/* …but never mid-word inside a link ("ar-/chitecture →" reads broken) */
+p.leading-relaxed a {
+  -webkit-hyphens: none;
+  hyphens: none;
+}
 
 section[id] {
   scroll-margin-top: 92px;

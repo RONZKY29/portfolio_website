@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/* Verifiability over testimonials: live last-push dates straight from the
-   public GitHub API. Fails silent (renders nothing) if rate-limited. */
+/* Verifiability over testimonials: live last-push dates from the public
+   GitHub API, read through the site's cached /api/gh proxy so visitors'
+   browsers never hit GitHub's unauthenticated rate limit. Fails silent. */
 
 const REPOS = ["portfolio_website", "brandboard", "flowops", "reportforge", "datadesk"];
 type R = { name: string; pushed_at: string; html_url: string };
@@ -18,7 +19,7 @@ export default function RepoProof() {
     } catch {}
     Promise.all(
       REPOS.map((r) =>
-        fetch(`https://api.github.com/repos/RONZKY29/${r}`).then((x) => (x.ok ? x.json() : null)).catch(() => null)
+        fetch(`/api/gh?repo=${r}`).then((x) => (x.ok ? x.json() : null)).then((d) => d?.repo ?? null).catch(() => null)
       )
     ).then((ds) => {
       const rs = ds.filter(Boolean).map((d: any) => ({ name: d.name, pushed_at: d.pushed_at, html_url: d.html_url }));

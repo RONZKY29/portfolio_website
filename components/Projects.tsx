@@ -252,11 +252,13 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
               />
             </motion.div>
           </AnimatePresence>
-          <button onClick={() => go(-1)} aria-label="Previous screen"
-            className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/80">‹</button>
-          <button onClick={() => go(1)} aria-label="Next screen"
-            className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/80">›</button>
-          <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 font-mono text-[10.5px] text-white backdrop-blur">
+          <div className="absolute bottom-3 right-3 z-10 flex gap-2">
+            <button onClick={() => go(-1)} aria-label="Previous screen"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/80">‹</button>
+            <button onClick={() => go(1)} aria-label="Next screen"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/80">›</button>
+          </div>
+          <span className="absolute bottom-3 left-3 max-w-[calc(100%-7rem)] truncate rounded-full bg-black/60 px-3 py-1 font-mono text-[10.5px] text-white backdrop-blur">
             {s.screens[slide]} · click to enlarge
           </span>
           <span className="absolute right-4 top-3 rounded bg-black/50 px-2 py-0.5 font-mono text-[10px] text-white/90">{slide + 1} / {s.screens.length}</span>
@@ -369,11 +371,11 @@ function Preview({ s, h, onOpen }: { s: Study; h: string; onOpen: () => void }) 
       <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
       <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-[0.06]`} />
-      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
       {s.stat && (
         <span className="absolute bottom-2.5 left-3.5">
           <span className="block font-mono text-[22px] font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">{s.stat}</span>
-          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.15em] text-white/85">{s.statLabel}</span>
+          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.15em] text-white/85 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">{s.statLabel}</span>
         </span>
       )}
       <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">{s.badge}</span>
@@ -431,7 +433,7 @@ export default function Projects() {
       {/* project library — compact, filterable */}
       <div className="mt-10">
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          <p className="mr-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Project library · {filtered.length} {cat === "All" ? "more" : filtered.length === 1 ? "project" : "projects"}</p>
+          <p className="mr-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Project library · {filtered.length} {cat === "All" ? (expanded ? "projects" : "more") : filtered.length === 1 ? "project" : "projects"}</p>
           {CATS.map((c) => (
             <button
               key={c}

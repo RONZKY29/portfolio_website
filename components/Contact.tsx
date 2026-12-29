@@ -73,7 +73,7 @@ export default function Contact() {
             </div>
             <p className="serif text-xl italic text-ink">Ronric Manguiat</p>
             <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-muted">
-              Project collaboration pass · PH
+              Project collaboration pass&nbsp;·&nbsp;PH
             </p>
           </motion.div>
         </Reveal>
