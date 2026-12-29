@@ -57,6 +57,20 @@ section[id] {
   scroll-margin-top: 92px;
 }
 
+/* §04 technology universe — glass cards with illuminated borders */
+.tech-glass {
+  background: rgb(var(--surface) / 0.55);
+  border-color: rgb(var(--line) / 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+.tech-glass:hover,
+.tech-glass:focus-visible {
+  border-color: rgb(var(--accent) / 0.45);
+  box-shadow: 0 0 22px rgb(var(--accent) / 0.13), inset 0 0 0 1px rgb(var(--accent) / 0.08);
+}
+
 /* §03 hover marquee band — inverted contrast in each theme */
 .ov-band {
   background: #e9eff7;

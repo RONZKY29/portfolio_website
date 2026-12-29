@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import useModalA11y from "./useModalA11y";
 import { TECH_ICONS } from "./techIcons";
 import { AnimatePresence, motion } from "framer-motion";
 import Portal from "./Portal";
 import Reveal from "./Reveal";
+import SpaceField from "./SpaceField";
 
 /* Technology ecosystem: filterable tool grid; each tool opens a dialog
    listing the live case studies that actually use it. */
@@ -81,10 +82,26 @@ export default function TechEco() {
   const [hov, setHov] = useState<string | null>(null);
   const shown = TOOLS.filter((t) => cat === "All" || t.cat === cat);
 
+  /* §04 — tell the space field where the hovered technology sits, so it can
+     illuminate the surrounding area */
+  const secRef = useRef<HTMLElement>(null);
+  const focusRef = useRef({ x: 0, y: 0, on: 0 });
+  const setFocus = (el: HTMLElement, on: number) => {
+    const c = secRef.current?.getBoundingClientRect();
+    if (!c) return;
+    const r = el.getBoundingClientRect();
+    focusRef.current = { x: r.x + r.width / 2 - c.x, y: r.y + r.height / 2 - c.y, on };
+  };
+  const clearFocus = () => {
+    focusRef.current = { ...focusRef.current, on: 0 };
+  };
+
   useModalA11y(!!tool, () => setTool(null), "tool-panel");
 
   return (
-    <section id="stack" className="mx-auto max-w-6xl px-6 pb-28 pt-4">
+    <section ref={secRef} id="stack" className="relative mx-auto max-w-6xl px-6 pb-28 pt-4">
+      <SpaceField focusRef={focusRef} />
+      <div className="relative z-10">
       <Reveal>
         <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">The stack behind it</p>
         <h2 className="mb-6 text-2xl font-bold text-navy md:text-3xl">
@@ -109,7 +126,7 @@ export default function TechEco() {
       </Reveal>
 
       {/* constellation — the ecosystem as a live network (lg+) */}
-      <div className="relative mb-2 hidden h-[480px] select-none lg:block" onMouseLeave={() => setHov(null)}>
+      <div className="relative mb-2 hidden h-[480px] select-none lg:block" onMouseLeave={() => { setHov(null); clearFocus(); }}>
         <svg aria-hidden className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
           {EDGES.map(([a, b]) => {
             const [ax, ay] = NODE_POS[a];
@@ -137,15 +154,16 @@ export default function TechEco() {
             <button
               key={t.name}
               onClick={() => setTool(t)}
-              onMouseEnter={() => setHov(t.name)}
-              onFocus={() => setHov(t.name)}
-              onBlur={() => setHov(null)}
+              onMouseEnter={(e) => { setHov(t.name); setFocus(e.currentTarget, 1); }}
+              onMouseLeave={clearFocus}
+              onFocus={(e) => { setHov(t.name); setFocus(e.currentTarget, 1); }}
+              onBlur={() => { setHov(null); clearFocus(); }}
               tabIndex={pass ? undefined : -1}
               aria-label={`${t.name} — ${t.cat}, ${t.projects.length} build${t.projects.length > 1 ? "s" : ""}`}
               className={`group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 rounded-xl transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${dim ? "opacity-25" : "opacity-100"}`}
               style={{ left: `${x}%`, top: `${y}%` }}
             >
-              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl border bg-surface shadow-lg transition duration-300 ${lit ? "scale-110 border-accent shadow-[0_0_24px_rgb(var(--accent)/0.45)]" : "border-paper2 shadow-black/20"}`}>
+              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl border bg-surface/60 shadow-lg backdrop-blur-md transition duration-300 ${lit ? "scale-110 border-accent shadow-[0_0_24px_rgb(var(--accent)/0.45)]" : "border-paper2 shadow-black/20"}`}>
                 {icoFor(t) ? (
                   <svg viewBox="0 0 24 24" width="22" height="22">
                     <path d={icoFor(t)!.path} className={`tech-ico${lit ? " tech-ico-on" : ""}`} style={{ "--brand": icoFor(t)!.hex } as React.CSSProperties} />
@@ -178,7 +196,9 @@ export default function TechEco() {
               exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.22 }}
               onClick={() => setTool(t)}
-              className="group flex items-center gap-4 rounded-2xl border border-paper2 bg-surface p-4 text-left transition hover:-translate-y-0.5 hover:border-muted"
+              onMouseEnter={(e) => setFocus(e.currentTarget, 1)}
+              onMouseLeave={clearFocus}
+              className="tech-glass group flex items-center gap-4 rounded-2xl border p-4 text-left transition hover:-translate-y-0.5"
             >
               <span aria-hidden className="tech-float flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-paper2 bg-bg" style={{ animationDelay: `${(idx % 6) * 0.65}s` }}>
                 {icoFor(t) ? (
@@ -269,6 +289,7 @@ export default function TechEco() {
         )}
       </AnimatePresence>
       </Portal>
+      </div>
     </section>
   );
 }
