@@ -57,6 +57,16 @@ section[id] {
   scroll-margin-top: 92px;
 }
 
+/* §03 hover marquee band — inverted contrast in each theme */
+.ov-band {
+  background: #e9eff7;
+  color: #0c1930;
+}
+html:not(.dark) .ov-band {
+  background: #0e2240;
+  color: #f2f6fb;
+}
+
 :root {
   --bg: 240 244 248;
   --surface: 255 255 255;
