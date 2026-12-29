@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Reveal from "./Reveal";
@@ -92,6 +92,13 @@ export default function Skills() {
     const r = e.currentTarget.getBoundingClientRect();
     return e.clientY - r.top < r.height / 2 ? ("top" as const) : ("bottom" as const);
   };
+  /* backstop: a fast exit can skip a row's own mouseleave — never let the
+     band outlive the cursor */
+  useEffect(() => {
+    const clear = () => setHov(null);
+    window.addEventListener("blur", clear);
+    return () => window.removeEventListener("blur", clear);
+  }, []);
   return (
     <section id="expertise" className="mx-auto max-w-6xl px-6 py-20">
       <Reveal>
@@ -111,7 +118,13 @@ export default function Skills() {
         </div>
       </Reveal>
 
-      <div className="divide-y divide-paper2 border-y border-paper2">
+      <div
+        className="divide-y divide-paper2 border-y border-paper2"
+        onMouseLeave={(e) => {
+          exitDir.current = edgeFrom(e);
+          setHov(null);
+        }}
+      >
         {ROWS.map((r, i) => {
           const isOpen = open === i;
           return (
@@ -156,11 +169,11 @@ export default function Skills() {
                       aria-hidden
                       className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
                       initial={{ y: hov.from === "top" ? "-102%" : "102%" }}
-                      animate={{ y: "0%", transition: { duration: 0.3, ease: EASE } }}
+                      animate={{ y: "0%", transition: { duration: 0.26, ease: EASE } }}
                       variants={{
                         exit: (d: "top" | "bottom") => ({
                           y: d === "top" ? "-102%" : "102%",
-                          transition: { duration: 0.24, ease: EASE },
+                          transition: { duration: 0.2, ease: EASE },
                         }),
                       }}
                       exit="exit"

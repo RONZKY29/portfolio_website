@@ -34,27 +34,6 @@ const CARD_H = 2.8;
 
 /* ---------- card face textures, drawn per theme ---------- */
 
-const T = {
-  dark: {
-    bg0: "#131c2c", bg1: "#070b13", ink: "#eef3fa", sub: "#9fb2cc", line: "rgba(238,243,250,0.16)",
-    accent: "#4D9FFF", good: "#2fbf71", photoBg: "#0b1220",
-  },
-  light: {
-    bg0: "#ffffff", bg1: "#eef3f9", ink: "#101820", sub: "#42526a", line: "rgba(16,24,32,0.16)",
-    accent: "#1766C2", good: "#16a34a", photoBg: "#dfe7f1",
-  },
-};
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
 function faceCanvas() {
   const c = document.createElement("canvas");
   c.width = 640;
@@ -62,147 +41,55 @@ function faceCanvas() {
   return c;
 }
 
-function drawChrome(ctx: CanvasRenderingContext2D, t: (typeof T)["dark"]) {
-  // base
-  const g = ctx.createLinearGradient(0, 0, 0, 896);
-  g.addColorStop(0, t.bg0);
-  g.addColorStop(1, t.bg1);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 640, 896);
-  // punched lanyard slot
-  ctx.fillStyle = "rgba(0,0,0,0.35)";
-  roundRect(ctx, 320 - 70, 34, 140, 26, 13);
-  ctx.fill();
-  ctx.strokeStyle = t.line;
-  ctx.lineWidth = 2;
-  roundRect(ctx, 320 - 70, 34, 140, 26, 13);
-  ctx.stroke();
-}
+/* Reference-identical faces: the front is the monochrome portrait, full
+   bleed, nothing else; the back is a plain near-black card with a single
+   centered RM mark. Same dark card in both themes, like the reference. */
 
-function makeFrontTexture(dark: boolean, img: HTMLImageElement | null) {
-  const t = dark ? T.dark : T.light;
+function makeFrontTexture(_dark: boolean, img: HTMLImageElement | null) {
   const c = faceCanvas();
   const ctx = c.getContext("2d")!;
-  drawChrome(ctx, t);
-
-  // portrait window
-  const px = 92, py = 104, pw = 456, ph = 430;
-  ctx.fillStyle = t.photoBg;
-  roundRect(ctx, px, py, pw, ph, 18);
-  ctx.fill();
+  ctx.fillStyle = "#0b0e14";
+  ctx.fillRect(0, 0, 640, 896);
   if (img) {
-    ctx.save();
-    roundRect(ctx, px, py, pw, ph, 18);
-    ctx.clip();
-    const scale = Math.max(pw / img.width, ph / img.height);
+    const scale = Math.max(640 / img.width, 896 / img.height);
     const dw = img.width * scale, dh = img.height * scale;
-    ctx.filter = "grayscale(1) contrast(1.06) brightness(1.02)";
-    ctx.drawImage(img, px + (pw - dw) / 2, py + (ph - dh) / 2 - 14, dw, dh);
+    ctx.filter = "grayscale(1) contrast(1.08) brightness(1.04)";
+    ctx.drawImage(img, (640 - dw) / 2, (896 - dh) / 2, dw, dh);
     ctx.filter = "none";
-    ctx.restore();
+    /* gentle vignette so the card edges read as an object */
+    const g = ctx.createRadialGradient(320, 420, 320, 320, 448, 660);
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(1, "rgba(0,0,0,0.38)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 640, 896);
   }
-  ctx.strokeStyle = t.line;
-  ctx.lineWidth = 2;
-  roundRect(ctx, px, py, pw, ph, 18);
-  ctx.stroke();
-
-  // identity
-  ctx.textAlign = "center";
-  ctx.fillStyle = t.ink;
-  ctx.font = "500 56px Fraunces, Georgia, serif";
-  ctx.fillText("Ronric Manguiat", 320, 626);
-  ctx.fillStyle = t.accent;
-  ctx.font = "600 23px 'JetBrains Mono', monospace";
-  ctx.fillText("AI & AUTOMATION ENGINEER", 320, 680);
-  ctx.fillStyle = t.sub;
-  ctx.font = "500 19px 'JetBrains Mono', monospace";
-  ctx.fillText("BUSINESS TRANSFORMATION SPECIALIST", 320, 716);
-
-  // rule + footer band
-  ctx.strokeStyle = t.line;
-  ctx.beginPath();
-  ctx.moveTo(92, 762);
-  ctx.lineTo(548, 762);
-  ctx.stroke();
-  ctx.textAlign = "left";
-  ctx.fillStyle = t.ink;
-  ctx.font = "italic 600 52px Fraunces, Georgia, serif";
-  ctx.fillText("RM", 92, 846);
-  ctx.textAlign = "right";
-  ctx.fillStyle = t.sub;
-  ctx.font = "500 19px 'JetBrains Mono', monospace";
-  ctx.fillText("PH · GMT+8 · EST. 2026", 548, 838);
-  // status dot, clear of the footer text
-  ctx.fillStyle = t.good;
-  ctx.beginPath();
-  ctx.arc(268, 831, 7, 0, Math.PI * 2);
-  ctx.fill();
-
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   return tex;
 }
 
-function makeBackTexture(dark: boolean) {
-  const t = dark ? T.dark : T.light;
+function makeBackTexture(_dark: boolean) {
   const c = faceCanvas();
   const ctx = c.getContext("2d")!;
-  drawChrome(ctx, t);
-
-  ctx.textAlign = "left";
-  ctx.fillStyle = t.sub;
+  const g = ctx.createLinearGradient(0, 0, 0, 896);
+  g.addColorStop(0, "#10141d");
+  g.addColorStop(1, "#05070c");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 640, 896);
+  /* single centered mark with a soft accent glow */
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = "rgba(77,159,255,0.55)";
+  ctx.shadowBlur = 90;
+  ctx.fillStyle = "#eef3fa";
+  ctx.font = "italic 600 190px Fraunces, Georgia, serif";
+  ctx.fillText("RM", 320, 430);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "rgba(238,243,250,0.4)";
   ctx.font = "500 20px 'JetBrains Mono', monospace";
-  ctx.fillText("ACCESS BADGE · @RONZKY29", 92, 136);
-
-  ctx.fillStyle = t.ink;
-  ctx.font = "600 24px 'JetBrains Mono', monospace";
-  ctx.fillText("CORE SPECIALIZATIONS", 92, 206);
-  ctx.font = "500 23px 'JetBrains Mono', monospace";
-  ctx.fillStyle = t.sub;
-  const rows = ["— Automation backbones & pipelines", "— AI, MCP servers & agents", "— CRM & operations systems", "— Self-writing reporting engines"];
-  rows.forEach((r, i) => ctx.fillText(r, 92, 254 + i * 44));
-
-  ctx.strokeStyle = t.line;
-  ctx.beginPath();
-  ctx.moveTo(92, 468);
-  ctx.lineTo(548, 468);
-  ctx.stroke();
-
-  ctx.fillStyle = t.ink;
-  ctx.font = "600 24px 'JetBrains Mono', monospace";
-  ctx.fillText("B.S. COMPUTER ENGINEERING", 92, 522);
-  ctx.fillStyle = t.sub;
-  ctx.font = "500 21px 'JetBrains Mono', monospace";
-  ctx.fillText("SYSTEMS SHIPPED SINCE 2021", 92, 558);
-
-  ctx.fillStyle = t.ink;
-  ctx.font = "600 24px 'JetBrains Mono', monospace";
-  ctx.fillText("CONTACT", 92, 628);
-  ctx.fillStyle = t.sub;
-  ctx.font = "500 21px 'JetBrains Mono', monospace";
-  ctx.fillText("ronricmanguiat29@gmail.com", 92, 664);
-  ctx.fillText("github.com/RONZKY29", 92, 698);
-
-  // barcode strip
-  let x = 92;
-  ctx.fillStyle = t.ink;
-  let seed = 7;
-  while (x < 436) {
-    seed = (seed * 16807) % 2147483647;
-    const w = 3 + (seed % 9);
-    ctx.fillRect(x, 764, w, 72);
-    x += w + 5 + (seed % 7);
-  }
-  ctx.fillStyle = t.good;
-  ctx.beginPath();
-  ctx.arc(462, 800, 7, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = t.sub;
-  ctx.font = "500 17px 'JetBrains Mono', monospace";
-  ctx.fillText("AVAILABLE", 478, 793);
-  ctx.fillText("FOR PROJECTS", 478, 815);
-
+  ctx.fillText("@RONZKY29", 320, 600);
+  ctx.textBaseline = "alphabetic";
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
@@ -267,7 +154,7 @@ function Band({ dark, img }: { dark: boolean; img: HTMLImageElement | null }) {
         rc.lerped.lerp(rc.translation(), delta * (10 + d * 40));
       });
       curve.points[0].copy(card.current.translation());
-      curve.points[0].y += 1.42;
+      curve.points[0].y += 1.56;
       curve.points[1].copy((j3.current as any).translation());
       curve.points[2].copy((j2.current as any).lerped);
       curve.points[3].copy((j1.current as any).lerped);
@@ -329,28 +216,34 @@ function Band({ dark, img }: { dark: boolean; img: HTMLImageElement | null }) {
             }}
           >
             <group ref={inner}>
-              <RoundedBox args={[CARD_W, CARD_H, 0.06]} radius={0.09} smoothness={4}>
+              <RoundedBox args={[CARD_W, CARD_H, 0.06]} radius={0.12} smoothness={4}>
                 <meshPhysicalMaterial
-                  color={dark ? "#111a29" : "#f3f6fb"}
-                  clearcoat={0.65}
-                  clearcoatRoughness={0.32}
+                  color="#0a0e16"
+                  clearcoat={0.6}
+                  clearcoatRoughness={0.34}
                   roughness={0.55}
                   metalness={0.08}
                 />
               </RoundedBox>
               <mesh position={[0, 0, 0.034]}>
                 <planeGeometry args={[CARD_W * 0.94, CARD_H * 0.957]} />
-                <meshPhysicalMaterial map={frontTex} clearcoat={0.5} clearcoatRoughness={0.28} roughness={0.5} metalness={0.05} />
+                <meshPhysicalMaterial map={frontTex} clearcoat={0.35} clearcoatRoughness={0.3} roughness={0.55} metalness={0.04} />
               </mesh>
               <mesh position={[0, 0, -0.034]} rotation={[0, Math.PI, 0]}>
                 <planeGeometry args={[CARD_W * 0.94, CARD_H * 0.957]} />
-                <meshPhysicalMaterial map={backTex} clearcoat={0.5} clearcoatRoughness={0.28} roughness={0.5} metalness={0.05} />
+                <meshPhysicalMaterial map={backTex} clearcoat={0.35} clearcoatRoughness={0.3} roughness={0.55} metalness={0.04} />
               </mesh>
-              {/* clasp */}
-              <mesh position={[0, CARD_H / 2 + 0.07, 0]}>
-                <boxGeometry args={[0.46, 0.2, 0.09]} />
-                <meshStandardMaterial color={dark ? "#9fb0c6" : "#6d7b90"} metalness={0.85} roughness={0.28} />
-              </mesh>
+              {/* black clip, like the reference */}
+              <group position={[0, CARD_H / 2 + 0.08, 0]}>
+                <mesh>
+                  <boxGeometry args={[0.34, 0.17, 0.1]} />
+                  <meshStandardMaterial color="#1c2534" metalness={0.75} roughness={0.3} />
+                </mesh>
+                <mesh position={[0, 0.15, 0]}>
+                  <boxGeometry args={[0.12, 0.17, 0.08]} />
+                  <meshStandardMaterial color="#161d2a" metalness={0.65} roughness={0.35} />
+                </mesh>
+              </group>
             </group>
           </group>
         </RigidBody>
@@ -358,10 +251,10 @@ function Band({ dark, img }: { dark: boolean; img: HTMLImageElement | null }) {
       <mesh ref={band}>
         <meshLineGeometry />
         <meshLineMaterial
-          color={dark ? "#243a5c" : "#1d3d66"}
+          color={dark ? "#2b3850" : "#141b29"}
           depthTest={false}
           resolution={[width, height]}
-          lineWidth={0.9}
+          lineWidth={0.55}
         />
       </mesh>
     </>
