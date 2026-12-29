@@ -96,7 +96,7 @@ export default function TechEco() {
               key={c}
               onClick={() => setCat(c)}
               aria-pressed={cat === c}
-              className={`rounded-full px-4 py-1.5 text-[12.5px] transition ${cat === c ? "bg-navy font-semibold text-bg" : "border border-paper2 text-muted hover:text-ink"}`}
+              className={`rounded-full px-4 py-1.5 text-[12.5px] transition ${cat === c ? "bg-navy font-semibold text-bg shadow-[0_0_18px_rgb(var(--accent)/0.25)]" : "border border-paper2 text-muted hover:text-ink"}`}
             >
               {c}
             </button>

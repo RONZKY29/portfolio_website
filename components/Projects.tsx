@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import Portal from "./Portal";
@@ -160,8 +160,21 @@ const INQUIRY_TYPE: Record<string, string> = {
 
 function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
   const [slide, setSlide] = useState(0);
+  const [dir, setDir] = useState(0);
   const [full, setFull] = useState(false);
+  const touchX = useRef<number | null>(null);
   useModalA11y(true, full ? () => setFull(false) : onClose, full ? "case-light" : "case-panel");
+  const go = (d: number) => { setDir(d); setSlide((v) => (v + d + s.screens.length) % s.screens.length); };
+  const jump = (i: number) => { setDir(i > slide ? 1 : -1); setSlide(i); };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.screens.length]);
   return (
     <motion.div
       data-lenis-prevent
@@ -201,33 +214,57 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
           <button onClick={onClose} data-autofocus aria-label="Close case study" className="ml-auto rounded-full border border-paper2 px-4 py-1.5 text-[12.5px] text-muted hover:text-navy"><Icon name="close" size={11} /> Close</button>
         </div>
 
-        {/* screens carousel — real captures */}
-        <div aria-live="polite" aria-atomic="true" className="relative h-64 overflow-hidden rounded-xl border border-white/10 bg-black/40 md:h-80">
-          {s.screens.map((_, k) => (
-            <div key={k} className={`absolute inset-0 transition-opacity duration-300 ${k === slide ? "opacity-100" : "pointer-events-none opacity-0"}`}>
+        {/* screens carousel — real captures; direction-aware, keyboard & swipe */}
+        <motion.div
+          layoutId={`case-visual-${s.n}`}
+          transition={{ layout: { duration: 0.36, ease: [0.21, 0.47, 0.32, 0.98] } }}
+          style={{ borderRadius: 12 }}
+          aria-live="polite" aria-atomic="true"
+          className="relative h-64 overflow-hidden rounded-xl border border-white/10 bg-black/40 md:h-80"
+          onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchX.current === null) return;
+            const dx = e.changedTouches[0].clientX - touchX.current;
+            touchX.current = null;
+            if (Math.abs(dx) > 42) go(dx < 0 ? 1 : -1);
+          }}
+        >
+          <AnimatePresence initial={false} custom={dir} mode="popLayout">
+            <motion.div
+              key={slide}
+              custom={dir}
+              variants={{
+                enter: (d: number) => ({ x: d > 0 ? "16%" : d < 0 ? "-16%" : 0, opacity: 0 }),
+                center: { x: 0, opacity: 1 },
+                exit: (d: number) => ({ x: d > 0 ? "-12%" : "12%", opacity: 0 }),
+              }}
+              initial="enter" animate="center" exit="exit"
+              transition={{ duration: 0.32, ease: [0.21, 0.47, 0.32, 0.98] }}
+              className="absolute inset-0"
+            >
               <Image
-                src={`/screens/${s.img}-${k + 1}.jpg`}
-                alt={k === slide ? `${s.title} — ${s.screens[k]}` : ""}
+                src={`/screens/${s.img}-${slide + 1}.jpg`}
+                alt={`${s.title} — ${s.screens[slide]}`}
                 fill sizes="(max-width: 768px) 100vw, 672px"
                 quality={88}
                 className="cursor-zoom-in object-cover object-top"
                 onClick={() => setFull(true)}
               />
-            </div>
-          ))}
-          <button onClick={() => setSlide((slide + s.screens.length - 1) % s.screens.length)} aria-label="Previous screen"
-            className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80">‹</button>
-          <button onClick={() => setSlide((slide + 1) % s.screens.length)} aria-label="Next screen"
-            className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur hover:bg-black/80">›</button>
+            </motion.div>
+          </AnimatePresence>
+          <button onClick={() => go(-1)} aria-label="Previous screen"
+            className="absolute left-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/80">‹</button>
+          <button onClick={() => go(1)} aria-label="Next screen"
+            className="absolute right-3 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/80">›</button>
           <span className="absolute bottom-3 left-3 rounded-full bg-black/60 px-3 py-1 font-mono text-[10.5px] text-white backdrop-blur">
             {s.screens[slide]} · click to enlarge
           </span>
           <span className="absolute right-4 top-3 rounded bg-black/50 px-2 py-0.5 font-mono text-[10px] text-white/90">{slide + 1} / {s.screens.length}</span>
-        </div>
+        </motion.div>
         <div className="mt-3 flex gap-2">
           {s.screens.map((sc, i) => (
-            <button key={sc} onClick={() => setSlide(i)}
-              className={`relative h-12 flex-1 overflow-hidden rounded-md border transition ${i === slide ? "border-white" : "border-white/15 opacity-60 hover:opacity-100"}`} aria-label={sc}>
+            <button key={sc} onClick={() => jump(i)}
+              className={`relative h-12 flex-1 overflow-hidden rounded-md border transition ${i === slide ? "border-accent" : "border-white/15 opacity-60 hover:opacity-100"}`} aria-label={sc}>
               <Image src={`/screens/${s.img}-${i + 1}.jpg`} alt="" fill sizes="220px" className="object-cover object-top" />
             </button>
           ))}
@@ -324,7 +361,11 @@ function CardActions({ s, onOpen, compact }: { s: Study; onOpen: () => void; com
 
 function Preview({ s, h, onOpen }: { s: Study; h: string; onOpen: () => void }) {
   return (
-    <button onClick={onOpen} aria-label={`${s.title} — view case study`} className={`group relative block w-full overflow-hidden text-left ${h}`}>
+    <motion.button
+      layoutId={`case-visual-${s.n}`}
+      transition={{ layout: { duration: 0.36, ease: [0.21, 0.47, 0.32, 0.98] } }}
+      style={{ borderRadius: 0 }}
+      onClick={onOpen} aria-label={`${s.title} — view case study`} className={`group relative block w-full overflow-hidden text-left ${h}`}>
       <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
       <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-[0.06]`} />
@@ -336,7 +377,7 @@ function Preview({ s, h, onOpen }: { s: Study; h: string; onOpen: () => void }) 
         </span>
       )}
       <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">{s.badge}</span>
-    </button>
+    </motion.button>
   );
 }
 

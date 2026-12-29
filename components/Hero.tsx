@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import TilePortrait from "./TilePortrait";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import MatrixBg from "./MatrixBg";
 import useLoaderReady from "./useLoaderReady";
 
@@ -15,6 +15,44 @@ const OUTCOMES: { pre: string; em: string }[] = [
 function openAudit() {
   window.dispatchEvent(new CustomEvent("open-inquiry", { detail: { type: "Automation Audit" } }));
   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+}
+
+const SPECS = ["AI Automation", "Intelligent Systems", "Business Operations", "Data Engineering", "Executive Technology"];
+
+/* §4C — rotating secondary specialization. Width is reserved by invisible
+   sizers so the swap never shifts adjacent text; masked vertical transition;
+   static for reduced motion and screen readers. */
+function RotatingSpec() {
+  const [i, setI] = useState(0);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce) return;
+    const t = setInterval(() => setI((v) => (v + 1) % SPECS.length), 2800);
+    return () => clearInterval(t);
+  }, [reduce]);
+  if (reduce) return <span>AI &amp; Automation Systems Engineer</span>;
+  return (
+    <>
+      <span className="sr-only">AI Automation · Intelligent Systems · Business Operations · Data Engineering · Executive Technology</span>
+      <span aria-hidden className="relative inline-grid overflow-hidden align-bottom">
+        {SPECS.map((sp) => (
+          <span key={sp} className="invisible col-start-1 row-start-1 whitespace-nowrap">{sp}</span>
+        ))}
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={SPECS[i]}
+            initial={{ y: "110%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "-110%" }}
+            transition={{ duration: 0.45, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="col-start-1 row-start-1 whitespace-nowrap text-accent"
+          >
+            {SPECS[i]}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </>
+  );
 }
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
@@ -63,7 +101,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-5">
         <motion.div variants={container} initial="hidden" animate={ready ? "show" : "hidden"} className="md:col-span-3" style={reduce ? undefined : { y: copyY }}>
           <motion.p variants={item} className="mb-5 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">
-            Ronric Manguiat — Business Automation &amp; AI Systems Engineer
+            Ronric Manguiat — <RotatingSpec />
           </motion.p>
           <motion.h1
             variants={item}

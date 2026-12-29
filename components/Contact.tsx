@@ -44,7 +44,7 @@ export default function Contact() {
             initial={{ opacity: 0.15, filter: "blur(5px)", y: 18 }}
             whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="mb-10 text-4xl font-bold leading-tight text-navy md:text-6xl">
             Let&apos;s build your next<br />
             <span className="serif-accent font-medium text-ink">automation</span> together.

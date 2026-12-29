@@ -1,25 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 import Icon from "./Icon";
 
+/* §9A — the badge as a physical object: pointer tilt (±8°), two-axis
+   spring drag with snap-back, flip on click/drag, identity on the front. */
 function FlipBadge() {
   const [flip, setFlip] = useState(false);
+  const reduce = useReducedMotion();
+  const tx = useMotionValue(0.5);
+  const ty = useMotionValue(0.5);
+  const sx = useSpring(tx, { stiffness: 180, damping: 20 });
+  const sy = useSpring(ty, { stiffness: 180, damping: 20 });
+  const rotX = useTransform(sy, [0, 1], [8, -8]);
+  const rotY = useTransform(sx, [0, 1], [-8, 8]);
   return (
     <div className="mx-auto w-60" style={{ perspective: 1000 }}>
+      <motion.div
+        style={reduce ? undefined : { rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}
+        onPointerMove={(e) => {
+          if (reduce) return;
+          const r = e.currentTarget.getBoundingClientRect();
+          tx.set((e.clientX - r.left) / r.width);
+          ty.set((e.clientY - r.top) / r.height);
+        }}
+        onPointerLeave={() => { tx.set(0.5); ty.set(0.5); }}
+      >
       <motion.button
         type="button"
         aria-pressed={flip}
         onClick={() => setFlip(!flip)}
-        drag="x"
-        dragConstraints={{ left: 0, right: 0 }}
-        dragElastic={0.2}
+        drag={!reduce}
+        dragSnapToOrigin
+        dragElastic={0.32}
+        dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+        dragTransition={{ bounceStiffness: 420, bounceDamping: 24 }}
         onDragEnd={(_, info) => { if (Math.abs(info.offset.x) > 60) setFlip(f => !f); }}
         animate={{ rotateY: flip ? 180 : 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         className="relative block h-80 w-full cursor-pointer appearance-none border-0 bg-transparent p-0"
         style={{ transformStyle: "preserve-3d" }}
       >
@@ -29,9 +50,13 @@ function FlipBadge() {
         >
           <span aria-hidden className="badge-sheen pointer-events-none absolute inset-0 rounded-2xl" />
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 via-transparent to-transparent" />
-          <span className="serif text-6xl italic text-white">RM</span>
-          <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">Automation &amp; AI Systems</span>
-          <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.3em] text-white/45">est. 2026</span>
+          <span className="absolute left-5 top-5 font-mono text-[9px] uppercase tracking-[0.3em] text-white/40">Access pass</span>
+          <span aria-hidden className="absolute right-5 top-5 h-2 w-2 rounded-full bg-good shadow-[0_0_8px_rgb(22_163_74/0.8)]" />
+          <span className="serif text-5xl italic text-white">RM</span>
+          <span className="mt-3 text-[15px] font-semibold tracking-tight text-white">Ronric Manguiat</span>
+          <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.25em] text-white/60">Automation &amp; AI Systems Engineer</span>
+          <span aria-hidden className="mt-4 h-px w-16 bg-white/15" />
+          <span className="mt-3 font-mono text-[9px] uppercase tracking-[0.3em] text-white/45">PH · GMT+8 · est. 2026</span>
         </div>
         <div
           className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-paper2 bg-surface p-6"
@@ -49,6 +74,7 @@ function FlipBadge() {
           </div>
         </div>
       </motion.button>
+      </motion.div>
       <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
         Drag or click pass to flip · @ronzky29
       </p>

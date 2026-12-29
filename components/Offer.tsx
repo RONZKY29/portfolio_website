@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Reveal from "./Reveal";
 
 /* The commercial layer: what hiring actually looks like. Every claim here is
@@ -74,6 +76,7 @@ const FAQ = [
 ];
 
 export default function Offer() {
+  const [faq, setFaq] = useState(-1);
   return (
     <section id="offer" className="mx-auto max-w-6xl px-6 py-16">
       <Reveal>
@@ -118,14 +121,20 @@ export default function Offer() {
       {/* process */}
       <Reveal>
         <div className="mb-14 grid gap-4 rounded-2xl border border-paper2 bg-surface p-6 md:grid-cols-3 md:p-8">
-          {STEPS.map(([n, t, d]) => (
-            <div key={n} className="flex gap-4">
+          {STEPS.map(([n, t, d], si) => (
+            <motion.div
+              key={n}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ delay: si * 0.14, duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] }}
+              className="flex gap-4">
               <span className="serif text-3xl italic text-accent">{n}</span>
               <div>
                 <p className="text-[14.5px] font-semibold text-ink">{t}</p>
                 <p className="mt-1 text-[13px] leading-relaxed text-muted">{d}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </Reveal>
@@ -147,14 +156,30 @@ export default function Offer() {
       <Reveal>
         <p className="mb-4 font-mono text-[10.5px] uppercase tracking-[0.3em] text-muted">What you&apos;ll want to know</p>
         <div className="divide-y divide-paper2 rounded-2xl border border-paper2 bg-surface">
-          {FAQ.map(([q, a]) => (
-            <details key={q} className="group px-6 py-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[14.5px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          {FAQ.map(([q, a], qi) => (
+            <div key={q} className="px-6 py-4">
+              <button
+                onClick={() => setFaq(faq === qi ? -1 : qi)}
+                aria-expanded={faq === qi}
+                className="flex w-full cursor-pointer items-center justify-between gap-4 text-left text-[14.5px] font-semibold text-ink"
+              >
                 {q}
-                <span aria-hidden className="text-muted transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="mt-2.5 max-w-3xl text-[13.5px] leading-relaxed text-ink/70">{a}</p>
-            </details>
+                <motion.span aria-hidden animate={{ rotate: faq === qi ? 45 : 0 }} transition={{ duration: 0.25, ease: [0.21, 0.47, 0.32, 0.98] }} className="text-muted">+</motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {faq === qi && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.32, ease: [0.21, 0.47, 0.32, 0.98] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="mt-2.5 max-w-3xl pb-1 text-[13.5px] leading-relaxed text-ink/70">{a}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           ))}
         </div>
       </Reveal>
