@@ -32,7 +32,8 @@
   --accent: 77 159 255;
   --accent-glow: 77 159 255;
   --dots: 185 215 225;
-  background: rgb(var(--bg));
+  /* slightly translucent so the shared warp backdrop reads through the band */
+  background: rgb(var(--bg) / 0.84);
   color: rgb(var(--ink)); /* inherited text follows the band, not the page theme */
 }
 

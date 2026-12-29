@@ -70,6 +70,8 @@ export default function Lab() {
     setErr("");
     setRun(null);
     setSeeded(false);
+    /* the warp backdrop listens and raises its intensity while a run executes */
+    window.dispatchEvent(new CustomEvent("rm-lab-run", { detail: { on: true } }));
     if (pollRef.current) clearInterval(pollRef.current);
     // never adopt a stranger's run: snapshot what was already running, match the agent, stop once settled
     let settled = false;
@@ -100,6 +102,7 @@ export default function Lab() {
       settled = true;
       if (pollRef.current) clearInterval(pollRef.current);
       setBusy(false);
+      window.dispatchEvent(new CustomEvent("rm-lab-run", { detail: { on: false } }));
       refresh();
     }
   };

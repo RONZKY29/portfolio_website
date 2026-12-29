@@ -20,6 +20,7 @@ import Contact from "@/components/Contact";
 import Slide from "@/components/Slide";
 import SectionThread from "@/components/SectionThread";
 import SectionRail from "@/components/SectionRail";
+import WarpField from "@/components/WarpField";
 
 export default function Home() {
   return (
@@ -38,11 +39,18 @@ export default function Home() {
         <SectionThread />
         <Slide><Skills /><TechEco /></Slide>
         <SectionThread />
-        <Slide><SystemFlow /></Slide>
-        <SectionThread />
-        <Slide><Lab /><StatsStrip /></Slide>
-        <SectionThread />
-        <Slide><About /><Credentials /></Slide>
+        {/* §05→§06: one continuous environment — hyperspace behind the
+            system + lab, settling into a starfield behind about + credentials */}
+        <div className="relative">
+          <WarpField />
+          <div className="relative z-10">
+            <Slide><SystemFlow /></Slide>
+            <SectionThread />
+            <Slide><Lab /><StatsStrip /></Slide>
+            <SectionThread />
+            <Slide><About /><Credentials /></Slide>
+          </div>
+        </div>
         <SectionThread />
         <Slide><Offer /></Slide>
         <SectionThread />
