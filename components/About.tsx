@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import BadgeZone from "./BadgeZone";
 import Reveal from "./Reveal";
 import TextReveal from "./TextReveal";
 import Icon from "./Icon";
@@ -113,7 +114,7 @@ export default function About() {
           </div>
         </Reveal>
         <Reveal delay={0.2} className="md:col-span-2">
-          <FlipBadge />
+          <BadgeZone fallback={<FlipBadge />} />
         </Reveal>
       </div>
     </section>
