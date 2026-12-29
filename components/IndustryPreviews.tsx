@@ -116,9 +116,9 @@ export function PvEcommerce() {
           </div>
           <div className={`${card} col-span-2 flex flex-col p-3`}>
             <p className="mb-2 text-[13px] font-semibold text-ink">Delivery activity</p>
-            <div className="flex-1 space-y-1.5">
+            <div className="flex min-h-0 flex-1 flex-col justify-between gap-1.5">
               {acts.map((l, k) => (
-                <Act key={l} on={t >= k + 1} className="px-2.5 py-1.5">
+                <Act key={l} on={t >= k + 1} className="flex flex-1 items-center px-2.5 py-1.5">
                   <p className="font-mono text-[11px] leading-snug text-ink/90"><span className={t >= k + 1 ? "text-good" : "text-muted"}>✓</span> {l}</p>
                 </Act>
               ))}
