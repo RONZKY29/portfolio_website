@@ -2,171 +2,220 @@
 
 import { useEffect, useRef } from "react";
 
-/* §08 — the finale sky: a deeper, more atmospheric space than §06's calm
-   starfield. Three depth layers of blue-white stars with natural twinkle and
-   cursor parallax, a concentrated illumination behind the collaboration
-   pass, a soft volumetric wash, darker outer edges, and dimmed pockets
-   behind the headline and the contact controls so copy stays readable.
-   Pauses off-screen; one static frame under reduced motion; fewer stars on
-   touch. */
+/* §08 atmosphere — an illuminated space environment, not scattered dots.
+   The glow and the densest stars anchor to the collaboration pass's real
+   position (#collab-pass), so the composition holds on every viewport. */
 
 const hash = (n: number) => {
   const s = Math.sin(n * 127.1) * 43758.5453;
   return s - Math.floor(s);
 };
 
+type Star = {
+  x: number; y: number;        // field stars: px; cluster stars: unit offsets from the anchor
+  z: number;                   // depth 0.2–1
+  r: number;
+  tw: number;                  // twinkle phase
+  ts: number;                  // twinkle speed
+  halo: boolean;
+  cluster: boolean;
+};
+
 export default function ContactSky() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const cv = ref.current;
-    if (!cv) return;
-    const ctx = cv.getContext("2d");
+    const canvas = ref.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const touch = window.matchMedia("(hover: none)").matches;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-
-    let w = 0, h = 0;
-    type S = { x: number; y: number; z: number; r: number; ph: number; sp: number; big: boolean };
-    let stars: S[] = [];
-
-    const resize = () => {
-      w = cv.offsetWidth;
-      h = cv.offsetHeight;
-      cv.width = w * dpr;
-      cv.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round((w * h) / (touch ? 7000 : 3600));
-      stars = Array.from({ length: n }, (_, i) => {
-        const z = 0.2 + hash(i * 3 + 1) * 0.8;
-        return {
-          x: hash(i * 7 + 2),
-          y: hash(i * 11 + 3),
-          z,
-          r: (0.5 + z * 1.1) * (hash(i * 13 + 5) > 0.92 ? 1.9 : 1),
-          ph: hash(i * 17 + 7) * Math.PI * 2,
-          sp: 0.35 + hash(i * 19 + 11) * 1.0,
-          big: hash(i * 13 + 5) > 0.92,
-        };
-      });
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const cur = { x: 0, y: 0, tx: 0, ty: 0, s: 0, ts: 0 };
-    const onMove = (e: MouseEvent) => {
-      cur.tx = e.clientX;
-      cur.ty = e.clientY;
-      cur.ts = 1;
-    };
-    const onLeave = () => { cur.ts = 0; };
-    if (!reduce && !touch) {
-      window.addEventListener("mousemove", onMove, { passive: true });
-      document.documentElement.addEventListener("mouseleave", onLeave);
-    }
-
-    /* readable pockets: headline and contact controls */
-    const pocket = (x: number, y: number, cx: number, cy: number, rx: number, ry: number, depth: number) => {
-      const dx = (x - cx * w) / (rx * w);
-      const dy = (y - cy * h) / (ry * h);
-      return 1 - depth * Math.exp(-(dx * dx + dy * dy));
-    };
-
+    let w = 0, h = 0, dpr = 1;
+    let stars: Star[] = [];
     let raf = 0;
+    let running = true;
     let visible = true;
+    let t = 0;
+    const cur = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
 
-    const frame = (now: number) => {
+    const build = () => {
+      const rect = canvas.getBoundingClientRect();
+      w = rect.width; h = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      stars = [];
+      const field = Math.round((w * h) / (touch ? 7000 : 4200));
+      for (let i = 0; i < field; i++) {
+        const z = 0.2 + hash(i * 3.7) * 0.8;
+        const big = hash(i * 9.1) > 0.93;
+        stars.push({
+          x: hash(i * 1.3) * w,
+          y: hash(i * 2.9) * h,
+          z,
+          r: (0.5 + hash(i * 5.3) * 0.9) * (big ? 2 : 1) * (0.6 + z * 0.7),
+          tw: hash(i * 7.7) * Math.PI * 2,
+          ts: 0.4 + hash(i * 11.3) * 1.1,
+          halo: big,
+          cluster: false,
+        });
+      }
+      /* the cluster around the pass: unit offsets, biased toward the center */
+      const cl = Math.round(field * (touch ? 0.35 : 0.5));
+      for (let i = 0; i < cl; i++) {
+        const a = hash(i * 13.1) * Math.PI * 2;
+        const d = Math.pow(hash(i * 17.9), 1.6);
+        const z = 0.45 + hash(i * 19.3) * 0.55; // cluster stars sit nearer
+        const big = hash(i * 23.7) > 0.82;
+        stars.push({
+          x: Math.cos(a) * d,
+          y: Math.sin(a) * d * 0.72,
+          z,
+          r: (0.6 + hash(i * 29.1) * 1.1) * (big ? 2.1 : 1.15) * z,
+          tw: hash(i * 31.7) * Math.PI * 2,
+          ts: 0.5 + hash(i * 37.3) * 1.3,
+          halo: big,
+          cluster: true,
+        });
+      }
+    };
+
+    /* anchor = the pass's center in canvas space; falls back to mid-lower */
+    const anchor = () => {
+      const el = document.getElementById("collab-pass");
+      const cr = canvas.getBoundingClientRect();
+      if (!el) return { ax: w * 0.5, ay: h * 0.56, aw: Math.min(w, h) * 0.3 };
+      const r = el.getBoundingClientRect();
+      return {
+        ax: r.left + r.width / 2 - cr.left,
+        ay: r.top + r.height / 2 - cr.top,
+        aw: Math.max(r.width, 220),
+      };
+    };
+
+    const draw = () => {
       const dark = document.documentElement.classList.contains("dark");
-      const t = now * 0.001;
-
-      cur.x += (cur.tx - cur.x) * 0.09;
-      cur.y += (cur.ty - cur.y) * 0.09;
-      cur.s += (cur.ts - cur.s) * 0.06;
-
       ctx.clearRect(0, 0, w, h);
+      const { ax, ay, aw } = anchor();
+      cur.x += (cur.tx - cur.x) * 0.06;
+      cur.y += (cur.ty - cur.y) * 0.06;
+      const px = (cur.x - 0.5) * 2, py = (cur.y - 0.5) * 2;
 
-      /* volumetric wash + concentrated illumination behind the pass */
-      const wash = ctx.createRadialGradient(w * 0.5, h * 0.5, 0, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
-      wash.addColorStop(0, dark ? "rgba(58,98,170,0.1)" : "rgba(165,192,230,0.2)");
+      /* volumetric wash + concentrated glow behind the pass */
+      const wash = ctx.createRadialGradient(w * 0.5, h * 0.42, 0, w * 0.5, h * 0.42, Math.max(w, h) * 0.75);
+      wash.addColorStop(0, dark ? "rgba(52,92,165,0.14)" : "rgba(165,192,230,0.22)");
       wash.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = wash;
       ctx.fillRect(0, 0, w, h);
 
-      const glow = ctx.createRadialGradient(w * 0.5, h * 0.56, 0, w * 0.5, h * 0.56, Math.min(w, h) * 0.46);
-      glow.addColorStop(0, dark ? "rgba(120,170,255,0.2)" : "rgba(120,165,230,0.3)");
-      glow.addColorStop(0.55, dark ? "rgba(90,140,230,0.08)" : "rgba(130,170,225,0.12)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
+      const glowR = aw * (dark ? 2.5 : 2.2);
+      const glow = ctx.createRadialGradient(ax, ay, 0, ax, ay, glowR);
+      if (dark) {
+        glow.addColorStop(0, "rgba(130,176,255,0.3)");
+        glow.addColorStop(0.35, "rgba(96,142,220,0.14)");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+      } else {
+        glow.addColorStop(0, "rgba(120,160,225,0.26)");
+        glow.addColorStop(0.4, "rgba(140,172,225,0.1)");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+      }
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
       /* stars */
       for (const s of stars) {
-        let x = s.x * w;
-        let y = s.y * h;
-        if (cur.s > 0.02) {
-          x += (cur.x - w / 2) * s.z * 0.022 * cur.s;
-          y += (cur.y - h / 2) * s.z * 0.015 * cur.s;
+        let x: number, y: number;
+        if (s.cluster) {
+          x = ax + s.x * aw * 2.1;
+          y = ay + s.y * aw * 1.7;
+        } else {
+          x = s.x; y = s.y;
         }
-        const tw = reduce ? 0.8 : 0.5 + 0.5 * Math.sin(t * s.sp + s.ph);
-        let a = (dark ? 0.22 + s.z * 0.5 : 0.25 + s.z * 0.42) * (0.45 + 0.55 * tw);
-        a *= pocket(x, y, 0.5, 0.27, 0.4, 0.16, 0.8);
-        a *= pocket(x, y, 0.5, 0.74, 0.34, 0.1, 0.6);
-        if (a <= 0.02) continue;
-        ctx.globalAlpha = Math.min(0.95, a);
-        ctx.fillStyle = dark
-          ? (s.big ? "rgb(235,243,255)" : "rgb(196,214,242)")
-          : "rgb(96,126,172)";
-        ctx.beginPath();
-        ctx.arc(x, y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
+        x += px * s.z * (touch ? 0 : 14);
+        y += py * s.z * (touch ? 0 : 9);
+        if (x < -8 || x > w + 8 || y < -8 || y > h + 8) continue;
 
-      /* darker outer edges */
-      const vig = ctx.createRadialGradient(w * 0.5, h * 0.52, Math.min(w, h) * 0.42, w * 0.5, h * 0.52, Math.max(w, h) * 0.78);
+        const twinkle = reduce ? 0.85 : 0.62 + 0.38 * Math.sin(t * s.ts + s.tw);
+        /* keep the headline pocket readable (upper center) */
+        const pdx = (x - w * 0.5) / (w * 0.42), pdy = (y - h * 0.24) / (h * 0.15);
+        const pocket = Math.max(0, 1 - 0.75 * Math.exp(-(pdx * pdx + pdy * pdy)));
+        const near = Math.exp(-(((x - ax) ** 2) + ((y - ay) ** 2)) / (2 * (aw * 1.6) ** 2));
+        const boost = 0.55 + near * 0.75; // stars near the pass burn brighter
+        const a = (dark ? 0.5 : 0.52) * s.z * twinkle * pocket * boost;
+        if (a <= 0.015) continue;
+
+        if (s.halo) {
+          const hr = s.r * 7;
+          const hg = ctx.createRadialGradient(x, y, 0, x, y, hr);
+          hg.addColorStop(0, dark ? `rgba(168,200,250,${a * 0.5})` : `rgba(110,148,210,${a * 0.42})`);
+          hg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = hg;
+          ctx.beginPath(); ctx.arc(x, y, hr, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = dark
+          ? `rgba(${205 + Math.round(s.z * 40)},${218 + Math.round(s.z * 30)},255,${a})`
+          : `rgba(${90 + Math.round(s.z * 30)},${120 + Math.round(s.z * 30)},${185},${a})`;
+        ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      /* fade toward the outer edges */
+      const vig = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.38, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
       vig.addColorStop(0, "rgba(0,0,0,0)");
-      vig.addColorStop(1, dark ? "rgba(2,5,12,0.55)" : "rgba(28,40,60,0.12)");
+      vig.addColorStop(1, dark ? "rgba(2,5,12,0.6)" : "rgba(226,234,244,0.5)");
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, w, h);
-
-      if (!reduce && visible) raf = requestAnimationFrame(frame);
     };
 
-    const io = new IntersectionObserver(
-      ([e]) => {
-        visible = e.isIntersecting;
-        cancelAnimationFrame(raf);
-        if (visible && !document.hidden) raf = requestAnimationFrame(frame);
-      },
-      { rootMargin: "120px 0px" }
-    );
-    io.observe(cv);
+    const loop = () => {
+      if (!running || !visible) return;
+      t += 0.016;
+      draw();
+      raf = requestAnimationFrame(loop);
+    };
 
+    build();
+    if (reduce) {
+      draw();
+      /* re-render the static frame when the theme flips or the layout moves */
+      const mo = new MutationObserver(() => draw());
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      const ro = new ResizeObserver(() => { build(); draw(); });
+      ro.observe(canvas);
+      const tm = setTimeout(draw, 1200); // after the pass's entrance settles
+      return () => { mo.disconnect(); ro.disconnect(); clearTimeout(tm); };
+    }
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+    });
+    io.observe(canvas);
     const onVis = () => {
-      cancelAnimationFrame(raf);
-      if (!document.hidden && visible) raf = requestAnimationFrame(frame);
+      running = document.visibilityState === "visible";
+      if (running && visible) { cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
     };
     document.addEventListener("visibilitychange", onVis);
-
-    const mo = reduce ? new MutationObserver(() => requestAnimationFrame(frame)) : null;
-    mo?.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    if (reduce) raf = requestAnimationFrame(frame);
+    const onMove = (e: MouseEvent) => {
+      cur.tx = e.clientX / window.innerWidth;
+      cur.ty = e.clientY / window.innerHeight;
+    };
+    if (!touch) window.addEventListener("mousemove", onMove, { passive: true });
+    const ro = new ResizeObserver(() => build());
+    ro.observe(canvas);
+    raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      document.removeEventListener("visibilitychange", onVis);
-      if (!reduce && !touch) {
-        window.removeEventListener("mousemove", onMove);
-        document.documentElement.removeEventListener("mouseleave", onLeave);
-      }
       io.disconnect();
-      mo?.disconnect();
+      ro.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
+      if (!touch) window.removeEventListener("mousemove", onMove);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" />;
+  return <canvas ref={ref} aria-hidden className="h-full w-full" />;
 }
