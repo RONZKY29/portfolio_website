@@ -79,9 +79,9 @@ export default function Credentials() {
       </Reveal>
 
       <Reveal className="mb-6">
-        <div className="grid items-start gap-5 lg:grid-cols-[290px_1fr]">
+        <div className="grid items-stretch gap-5 lg:grid-cols-[290px_1fr]">
           {/* stable industry rail */}
-          <div role="tablist" aria-label="Industries" className="flex flex-wrap gap-2 lg:flex-col lg:gap-1.5">
+          <div role="tablist" aria-label="Industries" className="flex flex-wrap gap-2 lg:flex-col lg:justify-between lg:gap-1.5">
             {FIELDS.map((e, i) => (
               <button
                 key={e.f}
@@ -90,7 +90,7 @@ export default function Credentials() {
                 aria-selected={ind === i}
                 aria-controls="ind-panel"
                 onClick={() => setInd(i)}
-                className={`group relative flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-200 ${ind === i ? "border-accent/50 text-ink" : "border-paper2 text-muted hover:border-muted hover:text-ink"}`}
+                className={`group relative flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left lg:flex-1 transition-colors duration-200 ${ind === i ? "border-accent/50 text-ink" : "border-paper2 text-muted hover:border-muted hover:text-ink"}`}
               >
                 {ind === i && (
                   <motion.span layoutId="ind-active" aria-hidden className="absolute inset-0 rounded-xl bg-accent/10" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
