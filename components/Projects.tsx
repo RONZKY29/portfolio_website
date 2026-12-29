@@ -273,8 +273,78 @@ function CaseModal({ s, onClose }: { s: Study; onClose: () => void }) {
   );
 }
 
+const CATS = ["All", "Data & Reporting", "CRM & Operations", "AI & Intelligent Systems"] as const;
+type Cat = (typeof CATS)[number];
+
+const CAT_OF: Record<string, Cat> = {
+  Brandboard: "Data & Reporting",
+  ReportForge: "Data & Reporting",
+  "FlowOps Command Center": "CRM & Operations",
+  BookFlow: "CRM & Operations",
+  DueChaser: "CRM & Operations",
+  DataDesk: "AI & Intelligent Systems",
+  FrontDesk: "AI & Intelligent Systems",
+};
+
+/* short one-to-two-sentence blurbs for the compact library cards */
+const BLURB: Record<string, string> = {
+  Brandboard: "A complete Amazon brand dashboard: freshness rules, role-based client views, SQP logic and settlements.",
+  "FlowOps Command Center": "Leads scored, routed and texted in under a minute, with SLA alarms and automated win-backs.",
+  ReportForge: "A Monday-morning brand report that writes itself in about eight seconds, then emails or Slacks itself out.",
+  DataDesk: "Ask your business anything in plain English and watch MCP tool calls answer from live data.",
+  BookFlow: "Instant confirmations, timed reminders and a rescue sequence that rebooks no-shows automatically.",
+  DueChaser: "Payment-aware invoice chasing: nudge at day 3, firm at day 7, call task at day 14 — stops when paid.",
+  FrontDesk: "A website chat receptionist that answers from a knowledge base, captures the lead and books mid-chat.",
+};
+
+function CardActions({ s, onOpen, compact }: { s: Study; onOpen: () => void; compact?: boolean }) {
+  const size = compact ? "px-3 py-1.5 text-[11.5px]" : "px-4 py-2 text-[12.5px]";
+  return (
+    <div className="flex flex-wrap gap-2">
+      <button onClick={onOpen} className={`rounded-full bg-navy font-semibold text-bg transition hover:opacity-85 ${size}`}>
+        View case study
+      </button>
+      <a
+        href={s.href}
+        target={s.href.startsWith("/") ? undefined : "_blank"}
+        rel="noopener noreferrer"
+        className={`rounded-full border border-paper2 text-ink/80 transition hover:border-muted hover:text-navy ${size}`}
+      >
+        <Icon name="external" size={10} /> {s.repo ? "Open live demo" : "Production site"}
+      </a>
+    </div>
+  );
+}
+
+function Preview({ s, h, onOpen }: { s: Study; h: string; onOpen: () => void }) {
+  return (
+    <button onClick={onOpen} aria-label={`${s.title} — view case study`} className={`group relative block w-full overflow-hidden text-left ${h}`}>
+      <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
+        className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]" />
+      <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-10`} />
+      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10" />
+      {s.stat && (
+        <span className="absolute bottom-2.5 left-3.5">
+          <span className="block font-mono text-[22px] font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">{s.stat}</span>
+          <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.15em] text-white/85">{s.statLabel}</span>
+        </span>
+      )}
+      <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">{s.badge}</span>
+    </button>
+  );
+}
+
 export default function Projects() {
   const [openStudy, setOpenStudy] = useState<Study | null>(null);
+  const [cat, setCat] = useState<Cat>("All");
+  const [expanded, setExpanded] = useState(false);
+
+  const featured = [STUDIES[0], STUDIES[4]];
+  const library = STUDIES.filter((_, i) => i !== 0 && i !== 4);
+  const filtered = cat === "All" ? library : library.filter((s) => CAT_OF[s.title] === cat);
+  const visible = cat === "All" && !expanded ? filtered.slice(0, 3) : filtered;
+  const hidden = filtered.length - visible.length;
+
   return (
     <section id="work" className="mx-auto max-w-6xl px-6 py-20">
       <Reveal>
@@ -282,67 +352,97 @@ export default function Projects() {
         <h2 className="mb-4 text-4xl font-bold text-navy md:text-5xl">
           <TextReveal>Selected</TextReveal> <span className="serif-accent">case studies</span>
         </h2>
-        <p className="mb-12 max-w-xl text-sm text-muted">
-          Five of these are live demos — click through and use them. The first is the
-          production system I run for a client (login-gated), shown here as a case study.
+        <p className="mb-10 max-w-xl text-sm text-muted">
+          Nine projects — eight are clickable live demos, and the first is the production
+          system I run for a client (login-gated), shown here as a case study.
         </p>
       </Reveal>
 
-      <div className="grid gap-6 md:grid-cols-6">
-        {STUDIES.map((s, i) => {
-          const feat = i === 0 || i === 4 || i === STUDIES.length - 1;
-          return (
+      {/* two flagship builds, side by side */}
+      <div className="grid gap-6 md:grid-cols-2">
+        {featured.map((s, i) => (
           <motion.div
             key={s.n}
-            className={feat ? "md:col-span-6" : "md:col-span-2"}
-            initial={{ opacity: 0, y: 30, filter: "brightness(0.45)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "brightness(1)" }}
+            initial={{ opacity: 0, y: 26 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-70px" }}
-            transition={{ delay: (i % 2) * 0.15, duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ delay: i * 0.12, duration: 0.6, ease: [0.21, 0.47, 0.32, 0.98] }}
+            className="overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/30"
           >
-            <button
-              onClick={() => setOpenStudy(s)}
-              className="group block h-full w-full overflow-hidden rounded-2xl border border-paper2 bg-surface text-left transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-black/30"
-            >
-              {/* preview block */}
-              <div className={`relative overflow-hidden ${feat ? "h-56 md:h-72" : "h-40"}`}>
-                <Image src={`/screens/${s.img}-1.jpg`} alt="" fill sizes="(max-width: 768px) 100vw, 560px"
-                  className="object-cover object-top transition-transform duration-[1400ms] ease-out group-hover:scale-[1.08]" />
-                <span aria-hidden className={`absolute inset-0 bg-gradient-to-t ${s.grad} opacity-20`} />
-                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-black/15" />
-                <span className="absolute left-4 top-3 rounded-full bg-black/40 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 backdrop-blur">
-                  {s.n} · {s.meta.split("·")[1]?.trim()}
-                </span>
-                {s.stat && (
-                  <span className="absolute bottom-3 left-4">
-                    <span className={`block font-mono font-bold leading-none text-white drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)] ${feat ? "text-[30px]" : "text-[24px]"}`}>{s.stat}</span>
-                    <span className="mt-1 block font-mono text-[9px] uppercase tracking-[0.15em] text-white/80">{s.statLabel}</span>
-                  </span>
-                )}
-                <span className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 font-mono text-[10px] text-white backdrop-blur">
-                  {s.badge}
-                </span>
-                <span className="absolute inset-0 hidden items-center justify-center bg-black/35 opacity-0 transition group-hover:flex group-hover:opacity-100">
-                  <span className="rounded-full border border-white/60 px-5 py-2 font-mono text-[11px] uppercase tracking-widest text-white">
-                    <Icon name="search" size={11} /> Inspect case study{s.repo ? " & code" : ""}
-                  </span>
-                </span>
-              </div>
-              <div className={feat ? "p-6" : "p-5"}>
-                <h3 className={`serif mb-1 text-navy ${feat ? "text-2xl" : "text-xl"}`} style={{ fontStyle: "italic" }}>{s.title}</h3>
-                <p className={`font-semibold leading-snug text-ink ${feat ? "mb-2.5 text-[15px]" : "mb-2 text-[13.5px]"}`}>{s.hook}</p>
-                <p className={`leading-relaxed text-muted ${feat ? "mb-4 text-[14px]" : "mb-3 line-clamp-3 text-[12.5px]"}`}>{s.desc}</p>
-                <p className={`font-mono uppercase tracking-[0.15em] text-muted ${feat ? "mb-4 text-[10px]" : "mb-0 text-[9px]"}`}>{s.meta}</p>
-                {feat && (
-                  <p className="mt-4 font-mono text-[11px] text-muted">
-                    {s.tech.join("  ·  ")}
-                  </p>
-                )}
-              </div>
-            </button>
+            <Preview s={s} h="h-52 md:h-60" onOpen={() => setOpenStudy(s)} />
+            <div className="p-6">
+              <p className="mb-1.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">{s.n} · {s.meta}</p>
+              <h3 className="serif mb-1 text-2xl italic text-navy">{s.title}</h3>
+              <p className="mb-2 text-[14.5px] font-semibold leading-snug text-ink">{s.hook}</p>
+              <p className="mb-4 line-clamp-2 text-[13px] leading-relaxed text-muted">{s.desc}</p>
+              <CardActions s={s} onOpen={() => setOpenStudy(s)} />
+            </div>
           </motion.div>
-        );})}
+        ))}
       </div>
+
+      {/* project library — compact, filterable */}
+      <div className="mt-10">
+        <div className="mb-5 flex flex-wrap items-center gap-2">
+          <p className="mr-2 font-mono text-[10.5px] uppercase tracking-[0.25em] text-muted">Project library · {library.length} more</p>
+          {CATS.map((c) => (
+            <button
+              key={c}
+              onClick={() => { setCat(c); setExpanded(false); }}
+              aria-pressed={cat === c}
+              className={`rounded-full border px-3.5 py-1.5 text-[11.5px] font-medium transition-colors ${cat === c ? "border-accent/50 bg-accent/10 text-ink" : "border-paper2 text-muted hover:border-muted hover:text-ink"}`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
+        <motion.div layout className="grid gap-5 md:grid-cols-3">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visible.map((s, i) => (
+              <motion.div
+                key={s.n}
+                layout
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.18 } }}
+                transition={{ delay: i * 0.05, duration: 0.45, ease: [0.21, 0.47, 0.32, 0.98] }}
+                className="flex flex-col overflow-hidden rounded-2xl border border-paper2 bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/25"
+              >
+                <Preview s={s} h="h-36" onOpen={() => setOpenStudy(s)} />
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="mb-1 font-mono text-[9px] uppercase tracking-[0.15em] text-muted">{s.n} · {CAT_OF[s.title]}</p>
+                  <h3 className="serif mb-1 text-xl italic text-navy">{s.title}</h3>
+                  <p className="mb-3 flex-1 text-[12.5px] leading-relaxed text-muted">{BLURB[s.title] ?? s.hook}</p>
+                  <CardActions s={s} onOpen={() => setOpenStudy(s)} compact />
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {cat === "All" && hidden > 0 && (
+          <div className="mt-6 text-center">
+            <button
+              onClick={() => setExpanded(true)}
+              className="rounded-full border border-paper2 px-6 py-2.5 text-[12.5px] font-medium text-ink/85 transition hover:border-muted hover:text-navy"
+            >
+              Explore all {library.length} projects <span className="font-mono text-muted">· {hidden} more</span>
+            </button>
+          </div>
+        )}
+        {cat === "All" && expanded && (
+          <div className="mt-6 text-center">
+            <button
+              onClick={() => setExpanded(false)}
+              className="rounded-full border border-paper2 px-6 py-2.5 text-[12.5px] text-muted transition hover:border-muted hover:text-navy"
+            >
+              Show fewer
+            </button>
+          </div>
+        )}
+      </div>
+
       <Portal>
         <AnimatePresence>
           {openStudy && <CaseModal s={openStudy} onClose={() => setOpenStudy(null)} />}
