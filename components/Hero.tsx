@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import TilePortrait from "./TilePortrait";
 import { useEffect, useRef, useState } from "react";
-import MatrixBg from "./MatrixBg";
+import AsciiField from "./AsciiField";
 import useLoaderReady from "./useLoaderReady";
 
 const OUTCOMES: { pre: string; em: string }[] = [
@@ -24,7 +24,13 @@ const SPECS = ["AI Automation", "Intelligent Systems", "Business Operations", "D
    static for reduced motion and screen readers. */
 function RotatingSpec() {
   const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
+  /* NOT framer's useReducedMotion: that flips on the first client render and
+     makes SSR markup mismatch (hydration error) for reduced-motion visitors.
+     Reading the media query after mount keeps both first renders identical. */
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
   useEffect(() => {
     if (reduce) return;
     const t = setInterval(() => setI((v) => (v + 1) % SPECS.length), 2800);
@@ -95,7 +101,7 @@ export default function Hero() {
         });
       }}
     >
-      <MatrixBg />
+      <AsciiField />
       <div aria-hidden className="hero-depth absolute inset-0" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 md:grid-cols-5">
