@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0}
+  :root{
+    --navy:#0d1a2d; --panel:#13233c; --ink:#1b2430; --body:#333c48; --mut:#6b7686;
+    --blue:#2563eb; --blue-d:#1d4ed8; --chipbg:#17294a; --chiptx:#c3d7f7; --line:#e3e8f0;
+  }
+  body{font:9.3pt/1.45 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff}
+  .page{width:210mm;height:297mm;display:grid;grid-template-columns:70mm 1fr;overflow:hidden}
+  .page+.page{page-break-before:always}
+  /* ---------- sidebar ---------- */
+  .side{background:var(--navy);color:#dfe7f2;padding:11mm 7.5mm 10mm}
+  .side h3{font-size:7.6pt;letter-spacing:.24em;color:#7fa6e0;margin:0 0 7px;font-weight:700}
+  .sblock{margin-bottom:15px}
+  .crow{display:flex;gap:7px;font-size:7.9pt;color:#c7d2e2;margin-bottom:4.5px;overflow-wrap:anywhere;line-height:1.35}
+  .crow .ic{color:#7fa6e0;width:10px;flex:none}
+  .stat{background:var(--panel);border-left:3px solid var(--blue);border-radius:4px;padding:6px 9px;margin-bottom:6px}
+  .stat b{font-size:13.5pt;color:#fff;letter-spacing:-.02em}
+  .stat div{font-size:7.4pt;color:#9fb0c6;margin-top:1px}
+  .bar{margin-bottom:8px}
+  .bar span{font-size:8.2pt;color:#d7e0ec}
+  .bar i{display:block;height:3px;border-radius:2px;background:#22355a;margin-top:3.5px;position:relative}
+  .bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--blue);border-radius:2px}
+  .arrow li{list-style:none;font-size:8.2pt;color:#c7d2e2;margin-bottom:4px}
+  .arrow li::before{content:"▸ ";color:#7fa6e0}
+  .chips{display:flex;flex-wrap:wrap;gap:4px}
+  .chips span{background:var(--chipbg);color:var(--chiptx);border:1px solid #25395f;border-radius:9px;padding:1.5px 7px;font-size:7.5pt}
+  .lang{font-size:8.2pt;color:#c7d2e2}
+  /* ---------- main ---------- */
+  .main{padding:11mm 9mm 9mm 8mm}
+  h1{font-size:23pt;font-weight:700;letter-spacing:-.5px;color:#101826}
+  .role{color:var(--blue);font-weight:700;font-size:11.5pt;margin:2px 0 3px}
+  .kick{font-size:7.6pt;letter-spacing:.14em;color:#8a93a3;margin-bottom:9px}
+  .sum{background:#eef4fd;border-left:3px solid var(--blue);border-radius:0 6px 6px 0;padding:8px 11px;font-size:9.2pt;color:#2a3442;margin-bottom:11px}
+  h2{font-size:8.4pt;letter-spacing:.22em;color:var(--blue);margin:0 0 7px;display:flex;align-items:center;gap:10px;font-weight:700}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .job{margin-bottom:8px;page-break-inside:avoid;position:relative;padding-left:13px}
+  .job::before{content:"";position:absolute;left:0;top:4.5px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+  .job .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .job .top b{font-size:10.6pt;color:#101826}
+  .yr{font:7.6pt ui-monospace,Menlo,monospace;color:var(--blue-d);background:#e4edfc;border-radius:3px;padding:1.5px 7px;white-space:nowrap}
+  .org{font-size:8.8pt;font-weight:700;color:#24344d;margin-top:.5px}
+  .ctx{font-size:8.3pt;color:#78818f;font-style:italic;margin-top:.5px}
+  .job ul{margin:3px 0 0 13px}
+  .job li{font-size:8.7pt;color:var(--body);margin-bottom:1.5px}
+  .tchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4.5px}
+  .tchips span{background:#eef1f6;color:#4a5568;border-radius:3px;padding:1px 6px;font-size:7.4pt}
+  /* ---------- skills / certs / tools (page 2) ---------- */
+  .skgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:9px}
+  .sk{border:1px solid var(--line);border-radius:7px;padding:5px 9px;page-break-inside:avoid}
+  .sk b{font-size:9.3pt;color:#101826}
+  .sk p{font-size:8.3pt;color:var(--body);margin-top:2px}
+  .cert{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid #edf0f5;padding:3.5px 2px}
+  .cert:last-child{border-bottom:0}
+  .cert b{font-size:9.2pt;color:#101826}
+  .cert .who{font-size:8.1pt;color:#5a6577;text-align:right;max-width:58%}
+  .certwrap{border:1px solid var(--line);border-radius:7px;padding:2px 10px;margin-bottom:9px}
+  .toolrow{display:flex;gap:8px;font-size:8.3pt;line-height:1.38;color:var(--body);margin-bottom:2.5px;white-space:nowrap}
+  .toolrow b{color:#24344d;width:92px;flex:none;font-size:8.1pt}
+  .foot{text-align:center;font-size:7.8pt;color:#9aa3b2;margin-top:6px}
+</style></head><body>
+
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <aside class="side">
+    <div class="sblock"><h3>CONTACT</h3>
+      <div class="crow"><span class="ic">✉</span>ronricmanguiat29@gmail.com</div>
+      <div class="crow"><span class="ic">⌂</span>github.com/RONZKY29</div>
+      <div class="crow"><span class="ic">in</span>linkedin.com/in/ronricmanguiat</div>
+      <div class="crow"><span class="ic">◳</span>portfolio-website-five-delta-67.<wbr>vercel.app</div>
+      <div class="crow"><span class="ic">⚑</span>Philippines · GMT+8 · Remote</div>
+    </div>
+    <div class="sblock"><h3>AT A GLANCE</h3>
+      <div class="stat"><b>15+</b><div>brands run on my data pipelines</div></div>
+      <div class="stat"><b>6</b><div>sales channels integrated by direct API</div></div>
+      <div class="stat"><b>5+ yrs</b><div>automating sales, ops &amp; reporting</div></div>
+      <div class="stat"><b>24/7</b><div>scheduled jobs with retries &amp; alerts</div></div>
+    </div>
+    <div class="sblock"><h3>CORE STRENGTHS</h3>
+      <div class="bar"><span>API data pipelines</span><i style="--w:96%"></i></div>
+      <div class="bar"><span>Workflow &amp; CRM automation</span><i style="--w:92%"></i></div>
+      <div class="bar"><span>AI / MCP systems</span><i style="--w:90%"></i></div>
+      <div class="bar"><span>Dashboards &amp; reporting</span><i style="--w:88%"></i></div>
+      <div class="bar"><span>SQL &amp; data analysis</span><i style="--w:86%"></i></div>
+    </div>
+    <div class="sblock"><h3>WHAT I AUTOMATE</h3>
+      <ul class="arrow">
+        <li>Sales, ads &amp; inventory data</li>
+        <li>Weekly client reporting</li>
+        <li>Lead follow-up &amp; CRM</li>
+        <li>Back-office admin</li>
+        <li>Alerts &amp; monitoring</li>
+      </ul>
+    </div>
+    <div class="sblock"><h3>LANGUAGES</h3>
+      <div class="lang">English (professional) · Filipino (native)</div>
+    </div>
+  </aside>
+  <main class="main">
+    <h1>Ronric D. Manguiat</h1>
+    <div class="role">Business Automation &amp; AI Systems Engineer</div>
+    <div class="kick">API PIPELINES · AI DATA ASSISTANTS (MCP) · CRM AUTOMATION · SELF-WRITING REPORTS</div>
+    <p class="sum">Computer Engineer who turns manual, repetitive business work into systems that run
+    themselves. I build direct API pipelines, AI assistants that answer questions from live data, CRM
+    automations and reports that write themselves, so teams spend their time on decisions instead of
+    spreadsheets.</p>
+
+    <h2>EXPERIENCE</h2>
+    <div class="job">
+      <div class="top"><b>Automation Partner</b><span class="yr">Oct – Nov 2026</span></div>
+      <div class="org">IamGaeyelle Care &amp; Consulting LLC</div>
+      <div class="ctx">Care and consulting business; owner-level automation partner.</div>
+      <ul>
+        <li>Mapped the back office end to end and automated intake, scheduling, follow-ups and client communications.</li>
+        <li>Built self-updating trackers and templated workflows that run without manual upkeep.</li>
+        <li>Connected inbox, calendar and CRM so routine tasks trigger automatically instead of by hand.</li>
+        <li>Wrote SOPs so the team can run and extend each workflow on its own.</li>
+      </ul>
+      <div class="tchips"><span>Google Workspace</span><span>Zapier / Make</span><span>CRM</span><span>SOPs</span></div>
+    </div>
+    <div class="job">
+      <div class="top"><b>Data &amp; AI Automation Engineer</b><span class="yr">Jun – Dec 2026</span></div>
+      <div class="org">Flagship Growth · Amazon &amp; e-commerce growth agency</div>
+      <div class="ctx">Built and run the agency's data and automation backbone for 15+ client brands.</div>
+      <ul>
+        <li>Integrated Amazon (SP-API &amp; Ads API), Walmart, TikTok Shop, Shopify and Meta by direct API, with no third-party wrappers.</li>
+        <li>Automated daily sales, traffic, advertising, inventory, refund and P&amp;L pipelines into Postgres on cloud schedulers.</li>
+        <li>Shipped MCP servers so the team and Claude can answer plain-English questions from live brand data.</li>
+        <li>Automated weekly brand reports with week-over-week changes, stockout alerts and recommended actions.</li>
+        <li>Built the client dashboard's Ad Spend, Deliverables (ClickUp) and Users &amp; Permissions sections.</li>
+        <li>Onboarded new brands and ad accounts, and kept pipelines healthy through API throttling and data delays.</li>
+      </ul>
+      <div class="tchips"><span>Python</span><span>TypeScript / Next.js</span><span>PostgreSQL</span><span>GitHub Actions</span><span>Netlify</span><span>MCP</span><span>Slack</span><span>Google Sheets API</span></div>
+    </div>
+    <div class="job">
+      <div class="top"><b>Web3 Automation Developer</b><span class="yr">Jun 2025 – Jun 2026</span></div>
+      <div class="org">JSIV Investments LLC · investment firm</div>
+      <ul>
+        <li>Automated on-chain data feeds across multiple chains into one reporting view.</li>
+        <li>Built wallet and transaction monitoring with automated alerts on key movements.</li>
+        <li>Replaced manual portfolio tracking with scheduled, automated reports.</li>
+      </ul>
+      <div class="tchips"><span>Blockchain APIs</span><span>Smart contracts</span><span>Python</span><span>Scheduled jobs</span></div>
+    </div>
+  </main>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div class="page">
+  <aside class="side">
+    <div class="sblock"><h3>AUTOMATION</h3>
+      <div class="chips"><span>Python</span><span>Amazon SP-API</span><span>Amazon Ads API</span><span>Zapier</span><span>Make</span><span>n8n</span><span>GitHub Actions</span><span>Cron</span></div>
+    </div>
+    <div class="sblock"><h3>AI</h3>
+      <div class="chips"><span>MCP servers</span><span>Claude</span><span>LLM apps</span><span>AI agents</span><span>Tool calling</span></div>
+    </div>
+    <div class="sblock"><h3>DATA</h3>
+      <div class="chips"><span>SQL</span><span>PostgreSQL</span><span>Neon</span><span>Google Sheets API</span><span>Dashboards</span></div>
+    </div>
+    <div class="sblock"><h3>WEB</h3>
+      <div class="chips"><span>TypeScript</span><span>Next.js</span><span>React</span><span>Tailwind</span><span>Vercel</span><span>Netlify</span></div>
+    </div>
+    <div class="sblock"><h3>CRM &amp; OPS</h3>
+      <div class="chips"><span>HubSpot</span><span>GoHighLevel</span><span>ClickUp</span><span>Slack</span><span>SOP systems</span></div>
+    </div>
+    <div class="sblock"><h3>HOW I WORK</h3>
+      <ul class="arrow">
+        <li>Start with the manual process</li>
+        <li>Automate the highest-cost step first</li>
+        <li>Build in retries &amp; alerts</li>
+        <li>Hand over with docs &amp; SOPs</li>
+        <li>Measure the hours saved</li>
+      </ul>
+    </div>
+  </aside>
+  <main class="main">
+    <h2>EXPERIENCE (CONTINUED)</h2>
+    <div class="job">
+      <div class="top"><b>Automation Freelance Partner</b><span class="yr">Aug 2021 – Jun 2026</span></div>
+      <div class="org">Global Miranda Miner Group</div>
+      <ul>
+        <li>Automated the sales pipeline end to end: lead capture, follow-up sequences and closing-support reminders.</li>
+        <li>Set up CRM workflows so every lead gets a timely follow-up without manual chasing.</li>
+        <li>Built pipeline tracking and reporting that shows which deals need a human and which can run automatically.</li>
+      </ul>
+      <div class="tchips"><span>CRM</span><span>Email sequences</span><span>Pipeline reporting</span></div>
+    </div>
+    <div class="job">
+      <div class="top"><b>Data &amp; Automation Specialist</b><span class="yr">2023 – 2026</span></div>
+      <div class="org">TeleTech (TTEC) · Optum Inc.</div>
+      <ul>
+        <li>Automated recurring data pulls, validation checks and reports, cutting manual spreadsheet work for the operations team.</li>
+        <li>Wrote SQL and Python scripts to clean, reconcile and analyze high-volume healthcare operations data.</li>
+        <li>Built self-updating dashboards and trackers so leads could see performance without waiting for manual reports.</li>
+        <li>Documented processes as repeatable SOPs and templated workflows the team could run on its own.</li>
+      </ul>
+      <div class="tchips"><span>SQL</span><span>Python</span><span>Excel / Sheets</span><span>Dashboards</span></div>
+    </div>
+
+    <h2>SKILLS</h2>
+    <div class="skgrid">
+      <div class="sk"><b>Automation Engineering</b><p>Direct API integrations, scheduled pipelines with retries &amp; alerting, webhook and event-driven flows.</p></div>
+      <div class="sk"><b>AI &amp; MCP Systems</b><p>MCP servers over live business data, Claude / LLM apps, agent tool-calling with approval steps.</p></div>
+      <div class="sk"><b>Data &amp; Analytics</b><p>SQL modeling, PostgreSQL, reporting marts, dashboard design and data-freshness rules.</p></div>
+      <div class="sk"><b>Web Engineering</b><p>TypeScript, Next.js / React and Tailwind, deployed on Vercel and Netlify.</p></div>
+      <div class="sk"><b>CRM &amp; Revenue Ops</b><p>Lead routing, follow-up sequences, SLA tracking and win-back flows across HubSpot / GoHighLevel.</p></div>
+      <div class="sk"><b>Executive Operations</b><p>Inbox, calendar and client-communication systems; SOP writing; weekly reporting cadences.</p></div>
+    </div>
+
+    <h2>EDUCATION &amp; CERTIFICATIONS</h2>
+    <div class="certwrap">
+      <div class="cert"><span><b>Bachelor of Science in Computer Engineering</b></span><span class="who">Tanauan City College · Batangas · 2022 – 2026</span></div>
+      <div class="cert"><span><b>Microsoft Certified: Azure Fundamentals (AZ-900)</b></span><span class="who">Microsoft</span></div>
+      <div class="cert"><span><b>AI &amp; Workflow Automation Fundamentals</b></span><span class="who">certificate</span></div>
+      <div class="cert"><span><b>Prompt Engineering &amp; Generative AI Fundamentals</b></span><span class="who">certificate</span></div>
+      <div class="cert"><span><b>Data Analytics &amp; Reporting Workshop</b></span><span class="who">Excel · SQL · Python</span></div>
+    </div>
+
+    <h2>TOOLS &amp; PLATFORMS</h2>
+    <div class="toolrow"><b>Channel APIs</b><span>Amazon SP-API · Ads API · Walmart · TikTok Shop · Shopify · Meta</span></div>
+    <div class="toolrow"><b>Automation</b><span>Python · GitHub Actions · Zapier · Make · n8n · Apps Script · cron</span></div>
+    <div class="toolrow"><b>AI</b><span>Claude · MCP servers · ChatGPT · Groq · Gemini · agent tool-calling</span></div>
+    <div class="toolrow"><b>Data</b><span>PostgreSQL · Neon · Google Sheets API · reporting marts · Excel</span></div>
+    <div class="toolrow"><b>Web &amp; delivery</b><span>TypeScript · Next.js / React · Tailwind · Vercel · Netlify · Resend</span></div>
+    <div class="toolrow"><b>CRM &amp; ops</b><span>HubSpot · GoHighLevel · ClickUp · Slack · Asana · Notion · Google Workspace</span></div>
+
+    <div class="foot">Live demos and source code: github.com/RONZKY29 · References available on request</div>
+  </main>
+</div>
+</body></html>
